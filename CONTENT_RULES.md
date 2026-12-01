@@ -18,6 +18,7 @@ can be made on a case the rules do not cover.
 From the first film brief (2026-11-25): "photo realistic, state of the art graphics.. dont use images from the apartmentiq website.. consider the audiance as retail custmers looking for buying or renting.. the video should start with enaging hook and should be able to retain the audiance throughout".
 
 - **Posts are funny, relatable stories from normal daily life, and pictures are not repeated from post to post.** Rajat, 2026-11-28. How: lessons 12 and 13.
+- **An approved post goes into the Buffer queue as soon as a run finds it approved, not on its publish day.** Rajat, 2026-12-01: "Going forward make sure that the posts are uploaded to buffer as and when you find them approved in notion". How: section 8.
 - **The cast appears in carousels and single posts too, not only in reels, and they talk.** Rajat, 2026-11-28: "i want these charectors to be used in carousals and posts as well", then "nice.. we will keep it to thi theme.. and i want charectors to interact (dog and cat to talk in as well)". How: section 7.
 
 ## 2. What the product may claim (read from the live site, 2026-11-27)
@@ -95,3 +96,20 @@ The cast is Meera, Kabir, Dhoop the ginger cat, Chhaya the black dog and Gutar t
 10. **A new post starts at revision 1.** Leave `revision` out of a new spec, even though the reference post's spec carries one.
 
 Worked example: `ig-kit/examples/carousel-with-cast/` (a copy of the 1 Dec carousel spec with two pictures and speech). Spec fields: `ig-kit/README.md`.
+
+## 8. Queueing approved posts in Buffer (from 2026-12-01)
+
+Rajat, 2026-12-01: "Going forward make sure that the posts are uploaded to buffer as and when you find them approved in notion". This replaces the old "schedule only rows due today" step in the `aiq-ig-publisher` skill's publish mode. Every other gate stays.
+
+1. **What to queue.** Every row with Status exactly `Approved`, `Buffer Post ID` empty, and Publish Date today or later (IST). Earliest date first.
+2. **Same gates as before, for each row.** Re-read the row in SQL mode. Lint its current Caption against its spec. Check every Media URL returns 200. Any failure: Status `Failed`, the reason in Run Log, do not queue.
+3. **When it goes out.** `customScheduled`, `dueAt` = its Publish Date at 19:30:00+05:30. If the date is today and it is already past 19:20 IST, use `shareNow`. Payload exactly as in the skill (carousel: images in slide order with alt text; reel: the .mp4 only).
+4. **Write the Buffer post id to the row at once**, Status stays `Approved`, Run Log "queued in Buffer for <date> 19:30 IST". Then `get_post` once: it must read `scheduled`.
+5. **Buffer queue full** (free plan: 10 scheduled posts). Leave the row `Approved` with no id, Run Log "waiting: Buffer queue full", say so in the final message. The next run tries again.
+6. **A queued post must still match Notion.** For every row that has a `Buffer Post ID` and Buffer status `scheduled`:
+   - Status is no longer `Approved` (Changes Requested, Pending Approval, Rejected): the old version must not go out. Move the Buffer post to drafts (`edit_post` with `saveToDraft: true`). Keep the id on the row. Run Log "pulled back to Buffer draft". When the row is approved again, put the same Buffer post back on the schedule with the new caption and media. Do not create a second post.
+   - Caption or Publish Date in Notion differs from Buffer: re-lint, then update the Buffer post's text or time to match Notion.
+   - If Buffer or the run's permissions refuse the edit, change nothing else. Put "ACTION NEEDED" first in the final message: the post title, its date, and that Rajat must remove or fix it in Buffer before 19:30 IST on that date.
+   - Unverified (2026-12-01): moving a scheduled post to drafts has not been tested yet. The test was blocked in the chat session. The first real case is the test. Read the result back.
+7. **A date that has passed** with no Buffer id: Status `Failed`, Run Log "missed: approved after its date; set a new Publish Date and re-approve". Unchanged.
+8. **Which runs do this.** The Tue, Thu and Sat publish run, and any live chat where Rajat asks. The Sunday draft run still never touches Buffer. For a post dated Tue, Thu or Sat, the next publish run comes on or before its date. A post approved after 17:47 IST on its own date is missed, as before.
