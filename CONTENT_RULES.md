@@ -72,6 +72,10 @@ shadow length is a fact about the sky over flat ground. It is never presented as
 
 19. **When a character moves during a reel scene, place the reply bubble for where they are at the end of the scene.** 7 Dec 2026, episode 2 scene 2: Dadi crouches while her bubble is on screen, and a bubble placed at her standing head ended up over her face. Pull a frame near the cut as well as at the bubble's start, and check both.
 
+20. **Each episode ends on its own closing scene, not the shared Dhoop one.** Rajat, 7 Dec 2026, on episode 2: "The last frame of dhoop knowing the sun location doesn't fit the reel". Fix: scene 4 is a new clip that pays off this episode's story (episode 2: Dadi and Dadu in a wide patch of winter sun, Dhoop in Dadi's lap). Keep the scene 4 caption pattern: a story line ending "Now you can too.", then the APARTMENTIQ line. 24 credits more per episode.
+
+21. **Check the people's movement frame by frame before using a clip.** Rajat, 7 Dec 2026: "Dadi's movement is abrupt and needs to be corrected." The first scene 1 clip had Dadi walk into the room and then spin round. Fix: pull the first 3 seconds at 6 frames a second and look for turns, reversals or jumps. Write prompts for one steady direction ("never turns around, no sudden turns or jumps").
+
 ## 5. Caption shape (approved on the first reel)
 
 1. The hook, 125 characters or fewer.

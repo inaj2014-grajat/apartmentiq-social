@@ -50,10 +50,10 @@ Flow settings for video: Omni 1.2 Flash, 9:16, 1 output, 8 seconds, 24 credits a
 | Scene 1 | 4.5 s | The hook, on screen from the first frame. Chip: `THE FLAT HUNT · EP n`. Dhoop does something that shows the hook. |
 | Scene 2 | 5 s | The turn: what the visit did not show. A new room or a new state of the room. |
 | Scene 3 | 5 s | Living with it in winter. The sub-line may name Dhoop ("Dhoop the cat naps under a lamp now"). |
-| Scene 4 | 5.5 s | **The same in every episode:** `clips/s4_home_in_the_sun.mp4` (the look test: Dhoop rolling in the sun at home, Chhaya under the sofa, Gutar on the railing, Meera and Kabir at the door). First 2.5 s: chip `THE RIGHT FLAT`, "Dhoop knows / where the sun is. / **Now you can too.**" Then chip `APARTMENTIQ` with the mark: "We trace the **real sun** / on your exact flat" · "hour by hour · season by season". |
+| Scene 4 | 5.5 s | **A new closing for each episode** (Rajat, 7 Dec 2026: the shared Dhoop scene "doesn't fit the reel"). It pays off this episode's story in the right flat. First 2.5 s: chip `THE RIGHT FLAT`, a story line ending "Now you can too." Then chip `APARTMENTIQ` with the mark: "We trace the **real sun** / on your exact flat" · "hour by hour · season by season". Episode 1 used `s4_home_in_the_sun.mp4`. |
 | End card | 5 s | The standard end card. |
 
-Three new clips an episode (72 credits). Scene 4 is already paid for: copy it from episode 1's `clips` folder.
+Four new clips an episode (96 credits), since scene 4 is now made for each episode.
 
 All captions go at the **top** (`"position": "top"`). Flow's sparkle mark sits at the bottom right and must stay uncovered, and the animals are in the lower half.
 
@@ -64,7 +64,7 @@ Caption starts "The Flat Hunt · Episode n · <title>" (a middle dot, not a colo
 | Ep | Title | Hook | Slot | State |
 |---|---|---|---|---|
 | 1 | The sample flat | The sample flat is sunny. Will yours be? | Thu 10 Dec | Built 28 Nov as `reel-r5.mp4` (with speech). Approved in Notion on 28 Nov. The first hook ("You toured the sample flat. You're buying another.") was dropped: Rajat found it "very confusing" |
-| 2 | Dadi has one question | Grandparents ask one question about a new flat. | Thu 17 Dec | Rescripted 7 Dec with Dadi and Dadu (Rajat: "All are good"). Clips made 7 Dec, 72 credits. Built with bubbles in `instagram/2026-12-17-flat-hunt-ep2-dadi/`. Voices: waiting for Rajat's pick of the auditions |
+| 2 | Dadi has one question | Grandparents ask one question about a new flat. | Thu 17 Dec | Rescripted 7 Dec with Dadi and Dadu (Rajat: "All are good"). Clips made 7 Dec; scene 1 remade and a new closing added on Rajat's feedback, 120 credits in all. Built with bubbles (r2) in `instagram/2026-12-17-flat-hunt-ep2-dadi/`. Voices: waiting for Rajat's pick of the auditions |
 | 2b | Low floor, high floor | Low floor. High floor. Same tower. Different winter. | not set | Scripted 28 Nov in `EPISODES_2-5.md`. Not built |
 | 3 | North-facing in December | North-facing. No direct sun all December. | Mon 21 Dec (needs a one-off publish run) | Scripted 28 Nov in `EPISODES_2-5.md`. Not built |
 | 4 | East-facing | East-facing. But what stands in the east? | Thu 24 Dec | Scripted 28 Nov in `EPISODES_2-5.md`. Not built |

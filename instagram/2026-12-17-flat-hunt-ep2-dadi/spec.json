@@ -5,11 +5,11 @@
  "slug": "flat-hunt-ep2-dadi",
  "series": "The Flat Hunt",
  "episode": 2,
- "revision": 1,
+ "revision": 2,
  "ai_footage": true,
  "scenes": [
   {
-   "clip": "clips/s1_grandparents_arrive.mp4",
+   "clip": "clips/s1_grandparents_arrive_r2.mp4",
    "in": 0.4,
    "frames": 108,
    "position": "top",
@@ -28,8 +28,8 @@
      "text": "Where does the sun come in?",
      "at": 0.8,
      "tip": [
-      175,
-      930
+      190,
+      960
      ],
      "box": [
       440,
@@ -124,17 +124,17 @@
    ]
   },
   {
-   "clip": "clips/s4_home_in_the_sun.mp4",
-   "in": 0.6,
+   "clip": "clips/s4_dadi_found_her_sun.mp4",
+   "in": 0.4,
    "frames": 132,
    "position": "top",
    "mood": "warm",
    "ambience_db": 6,
    "chip": "THE RIGHT FLAT",
    "lines": [
-    "Dhoop knows",
-    "where the sun is.",
-    "**Now you can too.**"
+    "Dadi found",
+    "**her winter sun.**",
+    "Now you can too."
    ],
    "size": 80,
    "then": {
@@ -150,29 +150,29 @@
    },
    "say": [
     {
-     "who": "Dhoop",
-     "text": "Sun for me.",
+     "who": "Dadi",
+     "text": "Now this is a flat.",
      "at": 0.6,
      "tip": [
-      330,
-      1385
+      450,
+      1000
      ],
      "box": [
-      270,
-      1270
+      330,
+      880
      ]
     },
     {
-     "who": "Chhaya",
-     "text": "Shade for me.",
-     "at": 1.5,
+     "who": "Dhoop",
+     "text": "Fine. We share.",
+     "at": 2.0,
      "tip": [
-      800,
-      1385
+      470,
+      1360
      ],
      "box": [
-      800,
-      1270
+      260,
+      1590
      ]
     }
    ]
