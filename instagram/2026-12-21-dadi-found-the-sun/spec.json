@@ -1,0 +1,175 @@
+{
+ "format": "carousel",
+ "pillar": "before-you-buy-or-rent",
+ "publish_date": "2026-12-21",
+ "slug": "dadi-found-the-sun",
+ "ai_footage": true,
+ "slides": [
+  {
+   "type": "hook",
+   "image": "dadi_heads_out",
+   "kicker": "WINTER AFTERNOON",
+   "size": 64,
+   "title": [
+    "No sun in the flat",
+    "after lunch.",
+    "**So Dadi went looking.**"
+   ],
+   "say": [
+    {
+     "who": "Kabir",
+     "text": "Mummy, where are you going?",
+     "tip": [
+      0.235,
+      0.5
+     ],
+     "box": [
+      0.326,
+      0.11
+     ]
+    },
+    {
+     "who": "Dadi",
+     "text": "Where the sun is.",
+     "tip": [
+      0.765,
+      0.4
+     ],
+     "box": [
+      0.7,
+      0.26
+     ]
+    }
+   ]
+  },
+  {
+   "type": "scene",
+   "image": "aunties_on_lawn",
+   "kicker": "DOWNSTAIRS",
+   "title": [
+    "She found it.",
+    "**And company.**"
+   ],
+   "sub": "Every sunny lawn has a winter club.",
+   "say": [
+    {
+     "who": "Neighbour",
+     "text": "Your flat too?",
+     "tip": [
+      0.62,
+      0.38
+     ],
+     "box": [
+      0.76,
+      0.11
+     ]
+    },
+    {
+     "who": "Dadi",
+     "text": "Gone after lunch.",
+     "tip": [
+      0.38,
+      0.36
+     ],
+     "box": [
+      0.22,
+      0.24
+     ]
+    }
+   ]
+  },
+  {
+   "type": "scene",
+   "image": "kabir_dilemma",
+   "kicker": "UPSTAIRS",
+   "title": [
+    "And Kabir started",
+    "**to wonder.**"
+   ],
+   "sub": "Was it the flat, or the question nobody asked?",
+   "say": [
+    {
+     "who": "Kabir",
+     "text": "Did I pick the wrong flat?",
+     "tip": [
+      0.43,
+      0.33
+     ],
+     "box": [
+      0.729,
+      0.26
+     ]
+    },
+    {
+     "who": "Meera",
+     "text": "We never asked about winter.",
+     "tip": [
+      0.23,
+      0.35
+     ],
+     "box": [
+      0.316,
+      0.099
+     ]
+    }
+   ]
+  },
+  {
+   "type": "fact",
+   "kicker": "16:00 ON 21 DEC",
+   "value": "15.5°",
+   "label": "How high the sun is over Noida, in the south-west.",
+   "sub": "A sun this low throws long shadows, so nearby towers can shade a flat for much of the afternoon."
+  },
+  {
+   "type": "list",
+   "kicker": "BEFORE YOU SIGN",
+   "title": [
+    "Ask about the",
+    "**winter afternoon.**"
+   ],
+   "items": [
+    "Where is the sun after lunch in December?",
+    "Where is it an hour before sunset?",
+    "What stands to the south and south-west?"
+   ]
+  },
+  {
+   "type": "end",
+   "title": [
+    "See the sun your flat",
+    "**actually gets.**"
+   ],
+   "cta": "Free report during pre-launch",
+   "url": "apartmentiq.in",
+   "sources": [
+    "Sun position: NOAA solar position equations, Noida 28.54°N,",
+    "flat ground, clear sky. Not a flat's sun hours."
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "display": "15.5°",
+   "script": "sun_facts.py",
+   "args": "--place noida --date 2026-12-21 --time 16:00",
+   "field": "altitude_deg",
+   "format": "{:.1f}°"
+  },
+  {
+   "display": "16:00",
+   "given": "clock time fed to sun_facts.py; an input"
+  },
+  {
+   "display": "28.54°N",
+   "script": "sun_facts.py",
+   "args": "--place noida --date 2026-12-21",
+   "field": "latitude_deg",
+   "format": "{:.2f}°N"
+  },
+  {
+   "display": "21 DEC",
+   "given": "date label"
+  }
+ ]
+}

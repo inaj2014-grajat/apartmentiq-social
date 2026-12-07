@@ -127,3 +127,21 @@ New pictures show daily life at home first. Use a site visit only when the story
 
 - A still made in Flow carries its own small sparkle mark in the picture. When that still is animated with a camera push-in, the old mark drifts while Flow's video mark stays put, so two sparkles can show for a second or two. Do not paint over either.
 - The sound in each clip (purr, meow, room tone) was asked for in the prompt but nobody has listened to it. Rajat plays each reel with sound before he approves.
+
+## Dadi and Dadu (added 2026-12-07)
+
+Rajat, 7 Dec 2026: "Add additional characters. Grandparents". He approved them with "All are good".
+
+| Name | Who | How to describe them in a picture prompt | Role |
+|---|---|---|---|
+| **Dadi** | Kabir's mother, about seventy | "the same grandmother (silver bun, round glasses, maroon cardigan over cream saree)", often knitting with red wool | Grew up with a courtyard and winter sun. Judges every flat by where she can sit in the sun. Dhoop's rival for the sunny spot. Warm and sharp; wins arguments. |
+| **Dadu** | Kabir's father, about seventy-five | "the same grandfather (white moustache, grey sleeveless sweater, brown muffler)", with a newspaper | Reads the paper in the sun and moves his chair to follow it. Does not believe in heaters. Slow and dry; few words. |
+
+They are visiting for the winter. Everyone calls them Dadi and Dadu. Meera calls them Mummy and Papa. No surnames, no city named.
+
+- **Reference picture:** `look/family_lineup_with_grandparents.png` (the whole family in one line-up). Attach it to every new picture prompt that has them; in Flow it is titled "Character line-up of fa...".
+- **Neighbour:** a generic speaker for other people in the society (for example the grandmothers on the lawn). The kit accepts `"who": "Neighbour"`.
+- **Pictures with them:** `dadu_morning_paper`, `dadu_chair_noon`, `dadi_takes_chair`, `dadi_skips_kitchen`, `dadi_sun_test`, `dadi_heads_out`, `aunties_on_lawn`, `kabir_dilemma` in `ig-kit/cast/`.
+- **Voices:** not chosen yet. Rajat auditions Dadi's and Dadu's voices before any line is used (natural North Indian accent, not stereotyped; pace set by punctuation).
+- **Episode 2** ("Dadi has one question", Thu 17 Dec 2026) introduces them.
+

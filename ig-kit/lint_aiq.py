@@ -201,7 +201,15 @@ def check_spec(spec):
             fail("the first scene must carry the hook text from frame 1")
 
 
-CAST = ["Meera", "Kabir", "Dhoop", "Chhaya", "Gutar"]
+CAST = ["Meera", "Kabir", "Dhoop", "Chhaya", "Gutar", "Dadi", "Dadu", "Neighbour"]  # Dadi, Dadu, Neighbour added 2026-12-07
+
+
+def check_accents(spec):
+    """2026-12-07: '**' must open and close on the same title line, or the renderer prints the marks."""
+    for k, part in enumerate(spec.get("slides", []), 1):
+        for line in part.get("title", []) or []:
+            if str(line).count("**") % 2:
+                fail(f"part {k}: title line {line!r} opens a highlight (**) it does not close on the same line")
 
 
 def check_say(spec):
@@ -258,6 +266,7 @@ def main():
     cap = open(a.caption, encoding="utf-8").read()
     check_spec(spec)
     check_say(spec)
+    check_accents(spec)
     backed = check_sources(spec)
     body = list(strings(spec.get("slides", []))) + list(strings(spec.get("scenes", []))) + list(strings(spec.get("end", {})))
     check_numbers(body, backed, "slides")

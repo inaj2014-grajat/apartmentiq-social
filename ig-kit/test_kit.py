@@ -86,6 +86,14 @@ def says(s):        s["slides"][0]["say"] = [{"who": "Dhoop", "text": "Sun! Mine
 def stranger(s):    says(s); s["slides"][0]["say"][0]["who"] = "The broker"
 def speech(s):      says(s); s["slides"][0]["say"][0]["text"] = "I would like to give a long talk about the sun"
 def on_mark(s):     says(s); s["slides"][0]["say"][0]["box"] = [0.80, 0.85]
+def open_accent(s): s["slides"][0]["title"] = ["Noon sun in **December:", "38.0°**"]
+CASES += [("2026-12-07: a highlight that is opened but not closed on the same title line is refused", mutate(open_accent), GOOD_CAP, 1, "highlight")]
+def dadi(s):        says(s); s["slides"][0]["say"][0]["who"] = "Dadi"
+def neighbour(s):   says(s); s["slides"][0]["say"][0]["who"] = "Neighbour"
+CASES += [
+    ("2026-12-07: Dadi, Dadu and a neighbour may speak (Rajat: \"Add additional characters. Grandparents\")", mutate_cast(dadi), CAST_CAP, 0, "RESULT PASS"),
+    ("a neighbour may speak", mutate_cast(neighbour), CAST_CAP, 0, "RESULT PASS"),
+]
 CASES += [
     ("a cast picture with a short line of speech passes", mutate_cast(says), CAST_CAP, 0, "RESULT PASS"),
     ("speech from someone who is not in the cast is refused", mutate_cast(stranger), CAST_CAP, 1, "is not in the cast"),

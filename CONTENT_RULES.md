@@ -62,6 +62,12 @@ shadow length is a fact about the sky over flat ground. It is never presented as
 
 14. **A flaw you can see is fixed before the post is shown. It is never shipped with a note.** The 15 Dec carousel went to Rajat with a slide whose picture did not show its words (the words said a far building's shadow can reach you; the balcony in the picture was not in shadow), and the report listed it as "the loosest picture". Rajat, 28 Nov 2026: "If you know there is a loose picture why do we have it". Fix: if the picture does not show what the words under it say, remake the picture (0 credits in a live chat) or change the words, then show the post. A report lists only what could not be fixed, and says why. In a scheduled run, which cannot make pictures, change the words to fit the best picture; if nothing fits, hold the post, title the row `HOLD: picture needed` and say so in the final message.
 
+15. **Show the script, then the storyboard, then build.** Rajat, 7 Dec 2026: "draft content for next week. Show me script for each first. Then create storyboards. And then the content itself." Fix: for a live week, send every script first and wait; then one free still per picture or scene, laid out as a storyboard with the words under each frame, and wait; then build. Scheduled runs are not affected.
+
+16. **Speech bubbles stay on reels even when the cast speaks aloud.** Rajat, 7 Dec 2026, approving the episode 2 storyboard: "Yes. Add text bubbles". Every spoken line also shows as a bubble, timed to when it is spoken.
+
+17. **A bubble that answers another sits lower than the bubble it answers.** People read top to bottom. Put the question higher, the reply lower, and never let one bubble's tail run behind another bubble. Found while placing the 21 Dec bubbles.
+
 ## 5. Caption shape (approved on the first reel)
 
 1. The hook, 125 characters or fewer.

@@ -825,6 +825,266 @@
      ]
     }
    }
+  },
+  {
+   "name": "dadu_morning_paper",
+   "shows": "Daily life. 9 AM on their balcony. Dadu reads the paper in a wooden armchair in the only sunny patch, at the left end. Dhoop the cat sits in the sun beside the chair.",
+   "light": "sun",
+   "use_for": "mornings at home; Dadu and the sun; the first beat of the moving-chair story",
+   "bubbles": {
+    "Dadu": {
+     "tip": [
+      0.265,
+      0.4
+     ],
+     "box": [
+      0.31,
+      0.13
+     ]
+    },
+    "Dhoop": {
+     "tip": [
+      0.2,
+      0.76
+     ],
+     "box": [
+      0.18,
+      0.6
+     ]
+    }
+   },
+   "file": "dadu_morning_paper.jpg",
+   "note": "Made 2026-12-07 in Flow (Nano Banana 2.1, 0 credits), with the family line-up (Dadi and Dadu added) as reference. A screen capture of Flow's viewer (about 959 x 718), not the downloaded original."
+  },
+  {
+   "name": "dadu_chair_noon",
+   "shows": "Daily life. The same balcony at noon. Dadu has dragged his chair to the middle, into the sun. Meera, carrying a laundry basket, trips over it. Dhoop lies in the sun under the chair.",
+   "light": "sun",
+   "use_for": "the sun patch moves; family life on the balcony; the second beat of the moving-chair story",
+   "bubbles": {
+    "Meera": {
+     "tip": [
+      0.27,
+      0.36
+     ],
+     "box": [
+      0.22,
+      0.12
+     ]
+    },
+    "Dadu": {
+     "tip": [
+      0.555,
+      0.4
+     ],
+     "box": [
+      0.62,
+      0.17
+     ]
+    }
+   },
+   "file": "dadu_chair_noon.jpg",
+   "note": "Made 2026-12-07 in Flow (Nano Banana 2.1, 0 credits), with the family line-up (Dadi and Dadu added) as reference. A screen capture of Flow's viewer (about 959 x 718), not the downloaded original."
+  },
+  {
+   "name": "dadi_takes_chair",
+   "shows": "Daily life. The same balcony in the afternoon. The light has gone cool; sun is left only on the right. Dadi sits in Dadu's armchair knitting, Dhoop asleep on her lap. Dadu stands beside her holding his paper, outwitted.",
+   "light": "sun in one corner only",
+   "use_for": "the last sun of the afternoon; Dadi and Dadu; the punchline of the moving-chair story",
+   "bubbles": {
+    "Dadu": {
+     "tip": [
+      0.335,
+      0.34
+     ],
+     "box": [
+      0.3,
+      0.12
+     ]
+    },
+    "Dadi": {
+     "tip": [
+      0.545,
+      0.4
+     ],
+     "box": [
+      0.72,
+      0.22
+     ]
+    }
+   },
+   "file": "dadi_takes_chair.jpg",
+   "note": "Made 2026-12-07 in Flow (Nano Banana 2.1, 0 credits), with the family line-up (Dadi and Dadu added) as reference. A screen capture of Flow's viewer (about 959 x 718), not the downloaded original."
+  },
+  {
+   "name": "dadi_skips_kitchen",
+   "shows": "A family visit to an empty new flat. Meera shows off the glossy kitchen. Dadi has walked the other way, to the balcony door, with Dhoop behind her. Kabir stands in the middle, amused.",
+   "light": "bright daylight",
+   "use_for": "a site visit with the grandparents; what the family looks at versus what matters in winter",
+   "bubbles": {
+    "Dadi": {
+     "tip": [
+      0.3,
+      0.38
+     ],
+     "box": [
+      0.3,
+      0.15
+     ]
+    },
+    "Meera": {
+     "tip": [
+      0.7,
+      0.36
+     ],
+     "box": [
+      0.78,
+      0.15
+     ]
+    },
+    "Kabir": {
+     "tip": [
+      0.545,
+      0.33
+     ],
+     "box": [
+      0.55,
+      0.13
+     ]
+    }
+   },
+   "file": "dadi_skips_kitchen.jpg",
+   "note": "Made 2026-12-07 in Flow (Nano Banana 2.1, 0 credits), with the family line-up (Dadi and Dadu added) as reference. A screen capture of Flow's viewer (about 959 x 718), not the downloaded original."
+  },
+  {
+   "name": "dadi_sun_test",
+   "shows": "The balcony of the empty flat. Dadi sits on the floor in the one patch of winter sun, eyes closed, with Dhoop pressed against her. Kabir and Meera watch from the doorway.",
+   "light": "sun",
+   "use_for": "testing a flat for winter sun; grandparents; the second beat of a site visit",
+   "bubbles": {
+    "Kabir": {
+     "tip": [
+      0.645,
+      0.35
+     ],
+     "box": [
+      0.44,
+      0.13
+     ]
+    },
+    "Dhoop": {
+     "tip": [
+      0.44,
+      0.69
+     ],
+     "box": [
+      0.2,
+      0.62
+     ]
+    },
+    "Dadi": {
+     "tip": [
+      0.52,
+      0.55
+     ],
+     "box": [
+      0.3,
+      0.4
+     ]
+    }
+   },
+   "file": "dadi_sun_test.jpg",
+   "note": "Made 2026-12-07 in Flow (Nano Banana 2.1, 0 credits), with the family line-up (Dadi and Dadu added) as reference. A screen capture of Flow's viewer (about 959 x 718), not the downloaded original."
+  },
+  {
+   "name": "dadi_heads_out",
+   "shows": "Daily life. Their living room after lunch in winter, dim, no sun, a tower close outside. Dadi wraps her shawl and heads out of the front door with knitting and peanuts, Dhoop at her feet. Kabir on the sofa with a laptop looks up, puzzled. Chhaya lies on the rug.",
+   "light": "no sun",
+   "use_for": "a flat that loses its sun by afternoon; grandparents going out to find sun",
+   "bubbles": {
+    "Kabir": {
+     "tip": [
+      0.235,
+      0.5
+     ],
+     "box": [
+      0.27,
+      0.3
+     ]
+    },
+    "Dadi": {
+     "tip": [
+      0.765,
+      0.4
+     ],
+     "box": [
+      0.66,
+      0.2
+     ]
+    }
+   },
+   "file": "dadi_heads_out.jpg",
+   "note": "Made 2026-12-07 in Flow (Nano Banana 2.1, 0 credits), with the family line-up (Dadi and Dadu added) as reference. A screen capture of Flow's viewer (about 959 x 718), not the downloaded original."
+  },
+  {
+   "name": "aunties_on_lawn",
+   "shows": "Daily life. The society garden on a winter afternoon. Dadi and three other grandmothers sit on a durrie in the sun with oranges, peanuts and tea. Dhoop is asleep in the middle of them.",
+   "light": "sun",
+   "use_for": "the society lawn as the winter sun spot; neighbours; grandparents",
+   "bubbles": {
+    "Dadi": {
+     "tip": [
+      0.38,
+      0.36
+     ],
+     "box": [
+      0.24,
+      0.14
+     ]
+    },
+    "Neighbour": {
+     "tip": [
+      0.62,
+      0.38
+     ],
+     "box": [
+      0.76,
+      0.14
+     ]
+    }
+   },
+   "file": "aunties_on_lawn.jpg",
+   "note": "Made 2026-12-07 in Flow (Nano Banana 2.1, 0 credits), with the family line-up (Dadi and Dadu added) as reference. A screen capture of Flow's viewer (about 959 x 718), not the downloaded original."
+  },
+  {
+   "name": "kabir_dilemma",
+   "shows": "Daily life. Kabir leans on their shaded balcony railing, worried, looking down at the sunny lawn where the grandmothers sit. Meera has a kind hand on his shoulder. Chhaya sleeps in the shade.",
+   "light": "shade on the balcony, sun on the lawn below",
+   "use_for": "doubting the flat you chose; shade upstairs and sun downstairs",
+   "bubbles": {
+    "Meera": {
+     "tip": [
+      0.23,
+      0.35
+     ],
+     "box": [
+      0.24,
+      0.12
+     ]
+    },
+    "Kabir": {
+     "tip": [
+      0.43,
+      0.33
+     ],
+     "box": [
+      0.7,
+      0.14
+     ]
+    }
+   },
+   "file": "kabir_dilemma.jpg",
+   "note": "Made 2026-12-07 in Flow (Nano Banana 2.1, 0 credits), with the family line-up (Dadi and Dadu added) as reference. A screen capture of Flow's viewer (about 959 x 718), not the downloaded original."
   }
  ]
 }

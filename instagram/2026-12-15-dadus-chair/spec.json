@@ -1,0 +1,183 @@
+{
+ "format": "carousel",
+ "pillar": "sun-fact",
+ "publish_date": "2026-12-15",
+ "slug": "dadus-chair",
+ "ai_footage": true,
+ "slides": [
+  {
+   "type": "hook",
+   "image": "dadu_morning_paper",
+   "kicker": "MORNING",
+   "size": 64,
+   "title": [
+    "Dadu moves his chair",
+    "all day. **He is**",
+    "**following the sun.**"
+   ],
+   "say": [
+    {
+     "who": "Dadu",
+     "text": "Peace and quiet.",
+     "tip": [
+      0.265,
+      0.4
+     ],
+     "box": [
+      0.31,
+      0.13
+     ]
+    },
+    {
+     "who": "Dhoop",
+     "text": "And sun.",
+     "tip": [
+      0.2,
+      0.76
+     ],
+     "box": [
+      0.18,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "type": "scene",
+   "image": "dadu_chair_noon",
+   "kicker": "NOON",
+   "title": [
+    "The sun moved.",
+    "**So did the chair.**"
+   ],
+   "sub": "Right into the middle of the balcony.",
+   "say": [
+    {
+     "who": "Meera",
+     "text": "Papa, again?",
+     "tip": [
+      0.27,
+      0.36
+     ],
+     "box": [
+      0.22,
+      0.12
+     ]
+    },
+    {
+     "who": "Dadu",
+     "text": "The sun moved. Not me.",
+     "tip": [
+      0.555,
+      0.4
+     ],
+     "box": [
+      0.62,
+      0.17
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "kicker": "WHERE THE SUN IS · 21 DEC",
+   "title": [
+    "The winter sun",
+    "**moves round the flat.**"
+   ],
+   "items": [
+    "09:00 · in the south-east",
+    "12:00 · in the south",
+    "15:00 · in the south-west"
+   ]
+  },
+  {
+   "type": "scene",
+   "image": "dadi_takes_chair",
+   "kicker": "AFTERNOON",
+   "title": [
+    "By afternoon the sun",
+    "**has a new owner.**"
+   ],
+   "sub": "Only one corner of the balcony still gets it.",
+   "say": [
+    {
+     "who": "Dadi",
+     "text": "My turn.",
+     "tip": [
+      0.545,
+      0.4
+     ],
+     "box": [
+      0.72,
+      0.12
+     ]
+    },
+    {
+     "who": "Dadu",
+     "text": "I only went inside once.",
+     "tip": [
+      0.335,
+      0.34
+     ],
+     "box": [
+      0.3,
+      0.235
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "kicker": "SO BEFORE YOU DECIDE",
+   "title": [
+    "Check all three",
+    "**directions.**"
+   ],
+   "items": [
+    "Morning: look south-east from the balcony.",
+    "Noon: look south.",
+    "Afternoon: look south-west.",
+    "Anything tall there can shade the flat."
+   ]
+  },
+  {
+   "type": "end",
+   "title": [
+    "See the sun your flat",
+    "**actually gets.**"
+   ],
+   "cta": "Free report during pre-launch",
+   "url": "apartmentiq.in",
+   "sources": [
+    "Sun position: NOAA solar position equations, Noida 28.54°N,",
+    "flat ground, clear sky. Not a flat's sun hours."
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "display": "09:00",
+   "given": "clock time fed to sun_facts.py; an input"
+  },
+  {
+   "display": "12:00",
+   "given": "clock time fed to sun_facts.py; an input"
+  },
+  {
+   "display": "15:00",
+   "given": "clock time fed to sun_facts.py; an input"
+  },
+  {
+   "display": "28.54°N",
+   "script": "sun_facts.py",
+   "args": "--place noida --date 2026-12-21",
+   "field": "latitude_deg",
+   "format": "{:.2f}°N"
+  },
+  {
+   "display": "21 DEC",
+   "given": "date label"
+  }
+ ]
+}
