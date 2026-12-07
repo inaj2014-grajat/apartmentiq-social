@@ -64,7 +64,8 @@ Caption starts "The Flat Hunt · Episode n · <title>" (a middle dot, not a colo
 | Ep | Title | Hook | Slot | State |
 |---|---|---|---|---|
 | 1 | The sample flat | The sample flat is sunny. Will yours be? | Thu 10 Dec | Built 28 Nov as `reel-r5.mp4` (with speech). Approved in Notion on 28 Nov. The first hook ("You toured the sample flat. You're buying another.") was dropped: Rajat found it "very confusing" |
-| 2 | Low floor, high floor | Low floor. High floor. Same tower. Different winter. | Thu 17 Dec | Scripted 28 Nov in `EPISODES_2-5.md`. Not built |
+| 2 | Dadi has one question | Grandparents ask one question about a new flat. | Thu 17 Dec | Rescripted 7 Dec with Dadi and Dadu (Rajat: "All are good"). Clips made 7 Dec, 72 credits. Built with bubbles in `instagram/2026-12-17-flat-hunt-ep2-dadi/`. Voices: waiting for Rajat's pick of the auditions |
+| 2b | Low floor, high floor | Low floor. High floor. Same tower. Different winter. | not set | Scripted 28 Nov in `EPISODES_2-5.md`. Not built |
 | 3 | North-facing in December | North-facing. No direct sun all December. | Mon 21 Dec (needs a one-off publish run) | Scripted 28 Nov in `EPISODES_2-5.md`. Not built |
 | 4 | East-facing | East-facing. But what stands in the east? | Thu 24 Dec | Scripted 28 Nov in `EPISODES_2-5.md`. Not built |
 | 5 | Where the neighbours dry their clothes | Look where the neighbours dry their clothes. | Thu 31 Dec | Scripted 28 Nov in `EPISODES_2-5.md`. Not built |

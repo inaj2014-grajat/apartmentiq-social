@@ -68,6 +68,10 @@ shadow length is a fact about the sky over flat ground. It is never presented as
 
 17. **A bubble that answers another sits lower than the bubble it answers.** People read top to bottom. Put the question higher, the reply lower, and never let one bubble's tail run behind another bubble. Found while placing the 21 Dec bubbles.
 
+18. **Click Flow's credit quote by element reference, never by screen position.** 7 Dec 2026: on the episode 2 scene 2 quote, a click by position landed on "Always approve in project" because the chat panel had shifted. That set the agent setting "Confirm before generating" to Never. It was set back to Always the same minute and checked after a reload (radio `aria-checked=true`); no extra credits were spent. Fix: find the radio named exactly "Approve" in the newest quote with `find`, click that reference, then read back that only "Approve" is checked. After any slip, open Agent settings and confirm "Always" before the next clip.
+
+19. **When a character moves during a reel scene, place the reply bubble for where they are at the end of the scene.** 7 Dec 2026, episode 2 scene 2: Dadi crouches while her bubble is on screen, and a bubble placed at her standing head ended up over her face. Pull a frame near the cut as well as at the bubble's start, and check both.
+
 ## 5. Caption shape (approved on the first reel)
 
 1. The hook, 125 characters or fewer.

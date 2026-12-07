@@ -1,0 +1,205 @@
+{
+ "format": "reel",
+ "pillar": "blind-spot",
+ "publish_date": "2026-12-17",
+ "slug": "flat-hunt-ep2-dadi",
+ "series": "The Flat Hunt",
+ "episode": 2,
+ "revision": 1,
+ "ai_footage": true,
+ "scenes": [
+  {
+   "clip": "clips/s1_grandparents_arrive.mp4",
+   "in": 0.4,
+   "frames": 108,
+   "position": "top",
+   "mood": "bright",
+   "ambience_db": 6,
+   "chip": "THE FLAT HUNT · EP 2",
+   "lines": [
+    "Grandparents ask",
+    "**one question**",
+    "about a new flat."
+   ],
+   "size": 84,
+   "say": [
+    {
+     "who": "Dadi",
+     "text": "Where does the sun come in?",
+     "at": 0.8,
+     "tip": [
+      175,
+      930
+     ],
+     "box": [
+      440,
+      720
+     ]
+    }
+   ]
+  },
+  {
+   "clip": "clips/s2_dadi_and_dhoop.mp4",
+   "in": 0.4,
+   "frames": 120,
+   "position": "top",
+   "mood": "warm",
+   "ambience_db": 6,
+   "chip": "IN WINTER",
+   "lines": [
+    "In winter, the sun is",
+    "**the best seat**",
+    "in the house."
+   ],
+   "size": 80,
+   "say": [
+    {
+     "who": "Dhoop",
+     "text": "Booked.",
+     "at": 0.8,
+     "tip": [
+      355,
+      1385
+     ],
+     "box": [
+      230,
+      860
+     ]
+    },
+    {
+     "who": "Dadi",
+     "text": "I'm older.",
+     "at": 3.0,
+     "tip": [
+      760,
+      860
+     ],
+     "box": [
+      905,
+      1110
+     ]
+    }
+   ]
+  },
+  {
+   "clip": "clips/s3_heater_not_sun.mp4",
+   "in": 0.4,
+   "frames": 120,
+   "position": "top",
+   "mood": "dark",
+   "ambience_db": 6,
+   "chip": "BY AFTERNOON",
+   "lines": [
+    "In many flats,",
+    "it is **gone by afternoon.**"
+   ],
+   "size": 80,
+   "say": [
+    {
+     "who": "Kabir",
+     "text": "Papa, we have a heater.",
+     "at": 0.8,
+     "tip": [
+      300,
+      790
+     ],
+     "box": [
+      420,
+      690
+     ]
+    },
+    {
+     "who": "Dadu",
+     "text": "A heater is not the sun.",
+     "at": 2.4,
+     "tip": [
+      740,
+      1080
+     ],
+     "box": [
+      690,
+      950
+     ]
+    }
+   ]
+  },
+  {
+   "clip": "clips/s4_home_in_the_sun.mp4",
+   "in": 0.6,
+   "frames": 132,
+   "position": "top",
+   "mood": "warm",
+   "ambience_db": 6,
+   "chip": "THE RIGHT FLAT",
+   "lines": [
+    "Dhoop knows",
+    "where the sun is.",
+    "**Now you can too.**"
+   ],
+   "size": 80,
+   "then": {
+    "at": 2.5,
+    "chip": "APARTMENTIQ",
+    "mark": true,
+    "lines": [
+     "We trace the **real sun**",
+     "on your exact flat"
+    ],
+    "sub": "hour by hour · season by season",
+    "size": 80
+   },
+   "say": [
+    {
+     "who": "Dhoop",
+     "text": "Sun for me.",
+     "at": 0.6,
+     "tip": [
+      330,
+      1385
+     ],
+     "box": [
+      270,
+      1270
+     ]
+    },
+    {
+     "who": "Chhaya",
+     "text": "Shade for me.",
+     "at": 1.5,
+     "tip": [
+      800,
+      1385
+     ],
+     "box": [
+      800,
+      1270
+     ]
+    }
+   ]
+  }
+ ],
+ "end": {
+  "title": [
+   "See the sun your flat",
+   "**actually gets.**"
+  ],
+  "cta": "Free report during pre-launch",
+  "cities": "NOIDA · GURUGRAM",
+  "url": "apartmentiq.in",
+  "footnote": [
+   "Scenes are illustrative.",
+   "Report numbers come from our 3D sun model."
+  ]
+ },
+ "end_seconds": 5,
+ "sources": [
+  {
+   "display": "3D",
+   "given": "product description from the live site, not a number"
+  },
+  {
+   "display": "2",
+   "given": "episode number of the series"
+  }
+ ]
+}
