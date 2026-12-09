@@ -1,0 +1,101 @@
+{
+ "format": "reel",
+ "pillar": "blind-spot",
+ "publish_date": "2026-12-26",
+ "slug": "flat-hunt-parking-gets-sun",
+ "series": "The Flat Hunt",
+ "ai_footage": true,
+ "voiced": true,
+ "end_seconds": 5,
+ "scenes": [
+  {
+   "clip": "clips/scene1.mp4",
+   "in": 0,
+   "frames": 180,
+   "position": "top",
+   "mood": "warm",
+   "ambience_db": -60,
+   "chip": "THE FLAT HUNT",
+   "lines": [
+    "We checked **parking.**",
+    "We forgot the **sun.**"
+   ],
+   "size": 84
+  },
+  {
+   "clip": "clips/scene2.mp4",
+   "in": 0,
+   "frames": 156,
+   "position": "top",
+   "mood": "bright",
+   "ambience_db": -60,
+   "chip": "FIRST WINTER",
+   "lines": [
+    "The parking gets sun.",
+    "**Our flat doesn't.**"
+   ],
+   "size": 80
+  },
+  {
+   "clip": "clips/scene3.mp4",
+   "in": 0,
+   "frames": 132,
+   "position": "top",
+   "mood": "dark",
+   "ambience_db": -60,
+   "chip": "NOON IN DECEMBER",
+   "lines": [
+    "Ask about winter sun",
+    "**before you sign.**"
+   ],
+   "size": 80
+  },
+  {
+   "clip": "clips/scene4.mp4",
+   "in": 0,
+   "frames": 132,
+   "position": "top",
+   "mood": "warm",
+   "ambience_db": -60,
+   "chip": "THE RIGHT FLAT",
+   "lines": [
+    "Dhoop knows",
+    "where the sun is.",
+    "**Now you can too.**"
+   ],
+   "size": 80,
+   "then": {
+    "at": 3.3,
+    "chip": "APARTMENTIQ",
+    "mark": true,
+    "lines": [
+     "We trace the **real sun**",
+     "on your exact flat"
+    ],
+    "sub": "hour by hour · season by season",
+    "size": 80
+   }
+  }
+ ],
+ "end": {
+  "title": [
+   "See the sun your flat",
+   "**actually gets.**"
+  ],
+  "cta": "Free report during pre-launch",
+  "cities": "NOIDA · GURUGRAM",
+  "url": "apartmentiq.in",
+  "footnote": [
+   "Scenes are illustrative.",
+   "Report numbers come from our 3D sun model."
+  ]
+ },
+ "sources": [
+  {
+   "display": "3D",
+   "given": "product description from the live site, not a number"
+  }
+ ],
+ "speech": "lip-synced close-ups, no bubbles",
+ "revision": 4
+}

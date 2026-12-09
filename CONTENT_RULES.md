@@ -64,7 +64,7 @@ shadow length is a fact about the sky over flat ground. It is never presented as
 
 15. **Show the script, then the storyboard, then build.** Rajat, 7 Dec 2026: "draft content for next week. Show me script for each first. Then create storyboards. And then the content itself." Fix: for a live week, send every script first and wait; then one free still per picture or scene, laid out as a storyboard with the words under each frame, and wait; then build. Scheduled runs are not affected.
 
-16. **Speech bubbles stay on reels even when the cast speaks aloud.** Rajat, 7 Dec 2026, approving the episode 2 storyboard: "Yes. Add text bubbles". Every spoken line also shows as a bubble, timed to when it is spoken.
+16. **Speech bubbles stay on reels even when the cast speaks aloud.** (Replaced for voiced reels by lesson 22, 9 Dec 2026.) Rajat, 7 Dec 2026, approving the episode 2 storyboard: "Yes. Add text bubbles". Every spoken line also shows as a bubble, timed to when it is spoken.
 
 17. **A bubble that answers another sits lower than the bubble it answers.** People read top to bottom. Put the question higher, the reply lower, and never let one bubble's tail run behind another bubble. Found while placing the 21 Dec bubbles.
 
@@ -75,6 +75,16 @@ shadow length is a fact about the sky over flat ground. It is never presented as
 20. **Each episode ends on its own closing scene, not the shared Dhoop one.** Rajat, 7 Dec 2026, on episode 2: "The last frame of dhoop knowing the sun location doesn't fit the reel". Fix: scene 4 is a new clip that pays off this episode's story (episode 2: Dadi and Dadu in a wide patch of winter sun, Dhoop in Dadi's lap). Keep the scene 4 caption pattern: a story line ending "Now you can too.", then the APARTMENTIQ line. 24 credits more per episode.
 
 21. **Check the people's movement frame by frame before using a clip.** Rajat, 7 Dec 2026: "Dadi's movement is abrupt and needs to be corrected." The first scene 1 clip had Dadi walk into the room and then spin round. Fix: pull the first 3 seconds at 6 frames a second and look for turns, reversals or jumps. Write prompts for one steady direction ("never turns around, no sudden turns or jumps").
+
+22. **Voiced reels use lip-synced close-ups and subtitles, not speech bubbles.** Rajat, 9 Dec 2026, on "The parking gets sun": "1st frame meera's audio and lips are not in sync. why do we needbubbles now.. we should create frames in closeup, different views so that we know who is talking and in what context... make it a professional reel", then "I need captions". Fix: each spoken line is its own close-up of the speaker, made in Flow with the speaker saying the line. Then ElevenLabs Voice Changer turns Flow's audio into the approved voice, which keeps the lip timing. Each line is burnt in as a subtitle with the speaker's name. This replaces lesson 16 for voiced reels. Reels without voices keep bubbles.
+
+23. **Use a voice only after Rajat has heard and approved it.** Approved voices (9 Dec 2026): Kabir, Meera and Dhoop are saved in ElevenLabs "My voices"; Chhaya is the library voice Lalita. Rajat on the drafts: Dhoop "needs to be heavy", "more havier"; Meera "can be slightly more girly". A first attempt used voices he had not approved. Rajat: "use the approved accents".
+
+24. **Make voice audio only on a paid ElevenLabs plan.** Audio made on the Free plan has no commercial licence, and it never gains one later. On 9 Dec 2026 the Starter plan had lapsed, so all 8 lines of "The parking gets sun" were redone after Rajat resubscribed. Fix: before any TTS or Voice Changer run, check that the plan is paid and active. If it is not, stop and tell Rajat. Never pay or subscribe yourself.
+
+25. **Check every spoken line in the final mix, not only in each clip.** In the mix, Kabir's "All yes" was heard as "Oh, yes". A paid Voice Changer clip also added a non-speech sound after Chhaya's line, under the end card. Fix: run speech-to-text on each clip and again on the final mix. Every line must read correctly and fall inside its subtitle window. Also compare the level after each line with the source. Fade out any sound that is not speech.
+
+26. **The sun point must be visible at a glance.** Rajat, 9 Dec 2026, on the parking scene: "The car should be more sunny. Yes. Need more contrast". Fix: when a scene is about sun against shade, the sunlit part must be clearly brighter and warmer than the shaded part. Check the still before spending credits on video.
 
 ## 5. Caption shape (approved on the first reel)
 
