@@ -68,6 +68,7 @@ Caption starts "The Flat Hunt · Episode n · <title>" (a middle dot, not a colo
 | 2b | Low floor, high floor | Low floor. High floor. Same tower. Different winter. | not set | Scripted 28 Nov in `EPISODES_2-5.md`. Not built |
 | 3 | North-facing in December | North-facing. No direct sun all December. | Mon 21 Dec (needs a one-off publish run) | Scripted 28 Nov in `EPISODES_2-5.md`. Not built |
 | 4 | East-facing | East-facing. But what stands in the east? | Thu 24 Dec | Scripted 28 Nov in `EPISODES_2-5.md`. Not built |
+| 4b | Dadi went looking | No sun after lunch. So Dadi went looking. | Thu 24 Dec | Voiced. Script and state in `EP_dadi-went-looking.md`. 4 of 5 clips made 10 Dec; clip 4 waits on Flow credits; Dadi's voice waits on Rajat's audition |
 | 5 | Where the neighbours dry their clothes | Look where the neighbours dry their clothes. | Thu 31 Dec | Scripted 28 Nov in `EPISODES_2-5.md`. Not built |
 
 Episodes 2 to 5 are scripted with the cast in `EPISODES_2-5.md` (hook, scenes, speech, still prompts). Rajat set episode 1 to Approved in Notion on 28 Nov 2026. Each later episode still needs his go before its video: 72 credits an episode. The first notes, written for live action, are in `REEL_CONCEPTS_2026-11-28.md` on Rajat's PC (`marketing\instagram\`).
