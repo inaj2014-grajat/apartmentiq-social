@@ -68,7 +68,7 @@ Caption starts "The Flat Hunt · Episode n · <title>" (a middle dot, not a colo
 | 2b | Low floor, high floor | Low floor. High floor. Same tower. Different winter. | not set | Scripted 28 Nov in `EPISODES_2-5.md`. Not built |
 | 3 | North-facing in December | North-facing. No direct sun all December. | Mon 21 Dec (needs a one-off publish run) | Scripted 28 Nov in `EPISODES_2-5.md`. Not built |
 | 4 | East-facing | East-facing. But what stands in the east? | Thu 24 Dec | Scripted 28 Nov in `EPISODES_2-5.md`. Not built |
-| 4b | Dadi went looking | No sun after lunch. So Dadi went looking. | Thu 24 Dec | Voiced. Script and state in `EP_dadi-went-looking.md`. 4 of 5 clips made 10 Dec; clip 4 waits on Flow credits; Dadi's voice waits on Rajat's audition |
+| 4b | Dadi went looking | No sun after lunch. So Dadi went looking. | Thu 24 Dec | Voiced. Script and state in `EP_dadi-went-looking.md`. 4 of 5 clips made 10 Dec; clip 4 waits on Flow credits; Dadi's voice approved 10 Dec |
 | 5 | Where the neighbours dry their clothes | Look where the neighbours dry their clothes. | Thu 31 Dec | Scripted 28 Nov in `EPISODES_2-5.md`. Not built |
 
 Episodes 2 to 5 are scripted with the cast in `EPISODES_2-5.md` (hook, scenes, speech, still prompts). Rajat set episode 1 to Approved in Notion on 28 Nov 2026. Each later episode still needs his go before its video: 72 credits an episode. The first notes, written for live action, are in `REEL_CONCEPTS_2026-11-28.md` on Rajat's PC (`marketing\instagram\`).
@@ -144,6 +144,6 @@ They are visiting for the winter. Everyone calls them Dadi and Dadu. Meera calls
 - **Reference picture:** `look/family_lineup_with_grandparents.png` (the whole family in one line-up). Attach it to every new picture prompt that has them; in Flow it is titled "Character line-up of fa...".
 - **Neighbour:** a generic speaker for other people in the society (for example the grandmothers on the lawn). The kit accepts `"who": "Neighbour"`.
 - **Pictures with them:** `dadu_morning_paper`, `dadu_chair_noon`, `dadi_takes_chair`, `dadi_skips_kitchen`, `dadi_sun_test`, `dadi_heads_out`, `aunties_on_lawn`, `kabir_dilemma` in `ig-kit/cast/`.
-- **Voices:** not chosen yet. Rajat auditions Dadi's and Dadu's voices before any line is used (natural North Indian accent, not stereotyped; pace set by punctuation).
+- **Voices:** Dadi's is approved (10 Dec 2026, Rajat: "dadi 2"): the designed voice "Dadi" in ElevenLabs "My voices". The unpicked options "Dadi 1" and "Dadi 3" are still there until Rajat says to delete them. Dadu's voice is not chosen yet; Rajat auditions it before any line is used (natural North Indian accent, not stereotyped; pace set by punctuation).
 - **Episode 2** ("Dadi has one question", Thu 17 Dec 2026) introduces them.
 

@@ -20,5 +20,5 @@ No numbers on screen or in the caption. Afternoon sun in December is low and in 
 - Stills made in Flow (project "Nov 25 - 18:51"): "Man looking at front door" (1a), "Grandmother and cat at door" (1b), "Grandmothers sitting on lawn" (2), "Man looking from balcony" (3, light edited so the lawn reads sunny), "Woman serving tea to grandmother" (4, light edited for hard sun and the dog moved into shade). Each checked by eye against SERIES.md "What to check".
 - Clips made (Omni 1.2 Flash, 8 s, 720p): "Man talking to grandmother" (1a), "Grandmother speaking and leaving" (1b), "Cat speaking on lawn" (2), "Man questioning flat choice on balcony" (3). Only a low-resolution frame check so far; lip-sync and movement not yet checked frame by frame (lesson 21).
 - Clip 4 NOT made: Flow balance went from 194 to 2 credits across four approved 24-credit quotes. 96 credits unaccounted for (unverified cause). Credits reset 24 Dec 18:55 IST.
-- Dadi's voice: three Voice Design previews made in ElevenLabs on 10 Dec, waiting for Rajat to audition and save one as "Dadi" (lesson 23).
+- Dadi's voice: approved 10 Dec 2026 (Rajat: "dadi 2"), saved as "Dadi" in ElevenLabs "My voices".
 - Not done: download clips, Voice Changer to the approved voices, assembly with reel.py, lint, Notion row.
