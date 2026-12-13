@@ -6,7 +6,7 @@ Four scripts. Run every one with `python3 -I` from the repo root.
 |---|---|---|
 | `sun_facts.py` | Prints sun numbers for a place and date | Before writing any number |
 | `render.py` | Draws a carousel from `spec.json` | Carousels |
-| `reel.py` | Builds a reel from clips + `spec.json` | Reels |
+| `reel.py` | Builds a reel from clips + `spec.json`, or from cast pictures and sun diagrams (still reels) | Reels |
 | `lint_aiq.py` | The gate. Exit 1 = do not publish | Every draft, and again before publishing |
 | `test_kit.py` | Plants faults and proves the gate refuses them | After any change to the kit |
 
@@ -101,6 +101,24 @@ Rule: `CONTENT_RULES.md` section 7 item 8. Voices: `series/the-flat-hunt/SERIES.
 - `who` must be Meera, Kabir, Dhoop, Chhaya or Gutar. Six words at most. Two bubbles at most.
 - The kit stops if a bubble runs off the picture, sits in a reel's top caption band, or touches the bottom right corner where Flow's mark is. `test_kit.py`: 23/23 on 28 Nov 2026.
 - Always look at the result. The kit cannot tell whether a bubble covers a face.
+
+## Still reels (2026-12-13)
+
+Rule: `CONTENT_RULES.md` section 9. The 0-credit fallback when Flow credits run out.
+
+```json
+{"still": "no_sun_patch", "frames": 96, "position": "top", "chip": "THE FLAT HUNT", "lines": ["..."],
+ "say": [{"who": "Dhoop", "text": "Not in here.", "at": 2.3, "tip": [0.45, 0.72], "box": [0.23, 0.62]}]}
+{"diagram": {"type": "noon_angle", "place": "noida", "dates": ["2026-12-21", "2026-06-21"],
+             "labels": ["21 DEC · 38.0°", "21 JUN · 84.9°"]}, "frames": 120, "position": "top", "lines": ["..."]}
+```
+
+- A scene takes exactly one of `clip`, `still` or `diagram`. Still and diagram scenes need `"position": "top"`.
+- `still`: the whole picture as a card (912x684 at y 640). `say` uses the picture's fractions from `cast.json`, at bubble size 40. The kit stops a bubble that runs off the picture or covers the picture's Flow mark.
+- `diagram`: the noon sun's angle above the southern horizon, to scale. The first date's sun climbs from 0.5 s to 2.7 s; a second date appears as a dashed ray. Labels must read exactly as `sun_facts.py` prints them, or the build stops ("TYPED NUMBER"). No speech on a diagram.
+- No room sound in these scenes; the music bed carries them.
+- Example: `examples/still-reel/` (lints clean; built in `test_kit.py`). `test_kit.py`: 36/36 on 13 Dec 2026.
+- Seen while testing: a `say` tip that sits level with the bottom of its box gets a short tail. Look at the frame; if the tail is hard to see, move the box up a little toward the middle.
 
 ## Limits found while drafting the December carousels (2026-11-28)
 

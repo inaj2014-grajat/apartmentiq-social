@@ -1,0 +1,107 @@
+{
+ "format": "reel",
+ "publish_date": "2026-12-20",
+ "ai_footage": true,
+ "end_seconds": 3,
+ "scenes": [
+  {
+   "still": "no_sun_patch",
+   "frames": 96,
+   "position": "top",
+   "mood": "dark",
+   "chip": "THE FLAT HUNT",
+   "lines": [
+    "The flat looked fine.",
+    "**Then the cat checked.**"
+   ],
+   "size": 72,
+   "say": [
+    {
+     "who": "Meera",
+     "text": "It's daytime, Dhoop.",
+     "at": 0.8,
+     "tip": [
+      0.51,
+      0.34
+     ],
+     "box": [
+      0.33,
+      0.2
+     ]
+    },
+    {
+     "who": "Dhoop",
+     "text": "Not in here.",
+     "at": 2.3,
+     "tip": [
+      0.45,
+      0.72
+     ],
+     "box": [
+      0.23,
+      0.62
+     ]
+    }
+   ]
+  },
+  {
+   "diagram": {
+    "type": "noon_angle",
+    "place": "noida",
+    "dates": [
+     "2026-12-21",
+     "2026-06-21"
+    ],
+    "labels": [
+     "21 DEC · 38.0°",
+     "21 JUN · 84.9°"
+    ]
+   },
+   "frames": 120,
+   "position": "top",
+   "mood": "build",
+   "chip": "SUN FACTS · NOIDA",
+   "lines": [
+    "In December the noon sun",
+    "sits only **38.0°** high."
+   ],
+   "size": 68,
+   "sub": "Flat ground, clear sky."
+  }
+ ],
+ "end": {
+  "title": [
+   "See the sun your flat",
+   "**actually gets.**"
+  ],
+  "footnote": [
+   "Scenes are illustrative."
+  ]
+ },
+ "sources": [
+  {
+   "display": "38.0°",
+   "script": "sun_facts.py",
+   "args": "--place noida --date 2026-12-21",
+   "field": "noon_altitude_deg",
+   "format": "{:.1f}°"
+  },
+  {
+   "display": "84.9°",
+   "script": "sun_facts.py",
+   "args": "--place noida --date 2026-06-21",
+   "field": "noon_altitude_deg",
+   "format": "{:.1f}°"
+  },
+  {
+   "display": "21 DEC",
+   "given": "date label for the diagram"
+  },
+  {
+   "display": "21 JUN",
+   "given": "date label for the diagram"
+  }
+ ],
+ "slug": "still-reel-example",
+ "note": "Worked example of a still reel (CONTENT_RULES.md section 9). Built with 0 Flow clips. Copy it; do not publish it."
+}

@@ -69,7 +69,8 @@ def strings(obj):
         yield obj
     elif isinstance(obj, dict):
         for k, v in obj.items():
-            if k in ("type", "tone", "size", "clip", "position"):
+            # "dates" are a diagram's inputs (never drawn as text) and "still" is a picture name (2026-12-13)
+            if k in ("type", "tone", "size", "clip", "position", "still", "dates"):
                 continue
             yield from strings(v)
     elif isinstance(obj, list):
@@ -196,6 +197,18 @@ def check_spec(spec):
             fail(f"reel length {total:.1f} s is outside 8 to 45 s")
         if any("clip" in s for s in sc) and not spec.get("ai_footage"):
             fail("reel uses clips: set ai_footage true")
+        # 2026-12-13: still reels. A scene may show a cast picture ("still") in place of a Flow clip.
+        stills = [(k + 1, s.get("still")) for k, s in enumerate(sc) if s.get("still")]
+        if stills:
+            try:
+                lib = [c["name"] for c in json.load(open(os.path.join(HERE, "cast", "cast.json"), encoding="utf-8"))["pictures"]]
+            except Exception as e:
+                lib = []; fail(f"cannot read ig-kit/cast/cast.json: {e}")
+            for k, name in stills:
+                if name not in lib:
+                    fail(f"scene {k}: picture {name!r} is not in the cast library (ig-kit/cast/cast.json)")
+            if not spec.get("ai_footage"):
+                fail("reel uses cast pictures: set ai_footage true (the caption then needs 'Scenes are illustrative.')")
         first = sc[0] if sc else {}
         if not first.get("lines"):
             fail("the first scene must carry the hook text from frame 1")

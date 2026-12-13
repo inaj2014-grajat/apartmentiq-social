@@ -116,9 +116,73 @@ RENDER_CASES = [  # name, spec, expected exit code (0 or non-zero), text that mu
     ("render: a speech bubble over Flow's mark is refused", mutate_cast(on_mark), 1, "covers Flow's mark", None),
 ]
 
+# 2026-12-13: still reels, the 0-credit fallback when Flow credits run out (Rajat: "Sure", on adding the format).
+# A scene takes a cast picture ("still") or a sun diagram ("diagram") in place of a Flow clip.
+STILL_SPEC = {
+    "format": "reel", "publish_date": "2026-12-20", "ai_footage": True, "end_seconds": 3,
+    "scenes": [
+        {"still": "no_sun_patch", "frames": 96, "position": "top", "mood": "dark", "chip": "THE FLAT HUNT",
+         "lines": ["The flat looked fine.", "**Then the cat checked.**"], "size": 72,
+         "say": [{"who": "Meera", "text": "It's daytime, Dhoop.", "at": 0.8, "tip": [0.51, 0.34], "box": [0.33, 0.2]},
+                 {"who": "Dhoop", "text": "Not in here.", "at": 2.3, "tip": [0.45, 0.72], "box": [0.23, 0.62]}]},
+        {"diagram": {"type": "noon_angle", "place": "noida", "dates": ["2026-12-21", "2026-06-21"],
+                     "labels": ["21 DEC · 38.0°", "21 JUN · 84.9°"]},
+         "frames": 120, "position": "top", "mood": "build", "chip": "SUN FACTS · NOIDA",
+         "lines": ["In December the noon sun", "sits only **38.0°** high."], "size": 68,
+         "sub": "Flat ground, clear sky."},
+    ],
+    "end": {"title": ["See the sun your flat", "**actually gets.**"], "footnote": ["Scenes are illustrative."]},
+    "sources": [
+        {"display": "38.0°", "script": "sun_facts.py", "args": "--place noida --date 2026-12-21", "field": "noon_altitude_deg", "format": "{:.1f}°"},
+        {"display": "84.9°", "script": "sun_facts.py", "args": "--place noida --date 2026-06-21", "field": "noon_altitude_deg", "format": "{:.1f}°"},
+        {"display": "21 DEC", "given": "date label for the diagram"},
+        {"display": "21 JUN", "given": "date label for the diagram"},
+    ],
+}
+STILL_CAP = "The flat looked fine. Then the cat checked.\n\nFree sun report during pre-launch. apartmentiq.in\n\nScenes are illustrative.\n\n#ApartmentIQ #Noida"
+def mutate_still(fn):
+    s = copy.deepcopy(STILL_SPEC); fn(s); return s
+def st_unknown(s):  s["scenes"][0]["still"] = "some_other_photo"
+def st_noflag(s):   s["ai_footage"] = False
+def st_typed(s):    s["scenes"][1]["diagram"]["labels"][0] = "21 DEC · 41.0°"; s["sources"][0]["display"] = "41.0°"
+def st_onmark(s):   s["scenes"][0]["say"][1]["box"] = [0.74, 0.82]
+def st_dsay(s):     s["scenes"][1]["say"] = [{"who": "Dhoop", "text": "Low.", "at": 0.8, "tip": [0.5, 0.5], "box": [0.5, 0.3]}]
+def st_low(s):      s["scenes"][0]["position"] = "low"
+CASES += [
+    ("still reel: a good still reel passes the lint", STILL_SPEC, STILL_CAP, 0, "RESULT PASS"),
+    ("still reel: a picture not in the cast library is refused by the lint", mutate_still(st_unknown), STILL_CAP, 1, "not in the cast library"),
+    ("still reel: cast pictures without ai_footage true are refused", mutate_still(st_noflag), STILL_CAP, 1, "set ai_footage true"),
+    ("still reel: a typed number in a diagram label is refused by the lint", mutate_still(st_typed), STILL_CAP, 1, "TYPED NUMBER"),
+]
+
+
+def build(spec):
+    with tempfile.TemporaryDirectory() as d:
+        json.dump(spec, open(f"{d}/spec.json", "w", encoding="utf-8"), ensure_ascii=False)
+        r = subprocess.run([sys.executable, "-I", f"{HERE}/reel.py", f"{d}/spec.json", d], capture_output=True, text=True)
+        made = sorted(f for f in os.listdir(d) if f.endswith((".mp4", ".jpg")))
+        if r.returncode == 0 and os.environ.get("KEEP_STILL_TEST"):
+            import shutil; shutil.copy(f"{d}/reel.mp4", os.environ["KEEP_STILL_TEST"])
+        return r.returncode, r.stdout + r.stderr, made
+
+
+BUILD_CASES = [  # name, spec, expected exit (0 or non-zero), text that must appear, file that must exist
+    ("build: a still reel is built with 0 Flow clips", STILL_SPEC, 0, "reel.mp4", "reel.mp4"),
+    ("build: a picture not in the cast library is refused", mutate_still(st_unknown), 1, "not in the cast library", None),
+    ("build: a diagram label that differs from sun_facts.py is refused", mutate_still(st_typed), 1, "TYPED NUMBER", None),
+    ("build: a speech bubble over the picture's Flow mark is refused", mutate_still(st_onmark), 1, "covers Flow's mark", None),
+    ("build: speech on a diagram scene is refused", mutate_still(st_dsay), 1, "no speech on a diagram", None),
+    ("build: a still scene with the caption low is refused", mutate_still(st_low), 1, "caption at the top", None),
+]
+
 bad = 0
 for name, spec, want, needle, must in RENDER_CASES:
     code, out, made = render(spec)
+    ok = (code == 0) == (want == 0) and needle in out and (must is None or must in made)
+    bad += not ok
+    print(("ok   " if ok else "WRONG"), name, "" if ok else f"\n      exit {code}; made {made}; output:\n{out[-600:]}")
+for name, spec, want, needle, must in BUILD_CASES:
+    code, out, made = build(spec)
     ok = (code == 0) == (want == 0) and needle in out and (must is None or must in made)
     bad += not ok
     print(("ok   " if ok else "WRONG"), name, "" if ok else f"\n      exit {code}; made {made}; output:\n{out[-600:]}")
@@ -127,6 +191,6 @@ for name, spec, cap, want, needle in CASES:
     ok = code == want and needle in out
     bad += not ok
     print(("ok   " if ok else "WRONG"), name, "" if ok else f"\n      exit {code}, wanted {want}; output:\n{out}")
-N = len(CASES) + len(RENDER_CASES)
+N = len(CASES) + len(RENDER_CASES) + len(BUILD_CASES)
 print(f"{N - bad}/{N} cases behave as expected")
 sys.exit(1 if bad else 0)

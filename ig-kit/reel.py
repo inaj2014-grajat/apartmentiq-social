@@ -42,6 +42,20 @@ SPEC (reel)
   tip = the speaker's head, box = the bubble's centre, in pixels of the 1080x1920 frame. Find them by
   pulling a frame at that moment and looking: the animals move. 6 words at most. Keep bubbles below
   y 590 when the caption is at the top, and out of the bottom right corner (Flow's mark).
+
+STILL REELS (2026-12-13): the 0-credit fallback when Flow credits run out. Rule: CONTENT_RULES.md section 9.
+A scene may take one of these in place of "clip". Both need "position": "top".
+"still": "<name>"   a picture from ig-kit/cast/ (cast.json), shown whole as a card (912x684 at y 640), never
+                    cropped or covered. Its "say" uses the picture's fractions from cast.json, as on a carousel:
+                    {"who": "Dhoop", "text": "Not in here.", "at": 2.3, "tip": [0.45, 0.72], "box": [0.23, 0.62]}
+                    A bubble must stay on the picture and off the picture's Flow mark (bottom right).
+"diagram": {"type": "noon_angle", "place": "noida", "dates": ["2026-12-21", "2026-06-21"],
+            "labels": ["21 DEC · 38.0°", "21 JUN · 84.9°"]}
+                    the noon sun's angle above the southern horizon, drawn to scale. The first date's sun climbs
+                    to its angle; the others appear as dashed rays for comparison. Each label must read exactly
+                    "<day> <MON> · <noon_altitude_deg, 1 decimal>°" as sun_facts.py prints it, or the build
+                    stops. The labels are also checked by lint_aiq.py against spec.sources. No speech here.
+A still or diagram scene has no room sound; the music bed carries it.
 """
 import json, math, os, subprocess, sys
 import numpy as np
@@ -50,10 +64,15 @@ from scipy.signal import butter, sosfilt, fftconvolve
 from scipy.io import wavfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from render import F, MONO, diamond, spans, text_w, draw_line, bubble, NAVY, EMER, ACCENT, WHITE, ONNAVY, ONNAVY_M  # noqa: E402
+from render import F, MONO, diamond, spans, text_w, draw_line, bubble, cast_image, NAVY, EMER, ACCENT, WHITE, ONNAVY, ONNAVY_M, LINE, TONE  # noqa: E402
+import sun_facts  # noqa: E402
+import datetime as dt  # noqa: E402
 
 W, H, FPS = 1080, 1920, 24
 TOP, LOW = 400, 1350
+CARD_X, CARD_Y, CARD_W, CARD_H = 84, 640, 912, 684  # still and diagram scenes (2026-12-13)
+SAY_CARD = 40  # bubble size on a still card
+MONTHS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
 ENC = ["-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", str(FPS),
        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-an"]
 
@@ -144,6 +163,114 @@ def still(idx, dur):
     return f"[{idx}:v]format=rgba,loop=loop=-1:size=1:start=0,setpts=N/({FPS}*TB),trim=duration={dur}"
 
 
+
+# ---------- still reels (2026-12-13): a cast picture or a sun diagram in place of a Flow clip ----------
+def check_base(k, sc):
+    """Refuse a bad still or diagram scene before anything is built. Returns the diagram's angles, if any."""
+    kinds = [x for x in ("clip", "still", "diagram") if x in sc]
+    assert len(kinds) == 1, f"scene {k + 1}: give exactly one of clip, still or diagram (it has {kinds or 'none'})"
+    if kinds[0] == "clip":
+        return None
+    assert sc.get("position") == "top", f"scene {k + 1}: a still or diagram scene needs its caption at the top (\"position\": \"top\")"
+    if kinds[0] == "still":
+        cast_image(sc["still"])  # stops if the name is not in cast.json
+        keep = (CARD_W * 0.80, CARD_H * 0.74, CARD_W, CARD_H)  # the picture's own Flow mark, as on a carousel
+        for b in sc.get("say", []):
+            layer = Image.new("RGBA", (CARD_W, CARD_H), (0, 0, 0, 0))
+            bubble(layer, b["who"], b["text"], (b["tip"][0] * CARD_W, b["tip"][1] * CARD_H),
+                   (b["box"][0] * CARD_W, b["box"][1] * CARD_H), SAY_CARD, keep_out=keep)
+        return None
+    dg = sc["diagram"]
+    assert dg.get("type") == "noon_angle", f"scene {k + 1}: unknown diagram type {dg.get('type')!r} (only noon_angle)"
+    assert not sc.get("say"), f"scene {k + 1}: no speech on a diagram scene; the cast speaks on pictures"
+    dates, labels = dg.get("dates", []), dg.get("labels", [])
+    assert 1 <= len(dates) <= 2 and len(labels) == len(dates), f"scene {k + 1}: a noon_angle diagram takes 1 or 2 dates, one label each"
+    angles = []
+    for d, lab in zip(dates, labels):
+        day = dt.date.fromisoformat(d)
+        alt = sun_facts.facts(dg["place"], day)["noon_altitude_deg"]
+        want = f"{day.day} {MONTHS[day.month - 1]} · {alt:.1f}°"
+        assert lab == want, f"TYPED NUMBER: diagram label {lab!r} but sun_facts.py --place {dg['place']} --date {d} gives {want!r}"
+        angles.append((alt, lab, day.month))
+    return angles
+
+
+def card_bg():
+    im = Image.new("RGBA", (W, H), NAVY + (255,))
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse([W - 620, -260, W + 260, 620], fill=ACCENT + (64,))
+    return Image.alpha_composite(im, glow.filter(ImageFilter.GaussianBlur(160)))
+
+
+def tone(month):
+    return TONE["winter"] if month in (11, 12, 1, 2) else TONE["summer"] if month in (4, 5, 6, 7, 8) else NAVY
+
+
+def make_base(k, sc, work, first, angles):
+    """Write the scene's picture as a silent clip in place of a Flow clip. Returns its path."""
+    frames = sc["frames"]; out = f"{work}/base{k}.mp4"
+    fade = [] if first else ["-vf", "fade=t=in:st=0:d=0.3:color=0x0b1f33"]
+    if "still" in sc:
+        im = card_bg(); pic = cast_image(sc["still"]).resize((CARD_W, CARD_H), Image.LANCZOS)
+        mask = Image.new("L", (CARD_W, CARD_H), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, CARD_W - 1, CARD_H - 1], radius=24, fill=255)
+        im.paste(pic, (CARD_X, CARD_Y), mask)  # the whole picture: never cropped, never covered
+        ImageDraw.Draw(im).rounded_rectangle([CARD_X, CARD_Y, CARD_X + CARD_W - 1, CARD_Y + CARD_H - 1], radius=24,
+                                             outline=(255, 255, 255, 46), width=2)
+        im.convert("RGB").save(f"{work}/base{k}.png")
+        sh(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", f"{work}/base{k}.png"] + fade
+           + ["-frames:v", str(frames)] + ENC + [out])
+        return out
+    # noon_angle diagram, drawn at 2x and scaled down so the lines are smooth
+    S = 2; pw, ph = CARD_W * S, CARD_H * S
+    ox, oy, R = 150 * S, 560 * S, 470 * S
+    fm = MONO("SemiBold", 32 * S); fs = MONO("SemiBold", 28 * S)
+    panel = Image.new("RGB", (pw, ph), (255, 255, 255)); d = ImageDraw.Draw(panel)
+    d.line([(60 * S, oy), (852 * S, oy)], fill=NAVY, width=4 * S)
+    d.text((852 * S - d.textlength("SOUTH", font=fs), oy + 24 * S), "SOUTH", font=fs, fill=(71, 85, 105))
+    pt = lambda a, r: (ox + r * math.cos(math.radians(a)), oy - r * math.sin(math.radians(a)))
+    main_alt, main_lab, main_m = angles[0]; mc = tone(main_m)
+    # label boxes, checked once: on the panel and apart from each other
+    p = pt(main_alt, R); main_box = d.textbbox((p[0] + 40 * S, p[1] + 50 * S), main_lab, font=fm)
+    others = []
+    for alt, lab, m in angles[1:]:
+        q = pt(alt, R - 120 * S); others.append((alt, lab, tone(m), q, d.textbbox((q[0] + 24 * S, q[1] - 4 * S), lab, font=fm)))
+    boxes = [main_box] + [o[4] for o in others]
+    for bx in boxes:
+        assert bx[0] >= 16 * S and bx[2] <= pw - 16 * S and bx[1] >= 16 * S and bx[3] <= ph - 16 * S, f"scene {k + 1}: diagram label runs off the panel"
+    if len(boxes) == 2:
+        a, b = boxes
+        assert a[2] < b[0] or b[2] < a[0] or a[3] < b[1] or b[3] < a[1], f"scene {k + 1}: diagram labels overlap"
+    rise0, rise1 = 0.5, 2.7   # the sun climbs between these seconds
+    pipe = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                             "-r", str(FPS), "-i", "-"] + fade + ["-frames:v", str(frames)] + ENC + [out], stdin=subprocess.PIPE)
+    bg = card_bg().convert("RGB")
+    pmask = Image.new("L", (CARD_W, CARD_H), 0)
+    ImageDraw.Draw(pmask).rounded_rectangle([0, 0, CARD_W - 1, CARD_H - 1], radius=28, fill=255)
+    for f in range(frames):
+        t = f / FPS; u = min(1, max(0, (t - rise0) / (rise1 - rise0))); u = u * u * (3 - 2 * u)
+        a = main_alt * u; im = panel.copy(); d = ImageDraw.Draw(im)
+        show_rest = t >= rise1 + 0.2
+        if show_rest:
+            for alt, lab, col, q, bx in others:
+                n = 14; L = math.hypot(q[0] - ox, q[1] - oy)
+                for i in range(0, int(L / (n * S)), 2):  # dashed ray
+                    s0, s1 = i * n * S / L, min(1, (i + 1) * n * S / L)
+                    d.line([(ox + (q[0] - ox) * s0, oy + (q[1] - oy) * s0), (ox + (q[0] - ox) * s1, oy + (q[1] - oy) * s1)], fill=col, width=5 * S)
+                d.text((bx[0], bx[1] - (d.textbbox((0, 0), lab, font=fm)[1])), lab, font=fm, fill=col)
+        e = pt(a, R - 34 * S); d.line([(ox, oy), e], fill=mc, width=7 * S)
+        d.arc([ox - 110 * S, oy - 110 * S, ox + 110 * S, oy + 110 * S], -a, 0, fill=mc, width=4 * S)
+        sx, sy = pt(a, R); r = 28 * S
+        d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(245, 158, 11), outline=(255, 255, 255), width=6 * S)
+        d.ellipse([ox - 9 * S, oy - 9 * S, ox + 9 * S, oy + 9 * S], fill=NAVY)
+        if t >= rise1:
+            d.text((main_box[0], main_box[1] - d.textbbox((0, 0), main_lab, font=fm)[1]), main_lab, font=fm, fill=mc)
+        fr = bg.copy(); fr.paste(im.resize((CARD_W, CARD_H), Image.LANCZOS), (CARD_X, CARD_Y), pmask)
+        pipe.stdin.write(fr.tobytes())
+    pipe.stdin.close()
+    assert pipe.wait() == 0, f"scene {k + 1}: ffmpeg failed while writing the diagram"
+    return out
+
 def build_scene(k, sc, src_dir, work, first, last):
     frames = sc["frames"]; dur = frames / FPS
     assert frames % 12 == 0, f"scene {k + 1}: frames must be a multiple of 12 (0.5 s) so cuts land on the beat"
@@ -152,7 +279,8 @@ def build_scene(k, sc, src_dir, work, first, last):
     caps = [(sc, None if first else 0.12, None)]
     if sc.get("then"):
         t = sc["then"]["at"]; caps = [(sc, None if first else 0.12, t - 0.3), (sc["then"], t, None)]
-    inputs = ["-ss", str(sc.get("in", 0)), "-i", os.path.join(src_dir, sc["clip"]), "-framerate", str(FPS), "-i", f"{work}/scrim{k}.png"]
+    clip = sc["_base"] if "_base" in sc else os.path.join(src_dir, sc["clip"])
+    inputs = ["-ss", str(0 if "_base" in sc else sc.get("in", 0)), "-i", clip, "-framerate", str(FPS), "-i", f"{work}/scrim{k}.png"]
     g = [f"[0:v]fps={FPS},scale={W}:{H}:flags=lanczos,setsar=1,format=yuv420p[v0]", still(1, dur) + "[sc]", "[v0][sc]overlay=format=auto[v1]"]
     lastv = "v1"
     for i, (c, t_in, t_out) in enumerate(caps):
@@ -171,7 +299,12 @@ def build_scene(k, sc, src_dir, work, first, last):
     assert len(says) <= 2, f"scene {k + 1}: 2 speech bubbles at most"
     for j, b in enumerate(says):
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        x0, y0, x1, y1 = bubble(layer, b["who"], b["text"], tuple(b["tip"]), tuple(b["box"]), 52, keep_out=(840, 1640, W, H))
+        if "still" in sc:  # picture fractions from cast.json, onto the card; the picture's own Flow mark stays clear
+            x0, y0, x1, y1 = bubble(layer, b["who"], b["text"], (CARD_X + b["tip"][0] * CARD_W, CARD_Y + b["tip"][1] * CARD_H),
+                                    (CARD_X + b["box"][0] * CARD_W, CARD_Y + b["box"][1] * CARD_H), SAY_CARD,
+                                    keep_out=(CARD_X + CARD_W * 0.80, CARD_Y + CARD_H * 0.74, CARD_X + CARD_W, CARD_Y + CARD_H))
+        else:
+            x0, y0, x1, y1 = bubble(layer, b["who"], b["text"], tuple(b["tip"]), tuple(b["box"]), 52, keep_out=(840, 1640, W, H))
         if top:
             assert y0 > 590, f"scene {k + 1}: speech bubble {b['text']!r} sits in the caption band at the top: move its box down"
         assert 0.2 <= b["at"] <= dur - 1.2, f"scene {k + 1}: speech bubble {b['text']!r} needs at least 1.2 s on screen"
@@ -269,6 +402,10 @@ def main(spec_path, out_dir):
     spec = json.load(open(spec_path, encoding="utf-8")); src = os.path.dirname(os.path.abspath(spec_path))
     scenes = spec["scenes"]; end_s = spec.get("end_seconds", 5)
     work = os.path.join(out_dir, "_work"); os.makedirs(work, exist_ok=True)
+    angles = [check_base(k, sc) for k, sc in enumerate(scenes)]  # every scene is checked before anything is built
+    for k, sc in enumerate(scenes):
+        if "clip" not in sc:
+            sc["_base"] = make_base(k, sc, work, k == 0, angles[k])
     files = [build_scene(k, sc, src, work, k == 0, k == len(scenes) - 1) for k, sc in enumerate(scenes)]
     end_card(spec["end"]).save(f"{work}/end.png")
     sh(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{work}/end.png", "-filter_complex",
@@ -280,6 +417,9 @@ def main(spec_path, out_dir):
     amb = []
     for k, sc in enumerate(scenes):
         d = sc["frames"] / FPS; o = f"{work}/amb{k}.wav"
+        if "clip" not in sc:  # still and diagram scenes have no room sound
+            sh(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-t", str(d), "-i", "anullsrc=r=48000:cl=stereo", "-c:a", "pcm_s16le", o])
+            amb.append(o); continue
         sh(["ffmpeg", "-v", "error", "-y", "-ss", str(sc.get("in", 0)), "-t", str(d), "-i", os.path.join(src, sc["clip"]), "-vn", "-af",
             f"aresample=48000,volume={sc.get('ambience_db', 0)}dB,afade=t=in:d=0.04,afade=t=out:st={d - 0.06}:d=0.06,apad=whole_dur={d},atrim=duration={d}",
             "-ac", "2", "-c:a", "pcm_s16le", o]); amb.append(o)

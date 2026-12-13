@@ -137,3 +137,15 @@ Rajat, 2026-12-01: "Going forward make sure that the posts are uploaded to buffe
    - Unverified (2026-12-01): moving a scheduled post to drafts has not been tested yet. The test was blocked in the chat session. The first real case is the test. Read the result back.
 7. **A date that has passed** with no Buffer id: Status `Failed`, Run Log "missed: approved after its date; set a new Publish Date and re-approve". Unchanged.
 8. **Which runs do this.** The scheduled task "ApartmentIQ IG publish", which runs every day at 17:47 IST (Rajat, 2026-12-01: "post queued sooner. Don't want to wait for publish days", then "Run it once a day"), and any live chat where Rajat asks. The Sunday draft run still never touches Buffer. A post approved before 17:47 IST is queued that evening. One approved after 17:47 IST on its own date is missed, as before.
+
+## 9. Still reels: the 0-credit fallback (from 2026-12-13)
+
+Rajat, 2026-12-13, asking whether HyperFrames could be used "when flow credits are not available". A test reel was made with 0 Flow credits, and he said "Sure" to adding the format to the kit and these rules.
+
+1. **What it is.** A reel whose scenes are cast pictures (`"still"`) or a drawn sun diagram (`"diagram"`), in place of Flow clips. `reel.py` builds it like any reel: captions, bubbles, music bed and the end card are the same. Spec fields: the top of `reel.py`. Worked example: `ig-kit/examples/still-reel/`.
+2. **When to use it.** When a reel is due and Flow credits are not available, or when the reel is a sun fact that a diagram shows better than footage. Story episodes where the cast must walk or act still need Flow clips. Voiced reels (lesson 22) never use it.
+3. **Who picks it.** Rajat, or a live chat with his go. Scheduled runs do not choose this format on their own until Rajat says they may.
+4. **The picture is shown whole.** No zoom, no pan, no crop, nothing over Flow's mark at the picture's bottom right. The movement comes from the caption, the bubbles and the diagram. The kit stops a bubble that runs off the picture or covers the mark.
+5. **Diagram numbers are re-computed.** A `noon_angle` label must read exactly as `sun_facts.py` prints it ("21 DEC · 38.0°"), or `reel.py` stops with "TYPED NUMBER". The same labels also need `sources` entries for `lint_aiq.py`, as on any post.
+6. **Every other rule holds.** Hook on screen from frame 1. No picture used in the last 12 rows (lesson 12): in a live chat, make new pictures first (0 credits). The picture must show what the words say (lesson 14). Bubble positions from `cast.json`. Caption at the top. `"ai_footage": true` and "Scenes are illustrative." in the caption. Lint, look at `contact.jpg` at phone width, then the Notion row as `Pending Approval`.
+7. **Why not HyperFrames in the kit.** The test reel used HyperFrames (HeyGen's open-source HTML-to-video tool). The kit draws the same scenes with Python and ffmpeg, which it already needs, so no Node or Chrome is added. HyperFrames stays an option for one-off motion graphics in a live chat.
