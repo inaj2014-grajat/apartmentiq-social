@@ -149,3 +149,17 @@ Rajat, 2026-12-13, asking whether HyperFrames could be used "when flow credits a
 5. **Diagram numbers are re-computed.** A `noon_angle` label must read exactly as `sun_facts.py` prints it ("21 DEC · 38.0°"), or `reel.py` stops with "TYPED NUMBER". The same labels also need `sources` entries for `lint_aiq.py`, as on any post.
 6. **Every other rule holds.** Hook on screen from frame 1. No picture used in the last 12 rows (lesson 12): in a live chat, make new pictures first (0 credits). The picture must show what the words say (lesson 14). Bubble positions from `cast.json`. Caption at the top. `"ai_footage": true` and "Scenes are illustrative." in the caption. Lint, look at `contact.jpg` at phone width, then the Notion row as `Pending Approval`.
 7. **Why not HyperFrames in the kit.** The test reel used HyperFrames (HeyGen's open-source HTML-to-video tool). The kit draws the same scenes with Python and ffmpeg, which it already needs, so no Node or Chrome is added. HyperFrames stays an option for one-off motion graphics in a live chat.
+
+## 10. Comments on other accounts' posts (from 2026-12-15)
+
+Rajat, 2026-12-15: "I want you to add a comment in real estate related posts -new society etc in other Instagram accounts", then on the first drafts "make them smaller", then "i want this to be a regular actvity".
+
+1. **Rajat approves every comment.** Queue: Notion "ApartmentIQ — Instagram Comment Queue" (`collection://43758192-6211-81f1-8c58-000b7cd1d91c`). Only a row whose Status is exactly `Approved` is posted, with the text exactly as it stands in the row.
+2. **Short.** One question, about 10 words or fewer, in the post's own language (English or Hinglish).
+3. **About that post.** It asks about something the post itself says. Never the same or nearly the same comment twice.
+4. **No promotion.** No link, no product claim, no "DM us", no tags, no hashtags, no emoji, no exclamation mark. No project or builder name, price or size. Never pose as a buyer.
+5. **Few.** At most 3 a run, and one comment per account in 30 days.
+6. **Which posts.** Noida or Gurugram homes, 7 days old or newer. Skip posts selling an unregistered or pre-launch project ("pre-launch", "EOI", "investor price", "RERA applied"), and posts about a person, a loss or a dispute.
+7. **No automation tools.** Never turn on a growth, autopilot or auto-engage feature in the browser. If Instagram shows a warning, a limit or a login check, stop and tell Rajat.
+
+Approved examples: "Yeh December ki dhoop hai ya poore saal ki?" (a reel on sunlight), "Which floor do homes start on, above the podium?" (a launch with a podium), "Does every flat get two open sides?" (four flats per core). The limits in 5 and 6 are Claude's starting values; Rajat can change them.
