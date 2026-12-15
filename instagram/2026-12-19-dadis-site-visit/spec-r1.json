@@ -1,0 +1,126 @@
+{
+ "format": "carousel",
+ "pillar": "before-you-buy-or-rent",
+ "publish_date": "2026-12-19",
+ "slug": "dadis-site-visit",
+ "ai_footage": true,
+ "slides": [
+  {
+   "type": "hook",
+   "image": "dadi_skips_kitchen",
+   "kicker": "SITE VISIT",
+   "size": 60,
+   "title": [
+    "We took Dadi to see a flat.",
+    "**She ignored the kitchen.**"
+   ],
+   "say": [
+    {
+     "who": "Meera",
+     "text": "Mummy, the kitchen!",
+     "tip": [
+      0.7,
+      0.36
+     ],
+     "box": [
+      0.762,
+      0.11
+     ]
+    },
+    {
+     "who": "Dadi",
+     "text": "Where do I sit in winter?",
+     "tip": [
+      0.3,
+      0.38
+     ],
+     "box": [
+      0.3,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "type": "scene",
+   "image": "dadi_sun_test",
+   "kicker": "DADI'S TEST",
+   "title": [
+    "She went straight to",
+    "**the winter sun.**"
+   ],
+   "sub": "Then she asked the questions nobody else did.",
+   "say": [
+    {
+     "who": "Kabir",
+     "text": "Is she buying it?",
+     "tip": [
+      0.645,
+      0.35
+     ],
+     "box": [
+      0.44,
+      0.13
+     ]
+    },
+    {
+     "who": "Dhoop",
+     "text": "We are.",
+     "tip": [
+      0.44,
+      0.69
+     ],
+     "box": [
+      0.2,
+      0.62
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "kicker": "DADI'S FOUR QUESTIONS",
+   "title": [
+    "Ask about **winter sun.**"
+   ],
+   "items": [
+    "Which way does the balcony face, by compass?",
+    "Where does the sun land in December?",
+    "Until what time does it stay?",
+    "What stands to the south?"
+   ]
+  },
+  {
+   "type": "list",
+   "kicker": "IF THE ANSWER IS VAGUE",
+   "title": [
+    "Then **check it**",
+    "yourself."
+   ],
+   "items": [
+    "Visit once in the morning, once in late afternoon.",
+    "See which neighbours' balconies are in sun.",
+    "Get the flat's sun traced before you decide."
+   ]
+  },
+  {
+   "type": "end",
+   "title": [
+    "See the sun your flat",
+    "**actually gets.**"
+   ],
+   "cta": "Free report during pre-launch",
+   "url": "apartmentiq.in",
+   "sources": [
+    "Scenes are illustrative.",
+    "Report numbers come from our 3D sun model."
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "display": "3D",
+   "given": "product description from the live site, not a number"
+  }
+ ]
+}

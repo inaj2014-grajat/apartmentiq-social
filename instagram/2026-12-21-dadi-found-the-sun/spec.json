@@ -1,20 +1,23 @@
 {
- "format": "carousel",
+ "format": "reel",
  "pillar": "before-you-buy-or-rent",
  "publish_date": "2026-12-21",
  "slug": "dadi-found-the-sun",
+ "revision": 2,
  "ai_footage": true,
- "slides": [
+ "scenes": [
   {
-   "type": "hook",
-   "image": "dadi_heads_out",
-   "kicker": "WINTER AFTERNOON",
-   "size": 64,
-   "title": [
+   "still": "dadi_heads_out",
+   "frames": 108,
+   "position": "top",
+   "chip": "WINTER AFTERNOON",
+   "lines": [
     "No sun in the flat",
-    "after lunch.",
-    "**So Dadi went looking.**"
+    "after lunch. **So Dadi**",
+    "**went looking.**"
    ],
+   "size": 76,
+   "mood": "dark",
    "say": [
     {
      "who": "Kabir",
@@ -24,9 +27,10 @@
       0.5
      ],
      "box": [
-      0.326,
+      0.376,
       0.11
-     ]
+     ],
+     "at": 0.8
     },
     {
      "who": "Dadi",
@@ -37,20 +41,23 @@
      ],
      "box": [
       0.7,
-      0.26
-     ]
+      0.28
+     ],
+     "at": 2.0
     }
    ]
   },
   {
-   "type": "scene",
-   "image": "aunties_on_lawn",
-   "kicker": "DOWNSTAIRS",
-   "title": [
+   "still": "aunties_on_lawn",
+   "frames": 96,
+   "position": "top",
+   "chip": "DOWNSTAIRS",
+   "lines": [
     "She found it.",
     "**And company.**"
    ],
-   "sub": "Every sunny lawn has a winter club.",
+   "size": 80,
+   "mood": "bright",
    "say": [
     {
      "who": "Neighbour",
@@ -62,7 +69,8 @@
      "box": [
       0.76,
       0.11
-     ]
+     ],
+     "at": 0.7
     },
     {
      "who": "Dadi",
@@ -72,34 +80,25 @@
       0.36
      ],
      "box": [
-      0.22,
+      0.233,
       0.24
-     ]
+     ],
+     "at": 1.8
     }
    ]
   },
   {
-   "type": "scene",
-   "image": "kabir_dilemma",
-   "kicker": "UPSTAIRS",
-   "title": [
+   "still": "kabir_dilemma",
+   "frames": 192,
+   "position": "top",
+   "chip": "UPSTAIRS",
+   "lines": [
     "And Kabir started",
     "**to wonder.**"
    ],
-   "sub": "Was it the flat, or the question nobody asked?",
+   "size": 80,
+   "mood": "build",
    "say": [
-    {
-     "who": "Kabir",
-     "text": "Did I pick the wrong flat?",
-     "tip": [
-      0.43,
-      0.33
-     ],
-     "box": [
-      0.729,
-      0.26
-     ]
-    },
     {
      "who": "Meera",
      "text": "We never asked about winter.",
@@ -108,46 +107,51 @@
       0.35
      ],
      "box": [
-      0.316,
-      0.099
-     ]
+      0.365,
+      0.11
+     ],
+     "at": 0.7
+    },
+    {
+     "who": "Kabir",
+     "text": "Did I pick wrong?",
+     "tip": [
+      0.43,
+      0.33
+     ],
+     "box": [
+      0.76,
+      0.275
+     ],
+     "at": 1.9
     }
-   ]
-  },
-  {
-   "type": "fact",
-   "kicker": "16:00 ON 21 DEC",
-   "value": "15.5°",
-   "label": "How high the sun is over Noida, in the south-west.",
-   "sub": "A sun this low throws long shadows, so nearby towers can shade a flat for much of the afternoon."
-  },
-  {
-   "type": "list",
-   "kicker": "BEFORE YOU SIGN",
-   "title": [
-    "Ask about the",
-    "**winter afternoon.**"
    ],
-   "items": [
-    "Where is the sun after lunch in December?",
-    "Where is it an hour before sunset?",
-    "What stands to the south and south-west?"
-   ]
-  },
-  {
-   "type": "end",
-   "title": [
-    "See the sun your flat",
-    "**actually gets.**"
-   ],
-   "cta": "Free report during pre-launch",
-   "url": "apartmentiq.in",
-   "sources": [
-    "Sun position: NOAA solar position equations, Noida 28.54°N,",
-    "flat ground, clear sky. Not a flat's sun hours."
-   ]
+   "then": {
+    "at": 4.2,
+    "chip": "21 DEC · 16:00 · NOIDA",
+    "lines": [
+     "The sun is only **15.5°** up.",
+     "**Towers can block it.**"
+    ],
+    "sub": "Ask about the winter afternoon before you sign.",
+    "size": 72
+   }
   }
  ],
+ "end": {
+  "title": [
+   "See the sun your flat",
+   "**actually gets.**"
+  ],
+  "cta": "Free report during pre-launch",
+  "cities": "NOIDA · GURUGRAM",
+  "url": "apartmentiq.in",
+  "footnote": [
+   "Scenes are illustrative.",
+   "Sun angle: NOAA solar equations, flat ground, clear sky."
+  ]
+ },
+ "end_seconds": 4,
  "sources": [
   {
    "display": "15.5°",

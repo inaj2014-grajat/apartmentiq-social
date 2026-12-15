@@ -86,6 +86,8 @@ shadow length is a fact about the sky over flat ground. It is never presented as
 
 26. **The sun point must be visible at a glance.** Rajat, 9 Dec 2026, on the parking scene: "The car should be more sunny. Yes. Need more contrast". Fix: when a scene is about sun against shade, the sunlit part must be clearly brighter and warmer than the shaded part. Check the still before spending credits on video.
 
+27. **Carousels are not being seen; turn them into reels.** Rajat, 15 Dec 2026: "not getting any views on carousals.. best to convert them to reels". Buffer, read 15 Dec (metrics of 14 Dec): carousels of 1, 5, 8 and 12 Dec had 4, 2, 4 and 0 views; reels of 27 Nov, 3 and 10 Dec had 10, 26 and 64. Seven posts, so an early signal, not proof. Done: the 15, 19 and 21 Dec carousels were rebuilt as still reels (revision 2, section 9) and went back to Pending Approval. The carousel versions are kept as `spec-r1.json` and `caption-r1.txt`. Not decided yet: whether the Sunday draft run also makes reels. Until Rajat says so, scheduled runs are unchanged (section 9, item 3). When reusing a carousel picture in a still reel, re-place the bubbles: they are drawn larger there, and positions that were clear on the slide can overlap or cover hair.
+
 ## 5. Caption shape (approved on the first reel)
 
 1. The hook, 125 characters or fewer.

@@ -1,31 +1,35 @@
 {
- "format": "carousel",
+ "format": "reel",
  "pillar": "before-you-buy-or-rent",
  "publish_date": "2026-12-19",
  "slug": "dadis-site-visit",
+ "revision": 2,
  "ai_footage": true,
- "slides": [
+ "scenes": [
   {
-   "type": "hook",
-   "image": "dadi_skips_kitchen",
-   "kicker": "SITE VISIT",
-   "size": 60,
-   "title": [
+   "still": "dadi_skips_kitchen",
+   "frames": 108,
+   "position": "top",
+   "chip": "SITE VISIT",
+   "lines": [
     "We took Dadi to see a flat.",
     "**She ignored the kitchen.**"
    ],
+   "size": 68,
+   "mood": "bright",
    "say": [
     {
      "who": "Meera",
-     "text": "Mummy, the kitchen!",
+     "text": "The kitchen!",
      "tip": [
       0.7,
       0.36
      ],
      "box": [
-      0.762,
-      0.11
-     ]
+      0.79,
+      0.13
+     ],
+     "at": 0.8
     },
     {
      "who": "Dadi",
@@ -35,21 +39,24 @@
       0.38
      ],
      "box": [
-      0.3,
-      0.25
-     ]
+      0.305,
+      0.24
+     ],
+     "at": 2.0
     }
    ]
   },
   {
-   "type": "scene",
-   "image": "dadi_sun_test",
-   "kicker": "DADI'S TEST",
-   "title": [
+   "still": "dadi_sun_test",
+   "frames": 192,
+   "position": "top",
+   "chip": "DADI'S TEST",
+   "lines": [
     "She went straight to",
     "**the winter sun.**"
    ],
-   "sub": "Then she asked the questions nobody else did.",
+   "size": 80,
+   "mood": "warm",
    "say": [
     {
      "who": "Kabir",
@@ -61,7 +68,8 @@
      "box": [
       0.44,
       0.13
-     ]
+     ],
+     "at": 0.7
     },
     {
      "who": "Dhoop",
@@ -73,50 +81,36 @@
      "box": [
       0.2,
       0.62
-     ]
+     ],
+     "at": 1.9
     }
-   ]
-  },
-  {
-   "type": "list",
-   "kicker": "DADI'S FOUR QUESTIONS",
-   "title": [
-    "Ask about **winter sun.**"
    ],
-   "items": [
-    "Which way does the balcony face, by compass?",
-    "Where does the sun land in December?",
-    "Until what time does it stay?",
-    "What stands to the south?"
-   ]
-  },
-  {
-   "type": "list",
-   "kicker": "IF THE ANSWER IS VAGUE",
-   "title": [
-    "Then **check it**",
-    "yourself."
-   ],
-   "items": [
-    "Visit once in the morning, once in late afternoon.",
-    "See which neighbours' balconies are in sun.",
-    "Get the flat's sun traced before you decide."
-   ]
-  },
-  {
-   "type": "end",
-   "title": [
-    "See the sun your flat",
-    "**actually gets.**"
-   ],
-   "cta": "Free report during pre-launch",
-   "url": "apartmentiq.in",
-   "sources": [
-    "Scenes are illustrative.",
-    "Report numbers come from our 3D sun model."
-   ]
+   "then": {
+    "at": 4.0,
+    "chip": "ASK WHAT DADI ASKED",
+    "lines": [
+     "Where does the sun",
+     "**land in December?**"
+    ],
+    "sub": "And until what time does it stay?",
+    "size": 80
+   }
   }
  ],
+ "end": {
+  "title": [
+   "See the sun your flat",
+   "**actually gets.**"
+  ],
+  "cta": "Free report during pre-launch",
+  "cities": "NOIDA · GURUGRAM",
+  "url": "apartmentiq.in",
+  "footnote": [
+   "Scenes are illustrative.",
+   "Report numbers come from our 3D sun model."
+  ]
+ },
+ "end_seconds": 4,
  "sources": [
   {
    "display": "3D",
