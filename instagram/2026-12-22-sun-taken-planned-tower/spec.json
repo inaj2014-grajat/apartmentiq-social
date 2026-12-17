@@ -1,0 +1,67 @@
+{
+ "format": "reel",
+ "pillar": "blind-spot",
+ "publish_date": "2026-12-22",
+ "slug": "sun-taken-planned-tower",
+ "ai_footage": true,
+ "end_seconds": 2.9583,
+ "built_with": "Blender scene and a one-off cut, not reel.py",
+ "scenes": [
+  {
+   "clip": "reel.mp4",
+   "frames": 96,
+   "lines": [
+    "Where did",
+    "**the sun go?**"
+   ],
+   "lines_from_s": 1.42
+  },
+  {
+   "clip": "reel.mp4",
+   "frames": 97,
+   "lines": [
+    "The tower was",
+    "**already planned.**"
+   ],
+   "lines_from_s": 6.29
+  },
+  {
+   "clip": "reel.mp4",
+   "frames": 49,
+   "lines": [
+    "You just",
+    "**didn't ask.**"
+   ],
+   "lines_from_s": 8.08
+  },
+  {
+   "clip": "reel.mp4",
+   "frames": 41,
+   "lines": []
+  }
+ ],
+ "end": {
+  "title": [
+   "Check your flat",
+   "on Apartment**IQ**",
+   "before you buy."
+  ],
+  "cta": "Free sun report during pre-launch",
+  "cities": "NOIDA · GURUGRAM",
+  "url": "apartmentiq.in",
+  "footnote": [
+   "Scenes are illustrative: 21 December, 11 AM.",
+   "Planned towers included where we hold their sanctioned plans."
+  ]
+ },
+ "sources": [
+  {
+   "display": "21 December",
+   "given": "date the scene's sun position is set to, a label"
+  },
+  {
+   "display": "11 AM",
+   "given": "clock time the scene's sun position is set to, a label"
+  }
+ ]
+}

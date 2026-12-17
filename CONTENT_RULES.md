@@ -88,6 +88,10 @@ shadow length is a fact about the sky over flat ground. It is never presented as
 
 27. **Carousels are not being seen; turn them into reels.** Rajat, 15 Dec 2026: "not getting any views on carousals.. best to convert them to reels". Buffer, read 15 Dec (metrics of 14 Dec): carousels of 1, 5, 8 and 12 Dec had 4, 2, 4 and 0 views; reels of 27 Nov, 3 and 10 Dec had 10, 26 and 64. Seven posts, so an early signal, not proof. Done: the 15, 19 and 21 Dec carousels were rebuilt as still reels (revision 2, section 9) and went back to Pending Approval. The carousel versions are kept as `spec-r1.json` and `caption-r1.txt`. Not decided yet: whether the Sunday draft run also makes reels. Until Rajat says so, scheduled runs are unchanged (section 9, item 3). When reusing a carousel picture in a still reel, re-place the bubbles: they are drawn larger there, and positions that were clear on the slide can overlap or cover hair.
 
+28. **In the first 3 seconds the picture tells the story. Words come after the movement stops.** Rajat, 17 Dec 2026, on a reel with its hook in a panel above a still 3D flat: "The eyes remain on the plan in the first 3 seconds and no one will read the text. So it will be skipped". Fix on that reel (22 Dec, `instagram/2026-12-22-sun-taken-planned-tower/`): the event comes first with no words (the tower rises and the sun leaves the room by about 1 second), then the picture stops and dims, and the hook lands in the middle of the frame at about 1.4 seconds. On this reel that replaces "hook on screen from frame 1". Untested: whether it holds viewers better. Compare its 3-second hold with the first boosted reel (19% of plays reached 3 seconds).
+
+29. **A planned tower may be claimed only with its limit.** The app loads sanctioned towers that are not built yet, but only for societies already in our data, within 1.5 km (`apartmentiq-web/lib/planned.ts`, read 17 Dec 2026). Say "Planned towers are included where we hold their sanctioned plans." Never say every planned tower is covered.
+
 ## 5. Caption shape (approved on the first reel)
 
 1. The hook, 125 characters or fewer.
