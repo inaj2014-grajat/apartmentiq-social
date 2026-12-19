@@ -1,0 +1,185 @@
+{
+ "format": "reel",
+ "publish_date": "2026-12-24",
+ "slug": "batra-uncle-pehle-dhoop",
+ "ai_footage": true,
+ "end_seconds": 5,
+ "scenes": [
+  {
+   "frames": 120,
+   "position": "top",
+   "mood": "dark",
+   "chip": "MEET BATRA UNCLE",
+   "lines": [
+    "He takes a chair",
+    "to **every flat visit.**"
+   ],
+   "size": 72,
+   "say": [
+    {
+     "who": "Kabir",
+     "text": "Modular kitchen!",
+     "at": 1.2,
+     "tip": [
+      876,
+      785
+     ],
+     "box": [
+      810,
+      685
+     ]
+    },
+    {
+     "who": "Batra Uncle",
+     "text": "Pehle dhoop dikhao.",
+     "at": 2.5,
+     "tip": [
+      290,
+      840
+     ],
+     "box": [
+      325,
+      745
+     ]
+    }
+   ],
+   "clip": "clips/kitchen.mp4",
+   "say_px": 46
+  },
+  {
+   "frames": 108,
+   "position": "top",
+   "mood": "dark",
+   "chip": "MEET BATRA UNCLE",
+   "lines": [
+    "He won't sit down",
+    "**without sun.**"
+   ],
+   "size": 72,
+   "say": [
+    {
+     "who": "Meera",
+     "text": "Aur clubhouse!",
+     "at": 0.9,
+     "tip": [
+      960,
+      885
+     ],
+     "box": [
+      840,
+      700
+     ]
+    },
+    {
+     "who": "Batra Uncle",
+     "text": "Pehle dhoop dikhao.",
+     "at": 2.2,
+     "tip": [
+      255,
+      862
+     ],
+     "box": [
+      325,
+      765
+     ]
+    }
+   ],
+   "clip": "clips/club.mp4",
+   "say_px": 46
+  },
+  {
+   "frames": 144,
+   "position": "top",
+   "mood": "build",
+   "chip": "ONE PATCH OF SUN",
+   "lines": [
+    "Dhoop the cat",
+    "**got there first.**"
+   ],
+   "size": 72,
+   "say": [
+    {
+     "who": "Batra Uncle",
+     "text": "Yeh dhoop hai?",
+     "at": 1.2,
+     "tip": [
+      350,
+      890
+     ],
+     "box": [
+      290,
+      690
+     ]
+    },
+    {
+     "who": "Meera",
+     "text": "Haan. Yeh Dhoop hai.",
+     "at": 2.8,
+     "tip": [
+      770,
+      935
+     ],
+     "box": [
+      730,
+      835
+     ]
+    }
+   ],
+   "clip": "clips/chair.mp4",
+   "say_px": 46
+  },
+  {
+   "frames": 168,
+   "position": "top",
+   "mood": "warm",
+   "chip": "THE RIGHT FLAT",
+   "lines": [
+    "Batra Uncle finally sat.",
+    "**Now you can too.**"
+   ],
+   "size": 72,
+   "say": [
+    {
+     "who": "Batra Uncle",
+     "text": "Haan. Yeh theek hai.",
+     "at": 1.0,
+     "tip": [
+      548,
+      1192
+     ],
+     "box": [
+      292,
+      1275
+     ]
+    }
+   ],
+   "then": {
+    "at": 3.3,
+    "chip": "APARTMENTIQ",
+    "mark": true,
+    "lines": [
+     "We trace the **real sun**",
+     "on your exact flat"
+    ],
+    "size": 72,
+    "sub": "hour by hour · season by season"
+   },
+   "clip": "clips/sun.mp4",
+   "say_px": 46
+  }
+ ],
+ "end": {
+  "title": [
+   "See the sun your flat",
+   "**actually gets.**"
+  ],
+  "footnote": [
+   "Scenes are illustrative."
+  ],
+  "img": "end.png",
+  "img_pop": "end-share.png",
+  "pop_at": 1.8
+ },
+ "sources": [],
+ "revision": 2
+}

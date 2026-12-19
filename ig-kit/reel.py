@@ -304,7 +304,7 @@ def build_scene(k, sc, src_dir, work, first, last):
                                     (CARD_X + b["box"][0] * CARD_W, CARD_Y + b["box"][1] * CARD_H), SAY_CARD,
                                     keep_out=(CARD_X + CARD_W * 0.80, CARD_Y + CARD_H * 0.74, CARD_X + CARD_W, CARD_Y + CARD_H))
         else:
-            x0, y0, x1, y1 = bubble(layer, b["who"], b["text"], tuple(b["tip"]), tuple(b["box"]), 52, keep_out=(840, 1640, W, H))
+            x0, y0, x1, y1 = bubble(layer, b["who"], b["text"], tuple(b["tip"]), tuple(b["box"]), sc.get("say_px", 52), keep_out=(840, 1640, W, H))
         if top:
             assert y0 > 590, f"scene {k + 1}: speech bubble {b['text']!r} sits in the caption band at the top: move its box down"
         assert 0.2 <= b["at"] <= dur - 1.2, f"scene {k + 1}: speech bubble {b['text']!r} needs at least 1.2 s on screen"
@@ -407,10 +407,15 @@ def main(spec_path, out_dir):
         if "clip" not in sc:
             sc["_base"] = make_base(k, sc, work, k == 0, angles[k])
     files = [build_scene(k, sc, src, work, k == 0, k == len(scenes) - 1) for k, sc in enumerate(scenes)]
-    end_card(spec["end"]).save(f"{work}/end.png")
-    sh(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{work}/end.png", "-filter_complex",
-        f"[0:v]format=yuv420p,loop=loop=-1:size=1:start=0,setpts=N/({FPS}*TB),trim=duration={end_s},fade=t=in:st=0:d=0.35:color=0x0b1f33[out]",
-        "-map", "[out]", "-frames:v", str(int(end_s * FPS))] + ENC + [f"{work}/end.mp4"])
+    e = spec["end"]
+    if e.get("img"):  # end card picture with a share corner that pops in
+        sh(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", os.path.join(src, e["img"]), "-loop", "1", "-framerate", str(FPS), "-i", os.path.join(src, e["img_pop"]),
+            "-filter_complex", f"[0:v][1:v]overlay=enable='gte(t,{e['pop_at']})',format=yuv420p,fade=t=in:st=0:d=0.35:color=0x0b1f33[out]", "-map", "[out]", "-frames:v", str(int(end_s * FPS))] + ENC + [f"{work}/end.mp4"])
+    else:
+        end_card(spec["end"]).save(f"{work}/end.png")
+        sh(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{work}/end.png", "-filter_complex",
+            f"[0:v]format=yuv420p,loop=loop=-1:size=1:start=0,setpts=N/({FPS}*TB),trim=duration={end_s},fade=t=in:st=0:d=0.35:color=0x0b1f33[out]",
+            "-map", "[out]", "-frames:v", str(int(end_s * FPS))] + ENC + [f"{work}/end.mp4"])
     open(f"{work}/list.txt", "w").write("".join(f"file '{os.path.abspath(f)}'\n" for f in files + [f"{work}/end.mp4"]))
     sh(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/list.txt", "-c", "copy", f"{work}/picture.mp4"])
     total = music(scenes, end_s, f"{work}/music.wav")

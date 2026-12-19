@@ -214,7 +214,7 @@ def check_spec(spec):
             fail("the first scene must carry the hook text from frame 1")
 
 
-CAST = ["Meera", "Kabir", "Dhoop", "Chhaya", "Gutar", "Dadi", "Dadu", "Neighbour"]  # Dadi, Dadu, Neighbour added 2026-12-07
+CAST = ["Meera", "Kabir", "Dhoop", "Chhaya", "Gutar", "Dadi", "Dadu", "Neighbour", "Batra Uncle"]  # Dadi, Dadu, Neighbour added 2026-12-07
 
 
 def check_accents(spec):

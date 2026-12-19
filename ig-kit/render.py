@@ -180,7 +180,7 @@ def cast_image(name):
     return im
 
 
-CAST = ["Meera", "Kabir", "Dhoop", "Chhaya", "Gutar", "Dadi", "Dadu", "Neighbour"]  # Dadi, Dadu, Neighbour added 2026-12-07
+CAST = ["Meera", "Kabir", "Dhoop", "Chhaya", "Gutar", "Dadi", "Dadu", "Neighbour", "Batra Uncle"]  # Dadi, Dadu, Neighbour added 2026-12-07
 
 
 def bubble(im, who, text, tip, box, size, keep_out=None):
