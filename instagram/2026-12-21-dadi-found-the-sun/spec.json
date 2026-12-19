@@ -3,11 +3,10 @@
  "pillar": "before-you-buy-or-rent",
  "publish_date": "2026-12-21",
  "slug": "dadi-found-the-sun",
- "revision": 2,
+ "revision": 3,
  "ai_footage": true,
  "scenes": [
   {
-   "still": "dadi_heads_out",
    "frames": 108,
    "position": "top",
    "chip": "WINTER AFTERNOON",
@@ -22,33 +21,34 @@
     {
      "who": "Kabir",
      "text": "Mummy, where are you going?",
+     "at": 0.8,
      "tip": [
-      0.235,
-      0.5
+      190,
+      880
      ],
      "box": [
-      0.376,
-      0.11
-     ],
-     "at": 0.8
+      395,
+      657
+     ]
     },
     {
      "who": "Dadi",
      "text": "Where the sun is.",
+     "at": 2.0,
      "tip": [
-      0.765,
-      0.4
+      900,
+      868
      ],
      "box": [
-      0.7,
-      0.28
-     ],
-     "at": 2.0
+      800,
+      785
+     ]
     }
-   ]
+   ],
+   "say_px": 46,
+   "clip": "clips/leaving.mp4"
   },
   {
-   "still": "aunties_on_lawn",
    "frames": 96,
    "position": "top",
    "chip": "DOWNSTAIRS",
@@ -62,33 +62,34 @@
     {
      "who": "Neighbour",
      "text": "Your flat too?",
+     "at": 0.7,
      "tip": [
-      0.62,
-      0.38
+      876,
+      742
      ],
      "box": [
-      0.76,
-      0.11
-     ],
-     "at": 0.7
+      820,
+      656
+     ]
     },
     {
      "who": "Dadi",
      "text": "Gone after lunch.",
+     "at": 1.8,
      "tip": [
-      0.38,
-      0.36
+      284,
+      742
      ],
      "box": [
-      0.233,
-      0.24
-     ],
-     "at": 1.8
+      290,
+      656
+     ]
     }
-   ]
+   ],
+   "say_px": 46,
+   "clip": "clips/lawn.mp4"
   },
   {
-   "still": "kabir_dilemma",
    "frames": 192,
    "position": "top",
    "chip": "UPSTAIRS",
@@ -102,28 +103,28 @@
     {
      "who": "Meera",
      "text": "We never asked about winter.",
+     "at": 0.7,
      "tip": [
-      0.23,
-      0.35
+      190,
+      740
      ],
      "box": [
-      0.365,
-      0.11
-     ],
-     "at": 0.7
+      345,
+      650
+     ]
     },
     {
      "who": "Kabir",
      "text": "Did I pick wrong?",
+     "at": 1.9,
      "tip": [
-      0.43,
-      0.33
+      722,
+      925
      ],
      "box": [
-      0.76,
-      0.275
-     ],
-     "at": 1.9
+      880,
+      822
+     ]
     }
    ],
    "then": {
@@ -135,7 +136,9 @@
     ],
     "sub": "Ask about the winter afternoon before you sign.",
     "size": 72
-   }
+   },
+   "say_px": 36,
+   "clip": "clips/railing.mp4"
   }
  ],
  "end": {
@@ -149,9 +152,12 @@
   "footnote": [
    "Scenes are illustrative.",
    "Sun angle: NOAA solar equations, flat ground, clear sky."
-  ]
+  ],
+  "img": "end.png",
+  "img_pop": "end-share.png",
+  "pop_at": 1.8
  },
- "end_seconds": 4,
+ "end_seconds": 5,
  "sources": [
   {
    "display": "15.5°",

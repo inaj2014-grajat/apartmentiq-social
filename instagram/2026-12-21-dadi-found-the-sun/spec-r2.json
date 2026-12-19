@@ -1,0 +1,179 @@
+{
+ "format": "reel",
+ "pillar": "before-you-buy-or-rent",
+ "publish_date": "2026-12-21",
+ "slug": "dadi-found-the-sun",
+ "revision": 2,
+ "ai_footage": true,
+ "scenes": [
+  {
+   "still": "dadi_heads_out",
+   "frames": 108,
+   "position": "top",
+   "chip": "WINTER AFTERNOON",
+   "lines": [
+    "No sun in the flat",
+    "after lunch. **So Dadi**",
+    "**went looking.**"
+   ],
+   "size": 76,
+   "mood": "dark",
+   "say": [
+    {
+     "who": "Kabir",
+     "text": "Mummy, where are you going?",
+     "tip": [
+      0.235,
+      0.5
+     ],
+     "box": [
+      0.376,
+      0.11
+     ],
+     "at": 0.8
+    },
+    {
+     "who": "Dadi",
+     "text": "Where the sun is.",
+     "tip": [
+      0.765,
+      0.4
+     ],
+     "box": [
+      0.7,
+      0.28
+     ],
+     "at": 2.0
+    }
+   ]
+  },
+  {
+   "still": "aunties_on_lawn",
+   "frames": 96,
+   "position": "top",
+   "chip": "DOWNSTAIRS",
+   "lines": [
+    "She found it.",
+    "**And company.**"
+   ],
+   "size": 80,
+   "mood": "bright",
+   "say": [
+    {
+     "who": "Neighbour",
+     "text": "Your flat too?",
+     "tip": [
+      0.62,
+      0.38
+     ],
+     "box": [
+      0.76,
+      0.11
+     ],
+     "at": 0.7
+    },
+    {
+     "who": "Dadi",
+     "text": "Gone after lunch.",
+     "tip": [
+      0.38,
+      0.36
+     ],
+     "box": [
+      0.233,
+      0.24
+     ],
+     "at": 1.8
+    }
+   ]
+  },
+  {
+   "still": "kabir_dilemma",
+   "frames": 192,
+   "position": "top",
+   "chip": "UPSTAIRS",
+   "lines": [
+    "And Kabir started",
+    "**to wonder.**"
+   ],
+   "size": 80,
+   "mood": "build",
+   "say": [
+    {
+     "who": "Meera",
+     "text": "We never asked about winter.",
+     "tip": [
+      0.23,
+      0.35
+     ],
+     "box": [
+      0.365,
+      0.11
+     ],
+     "at": 0.7
+    },
+    {
+     "who": "Kabir",
+     "text": "Did I pick wrong?",
+     "tip": [
+      0.43,
+      0.33
+     ],
+     "box": [
+      0.76,
+      0.275
+     ],
+     "at": 1.9
+    }
+   ],
+   "then": {
+    "at": 4.2,
+    "chip": "21 DEC · 16:00 · NOIDA",
+    "lines": [
+     "The sun is only **15.5°** up.",
+     "**Towers can block it.**"
+    ],
+    "sub": "Ask about the winter afternoon before you sign.",
+    "size": 72
+   }
+  }
+ ],
+ "end": {
+  "title": [
+   "See the sun your flat",
+   "**actually gets.**"
+  ],
+  "cta": "Free report during pre-launch",
+  "cities": "NOIDA · GURUGRAM",
+  "url": "apartmentiq.in",
+  "footnote": [
+   "Scenes are illustrative.",
+   "Sun angle: NOAA solar equations, flat ground, clear sky."
+  ]
+ },
+ "end_seconds": 4,
+ "sources": [
+  {
+   "display": "15.5°",
+   "script": "sun_facts.py",
+   "args": "--place noida --date 2026-12-21 --time 16:00",
+   "field": "altitude_deg",
+   "format": "{:.1f}°"
+  },
+  {
+   "display": "16:00",
+   "given": "clock time fed to sun_facts.py; an input"
+  },
+  {
+   "display": "28.54°N",
+   "script": "sun_facts.py",
+   "args": "--place noida --date 2026-12-21",
+   "field": "latitude_deg",
+   "format": "{:.2f}°N"
+  },
+  {
+   "display": "21 DEC",
+   "given": "date label"
+  }
+ ]
+}
