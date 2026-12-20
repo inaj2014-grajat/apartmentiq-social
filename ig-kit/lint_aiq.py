@@ -77,7 +77,8 @@ def strings(obj):
     elif isinstance(obj, dict):
         for k, v in obj.items():
             # "dates" are a diagram's inputs (never drawn as text) and "still" is a picture name (2026-12-13)
-            if k in ("type", "tone", "size", "clip", "position", "still", "dates"):
+            # "picture", "img" and "img_pop" are file names in the post's folder (2026-12-20)
+            if k in ("type", "tone", "size", "clip", "position", "still", "dates", "picture", "img", "img_pop"):
                 continue
             yield from strings(v)
     elif isinstance(obj, list):
@@ -204,6 +205,15 @@ def check_spec(spec):
             fail(f"reel length {total:.1f} s is outside 8 to 45 s")
         if any("clip" in s for s in sc) and not spec.get("ai_footage"):
             fail("reel uses clips: set ai_footage true")
+        # 2026-12-20: full-screen pictures ("picture" on a scene or on the end card) are AI-made too
+        if (any("picture" in s for s in sc) or spec.get("end", {}).get("picture")) and not spec.get("ai_footage"):
+            fail("reel uses full-screen pictures: set ai_footage true (the caption then needs 'Scenes are illustrative.')")
+        share = spec.get("end", {}).get("share")
+        if share is not None:  # the share corner on the end card: one line, said by someone in the cast
+            if share.get("who") not in CAST:
+                fail(f"end card: the share line's speaker {share.get('who')!r} is not in the cast ({', '.join(CAST)})")
+            if not str(share.get("text", "")).strip() or len(str(share.get("text", "")).split()) > 12:
+                fail(f"end card: the share line takes 1 to 12 words: {share.get('text')!r}")
         # 2026-12-13: still reels. A scene may show a cast picture ("still") in place of a Flow clip.
         stills = [(k + 1, s.get("still")) for k, s in enumerate(sc) if s.get("still")]
         if stills:

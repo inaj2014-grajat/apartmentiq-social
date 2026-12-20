@@ -54,6 +54,9 @@ direction and height here, so the picture can be checked against it.
 
 ## Picture prompts (for the live chat that builds the reel)
 
+Each picture is saved in this folder under the name the spec gives it: `pictures/wet.jpg`,
+`pictures/door.jpg`, `pictures/blocked.jpg` and `pictures/end.jpg`. 9:16, 720 px wide or more.
+
 Start each from the still prompt block in `series/the-flat-hunt/SERIES.md`
 ("Generate one still image, vertical 9:16, with Nano Banana ..."), attach the reference
 picture for the characters in the scene, and end with "Keep the top third of the picture
@@ -67,5 +70,5 @@ plain. No text, no signs, no logos."
 ## What happens next
 
 A scheduled run stops here. In a live chat: make each picture as a free still, show Rajat
-the storyboard (CONTENT_RULES.md lesson 15), then build the reel as CONTENT_RULES.md
-section 11 says.
+the storyboard (CONTENT_RULES.md lesson 15), then build the reel with `reel.py` as
+CONTENT_RULES.md section 11, item 4 says.

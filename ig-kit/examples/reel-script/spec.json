@@ -8,7 +8,7 @@
  "end_seconds": 5,
  "scenes": [
   {
-   "clip": "clips/wet.mp4",
+   "picture": "pictures/wet.jpg",
    "frames": 120,
    "position": "top",
    "mood": "dark",
@@ -32,7 +32,7 @@
    ]
   },
   {
-   "clip": "clips/door.mp4",
+   "picture": "pictures/door.jpg",
    "frames": 120,
    "position": "top",
    "mood": "warm",
@@ -56,7 +56,7 @@
    ]
   },
   {
-   "clip": "clips/blocked.mp4",
+   "picture": "pictures/blocked.jpg",
    "frames": 204,
    "position": "top",
    "mood": "build",
@@ -101,6 +101,7 @@
   "footnote": [
    "Scenes are illustrative."
   ],
+  "picture": "pictures/end.jpg",
   "share": {
    "who": "Batra Uncle",
    "text": "Send this to the friend whose washing never dries."

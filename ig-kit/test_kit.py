@@ -187,6 +187,115 @@ SCRIPT_CASES = [  # name, spec, caption, extra lint arguments, expected exit cod
 ]
 
 
+# 2026-12-20: reels from full-screen pictures, the format Rajat passed on 19 Dec 2026, built by the kit
+# (Rajat, 20 Dec 2026: "Yes", to adding the two build steps with tests). A scene takes "picture": a 9:16
+# picture shown whole, full screen. The end card is drawn on a picture, with a share corner that pops in.
+PICTURE_SPEC = {
+    "format": "reel", "publish_date": "2026-12-31", "ai_footage": True, "end_seconds": 3,
+    "scenes": [
+        {"picture": "pictures/s1.jpg", "frames": 96, "position": "top", "mood": "dark", "chip": "WINTER WASHING",
+         "lines": ["Washed on Sunday.", "**Still wet on Wednesday.**"], "size": 72, "say_px": 46,
+         "say": [{"who": "Kabir", "text": "Office jaana hai!", "at": 1.0, "tip": [374, 720], "box": [262, 656]},
+                 {"who": "Meera", "text": "Batra Uncle gets sun!", "at": 2.2, "tip": [741, 902], "box": [775, 805]}]},
+        {"picture": "pictures/s2.jpg", "frames": 72, "position": "top", "mood": "warm", "chip": "UPSTAIRS",
+         "lines": ["So they went to", "**the sunny balcony.**"], "size": 76},
+    ],
+    "end": {"title": ["See the sun your flat", "**actually gets.**"], "cta": "Free report during pre-launch",
+            "url": "apartmentiq.in", "footnote": ["Scenes are illustrative."], "picture": "pictures/end.jpg",
+            "share": {"who": "Batra Uncle", "text": "Send this to the friend whose washing never dries.",
+                      "tip": [438, 964], "box": [399, 861]}},
+    "sources": [],
+}
+PICTURE_CAP = SCRIPT_CAP
+def mutate_picture(fn):
+    s = copy.deepcopy(PICTURE_SPEC); fn(s); return s
+def pc_noflag(s):   s["ai_footage"] = False
+def pc_stranger(s): s["end"]["share"]["who"] = "The Broker"
+def pc_number(s):   s["end"]["share"]["text"] = "Send this to 3 friends."
+def pc_both(s):     s["scenes"][1]["clip"] = "clips/x.mp4"
+def pc_high(s):     s["end"]["share"]["box"] = [399, 700]
+def pc_outside(s):  s["scenes"][0]["picture"] = "../s1.jpg"
+SCRIPT_CASES += [
+    ("picture reel: a reel with full-screen pictures passes the lint (a digit in a file name is not a number)", PICTURE_SPEC, PICTURE_CAP, (), 0, "RESULT PASS"),
+    ("picture reel: pictures without ai_footage true are refused", mutate_picture(pc_noflag), PICTURE_CAP, (), 1, "set ai_footage true"),
+    ("picture reel: a share line from someone not in the cast is refused", mutate_picture(pc_stranger), PICTURE_CAP, (), 1, "is not in the cast"),
+    ("picture reel: a number in the share line with no source is refused", mutate_picture(pc_number), PICTURE_CAP, (), 1, "has no entry in spec.sources"),
+]
+
+# Where the words sit on the end card Rajat passed (instagram/2026-12-29-batra-uncle-washing/end.png and
+# end-share.png, measured 20 Dec 2026): first row, last row, first column, last column of each block.
+END_LAYOUT = {"wordmark": (279, 314, 395, 706), "title 1": (366, 441, 148, 933), "title 2": (457, 530, 280, 796),
+              "button": (552, 638, 193, 887), "site address": (669, 730, 306, 772), "share box": (790, 964, 66, 732)}
+END_TOL = 2  # px
+
+
+def measure_end(d):
+    """Find the blocks of an end card drawn on a plain cream picture. Returns {name: (y0, y1, x0, x1)}."""
+    import numpy as np
+    from PIL import Image
+    e = np.asarray(Image.open(f"{d}/end.png").convert("RGB"), int); s = np.asarray(Image.open(f"{d}/end-share.png").convert("RGB"), int)
+    white = e.min(axis=2) > 200
+    emer = (abs(e[:, :, 0] - 52) < 40) & (abs(e[:, :, 1] - 211) < 40) & (abs(e[:, :, 2] - 153) < 40)
+    pill = (abs(e[:, :, 0] - 15) < 14) & (abs(e[:, :, 1] - 157) < 14) & (abs(e[:, :, 2] - 110) < 14)
+
+    def box(mask, y0, y1, x0=0, x1=1080):
+        ys, xs = np.nonzero(mask[y0:y1, x0:x1])
+        return (y0 + int(ys.min()), y0 + int(ys.max()), x0 + int(xs.min()), x0 + int(xs.max())) if len(ys) else None
+    pop = (s.min(axis=2) > 235) & (abs(s - e).sum(axis=2) > 10)
+    return {"wordmark": box(white, 262, 330, 372, 710), "title 1": box(white, 340, 450), "title 2": box(emer, 446, 545),
+            "button": box(pill, 540, 650), "site address": box(white, 650, 740), "share box": box(pop, 770, 1100)}
+
+
+_built = {}
+def build_pictures(spec, setup):
+    """Build a reel from test pictures. setup: {"size": (w, h) of the pictures, "skip": a picture not to write}.
+    The test pictures carry a red and a blue square in their bottom corners, so a crop would show."""
+    key = (json.dumps(spec, sort_keys=True), json.dumps(setup, sort_keys=True))
+    if key in _built:
+        return _built[key]
+    from PIL import Image, ImageDraw
+    w, h = setup.get("size", (756, 1344))
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(f"{d}/pictures")
+        for name in ("s1.jpg", "s2.jpg", "end.jpg"):
+            if name == setup.get("skip"):
+                continue
+            im = Image.new("RGB", (w, h), (235, 218, 189)); dr = ImageDraw.Draw(im)
+            if name != "end.jpg":
+                dr.rectangle([0, h - h // 16, w // 9, h], fill=(210, 30, 30)); dr.rectangle([w - w // 9, h - h // 16, w, h], fill=(30, 30, 210))
+            im.save(f"{d}/pictures/{name}", quality=95)
+        json.dump(spec, open(f"{d}/spec.json", "w", encoding="utf-8"), ensure_ascii=False)
+        r = subprocess.run([sys.executable, "-I", f"{HERE}/reel.py", f"{d}/spec.json", d], capture_output=True, text=True)
+        out = r.stdout + r.stderr
+        made = sorted(f for f in os.listdir(d) if f.endswith((".mp4", ".jpg", ".png")))
+        if r.returncode == 0:
+            import numpy as np
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "2.0", "-i", f"{d}/reel.mp4", "-frames:v", "1", f"{d}/frame.png"], capture_output=True)
+            f = np.asarray(Image.open(f"{d}/frame.png").convert("RGB"), int)
+            out += f"\nframe size {f.shape[1]}x{f.shape[0]}"
+            red, blue = f[1900, 20], f[1900, 1060]
+            out += "\ncorners ok" if red[0] > 150 and red[2] < 90 and blue[2] > 150 and blue[0] < 90 else f"\ncorners WRONG: {tuple(red)} {tuple(blue)}"
+            got = measure_end(d)
+            off = {k: (got[k], want) for k, want in END_LAYOUT.items() if got[k] is None or max(abs(a - b) for a, b in zip(got[k], want)) > END_TOL}
+            out += "\nlayout ok" if not off else f"\nlayout WRONG (got, wanted): {off}"
+        _built[key] = (r.returncode, out, made)
+        return _built[key]
+
+
+PICTURE_CASES = [  # name, spec, setup, expected exit (0 or non-zero), text that must appear, file that must exist
+    ("picture build: a reel is built from full-screen pictures", PICTURE_SPEC, {}, 0, "frame size 1080x1920", "reel.mp4"),
+    ("picture build: the whole picture is on screen, nothing cropped", PICTURE_SPEC, {}, 0, "corners ok", "reel.mp4"),
+    ("picture build: the end card and its share corner are drawn on the picture", PICTURE_SPEC, {}, 0, "reel.mp4", "end-share.png"),
+    ("picture build: the end card's words sit where they do on the end card Rajat passed", PICTURE_SPEC, {}, 0, "layout ok", "end.png"),
+    ("picture build: a picture that is not 9:16 is refused", PICTURE_SPEC, {"size": (968, 725)}, 1, "not 9:16", None),
+    ("picture build: a picture that is too small is refused", PICTURE_SPEC, {"size": (360, 640)}, 1, "too small", None),
+    ("picture build: a missing picture is refused", PICTURE_SPEC, {"skip": "s2.jpg"}, 1, "picture not found", None),
+    ("picture build: a picture outside the post's folder is refused", mutate_picture(pc_outside), {}, 1, "inside the post's folder", None),
+    ("picture build: a scene with both a clip and a picture is refused", mutate_picture(pc_both), {}, 1, "it has ['clip', 'picture']", None),
+    ("picture build: a share line over the end card's words is refused", mutate_picture(pc_high), {}, 1, "covers the end card's words", None),
+]
+
+
 def build(spec):
     with tempfile.TemporaryDirectory() as d:
         json.dump(spec, open(f"{d}/spec.json", "w", encoding="utf-8"), ensure_ascii=False)
@@ -227,6 +336,11 @@ for name, spec, cap, extra, want, needle in SCRIPT_CASES:
     ok = code == want and needle in out
     bad += not ok
     print(("ok   " if ok else "WRONG"), name, "" if ok else f"\n      exit {code}, wanted {want}; output:\n{out[-400:]}")
-N = len(CASES) + len(RENDER_CASES) + len(BUILD_CASES) + len(SCRIPT_CASES)
+for name, spec, setup, want, needle, must in PICTURE_CASES:
+    code, out, made = build_pictures(spec, setup)
+    ok = (code == 0) == (want == 0) and needle in out and (must is None or must in made)
+    bad += not ok
+    print(("ok   " if ok else "WRONG"), name, "" if ok else f"\n      exit {code}; made {made}; output:\n{out[-700:]}")
+N = len(CASES) + len(RENDER_CASES) + len(BUILD_CASES) + len(SCRIPT_CASES) + len(PICTURE_CASES)
 print(f"{N - bad}/{N} cases behave as expected")
 sys.exit(1 if bad else 0)

@@ -56,6 +56,23 @@ A scene may take one of these in place of "clip". Both need "position": "top".
                     "<day> <MON> · <noon_altitude_deg, 1 decimal>°" as sun_facts.py prints it, or the build
                     stops. The labels are also checked by lint_aiq.py against spec.sources. No speech here.
 A still or diagram scene has no room sound; the music bed carries it.
+
+FULL-SCREEN PICTURES (2026-12-20): the reel format Rajat passed on 19 Dec 2026. Rule: CONTENT_RULES.md section 11.
+"picture": "pictures/<name>.jpg"   in place of "clip": one 9:16 picture from the post's folder, shown whole and
+                    full screen for the length of the scene. It is scaled to 1080x1920, never cropped. The build
+                    stops if the picture is not 9:16, is under 720 px wide, or is missing. The cut is a hard cut,
+                    as with a Flow clip, and there is no room sound. "say" is in pixels of the 1080x1920 frame,
+                    as for a clip; "say_px" sets the bubble size (the 19 Dec reels use 36 to 46).
+"end": {..., "picture": "pictures/end.jpg",
+        "share": {"who": "Batra Uncle", "text": "Send this to the friend whose washing never dries.",
+                  "tip": [438, 964], "box": [399, 861]}, "pop_at": 1.8}
+                    the end card drawn on a full-screen picture: navy at the top fading into the picture, with the
+                    mark, "title" (2 lines at most), "cta", "url" and "footnote" (2 lines at most). The share corner
+                    is one white bubble with no name on it, on 2 lines, that pops in at "pop_at" seconds (1.8 if
+                    left out). tip = the speaker's head, box = the bubble's centre, in frame pixels. Put a line
+                    break in "text" with \n to choose it yourself. The build writes end.png and end-share.png
+                    next to the reel. It stops if the bubble covers the card's words or runs off the frame.
+                    A spec may still give a finished card as "img" and "img_pop" (the 19 Dec reels do), not both.
 """
 import json, math, os, subprocess, sys
 import numpy as np
@@ -64,7 +81,7 @@ from scipy.signal import butter, sosfilt, fftconvolve
 from scipy.io import wavfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from render import F, MONO, diamond, spans, text_w, draw_line, bubble, cast_image, NAVY, EMER, ACCENT, WHITE, ONNAVY, ONNAVY_M, LINE, TONE  # noqa: E402
+from render import F, MONO, diamond, spans, text_w, draw_line, bubble, cast_image, CAST, NAVY, EMER, ACCENT, WHITE, ONNAVY, ONNAVY_M, LINE, TONE  # noqa: E402
 import sun_facts  # noqa: E402
 import datetime as dt  # noqa: E402
 
@@ -164,12 +181,116 @@ def still(idx, dur):
 
 
 
+# ---------- full-screen pictures (2026-12-20): the format Rajat passed on 19 Dec 2026 ----------
+PIC_MIN_W = 720  # Flow's 9:16 stills are 756 x 1344
+INK = (11, 31, 51)
+# How much navy lies over the end card's picture, by row. Measured on 20 Dec 2026 from the end card of
+# instagram/2026-12-29-batra-uncle-washing/ (Rajat, 19 Dec 2026: "Nice. Schedule it").
+END_FADE = [(0, 1.0), (560, 0.987), (620, 0.973), (680, 0.929), (770, 0.857), (800, 0.804), (1010, 0.0)]
+
+
+def picture(src_dir, rel, where):
+    """A 9:16 picture from the post's folder, whole, at 1080x1920. Never cropped, never stretched."""
+    parts = str(rel).replace("\\", "/").split("/")
+    assert not os.path.isabs(rel) and ".." not in parts, f"{where}: picture {rel!r} must be inside the post's folder"
+    path = os.path.join(src_dir, rel)
+    assert os.path.isfile(path), f"{where}: picture not found: {rel}"
+    im = Image.open(path).convert("RGB"); w, h = im.size
+    assert abs(w * 16 - h * 9) <= 0.005 * h * 9, (f"{where}: picture {rel} is {w}x{h}, not 9:16. Make it again at 9:16: "
+                                                  "the kit never crops or stretches a picture")
+    assert w >= PIC_MIN_W, f"{where}: picture {rel} is too small ({w}x{h}): it must be {PIC_MIN_W} px wide or more"
+    return im.resize((W, H), Image.LANCZOS)
+
+
+def share_lines(d, text, font, width):
+    """The share line on 2 lines of about equal width (or as the writer broke it with a line break)."""
+    if "\n" in text:
+        lines = [l.strip() for l in text.split("\n") if l.strip()]
+    else:
+        words = text.split()
+        cuts = [(" ".join(words[:i]), " ".join(words[i:])) for i in range(1, len(words))]
+        lines = list(min(cuts, key=lambda c: abs(d.textlength(c[0], font=font) - d.textlength(c[1], font=font)))) if cuts else [text]
+    assert 1 <= len(lines) <= 2, f"end card: the share line takes 2 lines at most: {text!r}"
+    for l in lines:
+        assert d.textlength(l, font=font) <= width, f"end card: share line too long to fit: {l!r}"
+    return lines
+
+
+def share_bubble(im, text, tip, box, floor):
+    """The share corner: a white bubble with no name on it. floor = the lowest row the card's words reach."""
+    d = ImageDraw.Draw(im); size = 44; f = F("Bold", size); lh, px, py = 54, 33, 17
+    lines = share_lines(d, text, f, W - 2 * 40 - 2 * px)
+    w = max(d.textlength(l, font=f) for l in lines) + 2 * px; h = len(lines) * lh + 2 * py
+    x0 = box[0] - w / 2; y0 = box[1] - h / 2; x1 = x0 + w; y1 = y0 + h
+    assert y0 >= floor + 16, f"end card: the share line {text!r} covers the end card's words: move its box down (its top is at {int(y0)}, the words end at {int(floor)})"
+    assert x0 >= 40 and x1 <= W - 40 and y1 <= H - 40, f"end card: the share line {text!r} runs off the frame: move its box"
+    assert x1 < 840 or y1 < 1640, f"end card: the share line {text!r} covers Flow's mark at the bottom right: move its box"
+    assert tip[1] > y1 + 12 or tip[1] < y0 - 12, f"end card: the share line's tip must sit below or above its box, on the speaker's head"
+    cx = min(max(tip[0], x0 + 60), x1 - 60); edge = y1 - 2 if tip[1] > y1 else y0 + 2
+    sh_ = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh_).rounded_rectangle([x0, y0 + 6, x1, y1 + 6], radius=32, fill=(4, 12, 22, 120))
+    im.alpha_composite(sh_.filter(ImageFilter.GaussianBlur(12)))
+    d = ImageDraw.Draw(im)
+    d.polygon([(cx - 22, edge), (cx + 22, edge), tuple(tip)], fill=WHITE)
+    d.rounded_rectangle([x0, y0, x1, y1], radius=32, fill=WHITE)
+    for i, l in enumerate(lines):
+        d.text((box[0] - d.textlength(l, font=f) / 2, y0 + py - 4 + i * lh), l, font=f, fill=INK)
+    return (x0, y0, x1, y1)
+
+
+def end_on_picture(e, src_dir):
+    """The end card drawn on a full-screen picture. Returns (the card, the card with its share corner or None)."""
+    pic = picture(src_dir, e["picture"], "end card").convert("RGBA")
+    a = np.interp(np.arange(H), [p[0] for p in END_FADE], [p[1] for p in END_FADE])
+    navy = Image.new("RGBA", (W, H), NAVY + (255,))
+    navy.putalpha(Image.fromarray(np.repeat((a * 255).round().astype(np.uint8)[:, None], W, axis=1), "L"))
+    im = Image.alpha_composite(pic, navy); d = ImageDraw.Draw(im)
+
+    def centre(y, sp, font, tr=0.0, x=None):
+        w = sum(d.textlength(ch, font=font) + tr for t, _ in sp for ch in t) - tr
+        x = (W - w) / 2 if x is None else x
+        for t, col in sp:
+            for ch in t:
+                d.text((x, y), ch, font=font, fill=col); x += d.textlength(ch, font=font) + tr
+        return w
+    im.alpha_composite(diamond(52, ONNAVY), (319, 271)); d = ImageDraw.Draw(im)
+    centre(266, [("APARTMENT", WHITE), ("IQ", EMER)], F("Bold", 50), -0.8, x=394)
+    title = e["title"]; assert 1 <= len(title) <= 2, "end card on a picture: the title takes 1 or 2 lines"
+    ft = F("ExtraBold", 78)
+    for i, l in enumerate(title):
+        sp = spans(l, WHITE, EMER)
+        assert text_w(d, sp, ft) <= 960, f"end card: title line too wide: {l!r}"
+        centre(350 + i * 88, sp, ft)
+    fp = F("Bold", 42); t = e.get("cta", "Free report during pre-launch"); w = d.textlength(t, font=fp)
+    assert w <= 860, f"end card: the button line is too wide: {t!r}"
+    d.rounded_rectangle([(W - w) / 2 - 44, 552, (W + w) / 2 + 44, 638], radius=43, fill=ACCENT)
+    d.text(((W - w) / 2, 569), t, font=fp, fill=WHITE)
+    centre(656, [(e.get("url", "apartmentiq.in"), WHITE)], F("ExtraBold", 64))
+    foot = e.get("footnote", []); assert len(foot) <= 2, "end card on a picture: 2 footnote lines at most"
+    ff = F("Medium", 27)
+    for i, t in enumerate(foot):
+        assert d.textlength(t, font=ff) <= 1000, f"end card: footnote line too wide: {t!r}"
+        centre(741 + i * 35, [(t, ONNAVY)], ff)
+    floor = 766 + 35 * (len(foot) - 1) if foot else 730
+    pop = None
+    if e.get("share"):
+        s = e["share"]
+        assert s.get("who") in CAST, f"end card: the share line's speaker {s.get('who')!r} is not in the cast: {', '.join(CAST)}"
+        assert s.get("text") and len(s["text"].split()) <= 12, f"end card: the share line takes 1 to 12 words: {s.get('text')!r}"
+        pop = im.copy(); share_bubble(pop, s["text"], tuple(s["tip"]), tuple(s["box"]), floor)
+        pop = pop.convert("RGB")
+    return im.convert("RGB"), pop
+
+
 # ---------- still reels (2026-12-13): a cast picture or a sun diagram in place of a Flow clip ----------
-def check_base(k, sc):
+def check_base(k, sc, src_dir=None):
     """Refuse a bad still or diagram scene before anything is built. Returns the diagram's angles, if any."""
-    kinds = [x for x in ("clip", "still", "diagram") if x in sc]
-    assert len(kinds) == 1, f"scene {k + 1}: give exactly one of clip, still or diagram (it has {kinds or 'none'})"
+    kinds = [x for x in ("clip", "still", "diagram", "picture") if x in sc]
+    assert len(kinds) == 1, f"scene {k + 1}: give exactly one of clip, still, diagram or picture (it has {kinds or 'none'})"
     if kinds[0] == "clip":
+        return None
+    if kinds[0] == "picture":  # 2026-12-20: a full-screen picture; stops here if it is missing, small or not 9:16
+        picture(src_dir, sc["picture"], f"scene {k + 1}")
         return None
     assert sc.get("position") == "top", f"scene {k + 1}: a still or diagram scene needs its caption at the top (\"position\": \"top\")"
     if kinds[0] == "still":
@@ -206,9 +327,14 @@ def tone(month):
     return TONE["winter"] if month in (11, 12, 1, 2) else TONE["summer"] if month in (4, 5, 6, 7, 8) else NAVY
 
 
-def make_base(k, sc, work, first, angles):
+def make_base(k, sc, work, first, angles, src_dir=None):
     """Write the scene's picture as a silent clip in place of a Flow clip. Returns its path."""
     frames = sc["frames"]; out = f"{work}/base{k}.mp4"
+    if "picture" in sc:  # the whole picture, full screen; a hard cut, as with a Flow clip
+        picture(src_dir, sc["picture"], f"scene {k + 1}").save(f"{work}/base{k}.png")
+        sh(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", f"{work}/base{k}.png",
+            "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-frames:v", str(frames)] + ENC + [out])
+        return out
     fade = [] if first else ["-vf", "fade=t=in:st=0:d=0.3:color=0x0b1f33"]
     if "still" in sc:
         im = card_bg(); pic = cast_image(sc["still"]).resize((CARD_W, CARD_H), Image.LANCZOS)
@@ -402,17 +528,23 @@ def main(spec_path, out_dir):
     spec = json.load(open(spec_path, encoding="utf-8")); src = os.path.dirname(os.path.abspath(spec_path))
     scenes = spec["scenes"]; end_s = spec.get("end_seconds", 5)
     work = os.path.join(out_dir, "_work"); os.makedirs(work, exist_ok=True)
-    angles = [check_base(k, sc) for k, sc in enumerate(scenes)]  # every scene is checked before anything is built
+    angles = [check_base(k, sc, src) for k, sc in enumerate(scenes)]  # every scene is checked before anything is built
+    e = spec["end"]
+    assert not (e.get("img") and e.get("picture")), 'end: give "picture" (the kit draws the card) or "img" (a finished card), not both'
+    if e.get("picture"):  # 2026-12-20: the kit draws the end card and its share corner on a picture
+        card, pop = end_on_picture(e, src)
+        card.save(os.path.join(out_dir, "end.png")); (pop or card).save(os.path.join(out_dir, "end-share.png"))
+        e = dict(e, img=os.path.join(os.path.abspath(out_dir), "end.png"), img_pop=os.path.join(os.path.abspath(out_dir), "end-share.png"),
+                 pop_at=e.get("pop_at", 1.8))
     for k, sc in enumerate(scenes):
         if "clip" not in sc:
-            sc["_base"] = make_base(k, sc, work, k == 0, angles[k])
+            sc["_base"] = make_base(k, sc, work, k == 0, angles[k], src)
     files = [build_scene(k, sc, src, work, k == 0, k == len(scenes) - 1) for k, sc in enumerate(scenes)]
-    e = spec["end"]
     if e.get("img"):  # end card picture with a share corner that pops in
         sh(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", os.path.join(src, e["img"]), "-loop", "1", "-framerate", str(FPS), "-i", os.path.join(src, e["img_pop"]),
             "-filter_complex", f"[0:v][1:v]overlay=enable='gte(t,{e['pop_at']})',format=yuv420p,fade=t=in:st=0:d=0.35:color=0x0b1f33[out]", "-map", "[out]", "-frames:v", str(int(end_s * FPS))] + ENC + [f"{work}/end.mp4"])
     else:
-        end_card(spec["end"]).save(f"{work}/end.png")
+        end_card(e).save(f"{work}/end.png")
         sh(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{work}/end.png", "-filter_complex",
             f"[0:v]format=yuv420p,loop=loop=-1:size=1:start=0,setpts=N/({FPS}*TB),trim=duration={end_s},fade=t=in:st=0:d=0.35:color=0x0b1f33[out]",
             "-map", "[out]", "-frames:v", str(int(end_s * FPS))] + ENC + [f"{work}/end.mp4"])
