@@ -95,6 +95,12 @@ shadow length is a fact about the sky over flat ground. It is never presented as
 
 30. **Tuesday and Saturday are reels too, in the full-screen picture format.** The Sunday draft run of 20 Dec 2026 reported that it was still set to draft carousels for Tuesday and Saturday. Rajat, 20 Dec 2026: "Change them to reels as per latest agreed format." Fix: no run drafts a carousel. The format is the one he passed on 19 Dec (section 11, item 2). A scheduled run in the cloud cannot make the pictures that format needs, so it files a reel script and the reel is built in a live chat (section 11, items 3 and 4). The lint keeps a script out of Buffer. Not tested yet: a scheduled run filing a script row. The first one is due on Sunday 27 Dec 2026.
 
+31. **Do not build a reel on something the viewer already knows.** A 3D reel compared low floors with high floors. Rajat, 20 Dec 2026: "It is understood that higher floors get more sunlight. We should focus on side." Fix: before building, ask what the viewer learns that they did not know. The reel was redone as one floor with four sides (east, north, west, south).
+
+32. **A graph in a reel must explain itself, and must not look like part of the scene.** Rajat, 20 Dec 2026, on bars drawn beside a 3D tower: "The bar graph looks like another tower because it's too close and similar color", then "The graph should show floor number and other info. There is no legend so no one can understand". Fix: draw the graph flat, apart from the buildings, in a colour the scene does not use. Give it a title, a label and a value with its unit on every bar, and a legend or direct labels.
+
+33. **A 3D scene needs a real neighbourhood, not plain blocks, and the music must not drop out.** Rajat, 20 Dec 2026: "There needs to be tower on other side as well. Currently it's very basic", and on the sound, "The music stops at 2-3 sec". Fix: balconies, plants, people's things and a skyline. Keep one steady music bed from start to end; the kit's "dark" mood is sparse and sounds like a stop.
+
 ## 5. Caption shape (approved on the first reel)
 
 1. The hook, 125 characters or fewer.
