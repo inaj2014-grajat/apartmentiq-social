@@ -1,0 +1,42 @@
+{
+ "format": "reel",
+ "script_only": true,
+ "pillar": "blind-spot",
+ "publish_date": "2026-12-31",
+ "slug": "dhoops-march-bed",
+ "ai_footage": true,
+ "end_seconds": 5,
+ "scenes": [
+  {"picture": "pictures/march.jpg", "frames": 120, "position": "top", "mood": "bright",
+   "chip": "THE BALCONY · MARCH",
+   "lines": ["In March, this was", "**the sunniest spot.**"], "size": 76,
+   "say": [{"who": "Meera", "text": "Dhoop, your new bed.", "at": 1.0},
+           {"who": "Dhoop", "text": "Finally. Some respect.", "at": 2.4}]},
+  {"picture": "pictures/december.jpg", "frames": 120, "position": "top", "mood": "dark",
+   "chip": "SAME SPOT · DECEMBER",
+   "lines": ["In December, the sun", "**didn't reach it.**"], "size": 76,
+   "say": [{"who": "Dhoop", "text": "I want a refund.", "at": 1.0},
+           {"who": "Chhaya", "text": "I want to stay.", "at": 2.4}]},
+  {"picture": "pictures/tower.jpg", "frames": 228, "position": "top", "mood": "build",
+   "chip": "NOON SUN · NOIDA",
+   "lines": ["21 March: 61.3° up.", "**21 December: 38.0°.**"], "size": 72,
+   "say": [{"who": "Kabir", "text": "We only visited in March.", "at": 1.6}],
+   "then": {"at": 5.0, "chip": "APARTMENTIQ", "mark": true,
+            "lines": ["Check every season", "**before you buy.**"], "size": 76,
+            "sub": "hour by hour, on your exact flat"}}
+ ],
+ "end": {
+  "title": ["See the sun your flat", "**actually gets.**"],
+  "cta": "Free report during pre-launch",
+  "url": "apartmentiq.in",
+  "footnote": ["Scenes are illustrative.", "Sun angles: flat ground, clear sky."],
+  "picture": "pictures/end.jpg",
+  "share": {"who": "Dhoop", "text": "Send this to someone who visited in March."}
+ },
+ "sources": [
+  {"display": "61.3°", "script": "sun_facts.py", "args": "--place noida --date 2026-03-21", "field": "noon_altitude_deg", "format": "{:.1f}°"},
+  {"display": "38.0°", "script": "sun_facts.py", "args": "--place noida --date 2026-12-21", "field": "noon_altitude_deg", "format": "{:.1f}°"},
+  {"display": "21 March", "given": "the date the first sun angle was computed for"},
+  {"display": "21 December", "given": "the date the second sun angle was computed for"}
+ ]
+}
