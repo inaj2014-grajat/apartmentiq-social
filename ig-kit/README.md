@@ -5,7 +5,7 @@ Four scripts. Run every one with `python3 -I` from the repo root.
 | Script | Does | When |
 |---|---|---|
 | `sun_facts.py` | Prints sun numbers for a place and date | Before writing any number |
-| `render.py` | Draws a carousel from `spec.json` | Carousels |
+| `render.py` | Draws a carousel from `spec.json` | Carousels (old posts only: no new carousels from 20 Dec 2026, `CONTENT_RULES.md` section 11) |
 | `reel.py` | Builds a reel from clips + `spec.json`, or from cast pictures and sun diagrams (still reels) | Reels |
 | `lint_aiq.py` | The gate. Exit 1 = do not publish | Every draft, and again before publishing |
 | `test_kit.py` | Plants faults and proves the gate refuses them | After any change to the kit |
@@ -98,7 +98,7 @@ Rule: `CONTENT_RULES.md` section 7 item 8. Voices: `series/the-flat-hunt/SERIES.
 
 - Picture slide: `"say": [{"who": "Dhoop", "text": "Not the sun.", "tip": [0.37, 0.80], "box": [0.385, 0.66]}]`. `tip` is the speaker's head and `box` the bubble's centre, as fractions of the picture from its top left.
 - Reel scene: `"say": [{"who": "Dhoop", "text": "Where is my sun?", "at": 0.9, "tip": [330, 1285], "box": [330, 1170]}]`. Pixels of the 1080x1920 frame; `at` is seconds after the cut.
-- `who` must be Meera, Kabir, Dhoop, Chhaya or Gutar. Six words at most. Two bubbles at most.
+- `who` must be in the `CAST` list in `lint_aiq.py`: Meera, Kabir, Dhoop, Chhaya, Gutar, Dadi, Dadu, Neighbour or Batra Uncle (read 20 Dec 2026). Six words at most. Two bubbles at most.
 - The kit stops if a bubble runs off the picture, sits in a reel's top caption band, or touches the bottom right corner where Flow's mark is. `test_kit.py`: 23/23 on 28 Nov 2026.
 - Always look at the result. The kit cannot tell whether a bubble covers a face.
 
@@ -119,6 +119,18 @@ Rule: `CONTENT_RULES.md` section 9. The 0-credit fallback when Flow credits run 
 - No room sound in these scenes; the music bed carries them.
 - Example: `examples/still-reel/` (lints clean; built in `test_kit.py`). `test_kit.py`: 36/36 on 13 Dec 2026.
 - Seen while testing: a `say` tip that sits level with the bottom of its box gets a short tail. Look at the frame; if the tail is hard to see, move the box up a little toward the middle.
+
+## Reel scripts (2026-12-20)
+
+Rule: `CONTENT_RULES.md` section 11. Every post is a reel now, and the agreed reel uses a new full-screen picture for each scene. A scheduled run cannot make pictures, so it files the reel as a script.
+
+- A script is a folder `instagram/<publish-date>-<slug>/` with `spec.json`, `caption.txt` and `SCRIPT.md`. No clips, no pictures, no `reel.mp4`.
+- The spec is a normal reel spec with `"script_only": true`. Each scene names the clip it will use (`"clip": "clips/<name>.mp4"`). `say` carries `who`, `text` and `at` only: `tip` and `box` are added when the picture exists. The share-corner line goes in `"end": {"share": {"who": "...", "text": "Send this to ..."}}` so the lint reads it.
+- Lint a script with `--script`: `python3 -I ig-kit/lint_aiq.py --spec <dir>/spec.json --caption <dir>/caption.txt --script`. Numbers, claims, names, speech and the caption are checked as on any post.
+- Linted without `--script` (the way the publish run lints), a script FAILS with "SCRIPT ONLY". That is the gate that keeps a script out of Buffer. Do not pass `--script` in a publish run.
+- `SCRIPT.md` holds what the spec cannot: the one idea, the three hooks, what each picture shows, the light check and the picture prompts.
+- Example: `examples/reel-script/` (the approved 29 Dec reel written back as a script). `test_kit.py`: 41/41 on 20 Dec 2026.
+- To build a script into a reel (live chat only): `CONTENT_RULES.md` section 11, item 4.
 
 ## Limits found while drafting the December carousels (2026-11-28)
 

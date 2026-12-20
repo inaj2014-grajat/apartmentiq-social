@@ -19,6 +19,13 @@ WHAT IT ENFORCES, AND WHY
  5. CAPTION SHAPE. First line 125 characters or fewer, 2,200 at most, the site address,
     at most 10 hashtags and only in the last paragraph, "Scenes are illustrative." when
     the post uses AI footage.
+ 6. A SCRIPT IS NOT A POST (2026-12-20). A reel script filed by a scheduled run carries
+    "script_only": true: it has words and numbers but no pictures or video yet. Linted
+    the normal way (as the publish run does) it FAILS with "SCRIPT ONLY", so it can never
+    be queued, even if its Notion row is set to Approved by mistake. The draft run checks
+    its words and numbers with --script, which lifts only that one failure:
+      python3 -I ig-kit/lint_aiq.py --spec <dir>/spec.json --caption <dir>/caption.txt --script
+    When the reel is built, remove "script_only" from the spec and lint without --script.
 It cannot judge taste, whether a comparison is fair, or whether footage is physically
 right. Those are in the "Look at it" list in README.md and are checked by eye.
 """
@@ -274,9 +281,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--spec", required=True)
     ap.add_argument("--caption", required=True)
+    ap.add_argument("--script", action="store_true",
+                    help="the spec is a reel script (\"script_only\": true): check its words and numbers. Never use this before publishing.")
     a = ap.parse_args()
     spec = json.load(open(a.spec, encoding="utf-8"))
     cap = open(a.caption, encoding="utf-8").read()
+    # 2026-12-20: a reel script has no pictures or video yet. It must never reach Buffer.
+    if spec.get("script_only"):
+        if spec.get("format") != "reel":
+            fail("script_only is set, but only a reel can be filed as a script")
+        if not a.script:
+            fail("SCRIPT ONLY: this reel is a script with no pictures or video yet, so it cannot be published. "
+                 "Build the reel, remove script_only from the spec, then lint again")
+    elif a.script:
+        fail("--script was given, but the spec is not marked \"script_only\": true. A script must carry that mark, "
+             "or the publish run could take it for a finished post")
     check_spec(spec)
     check_say(spec)
     check_accents(spec)

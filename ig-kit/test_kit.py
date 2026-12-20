@@ -26,13 +26,13 @@ GOOD_SPEC = {
 GOOD_CAP = "The December sun over Noida climbs only 38.0° at noon.\n\nFree sun report: apartmentiq.in\n\n#ApartmentIQ #Noida"
 
 
-def run(spec, cap):
+def run(spec, cap, extra=()):
     with tempfile.TemporaryDirectory() as d:
         json.dump(spec, open(f"{d}/spec.json", "w", encoding="utf-8"), ensure_ascii=False)
         open(f"{d}/caption.txt", "w", encoding="utf-8").write(cap)
         r = subprocess.run([sys.executable, "-I", f"{HERE}/lint_aiq.py", "--spec", f"{d}/spec.json",
-                            "--caption", f"{d}/caption.txt"], capture_output=True, text=True)
-        return r.returncode, r.stdout
+                            "--caption", f"{d}/caption.txt", *extra], capture_output=True, text=True)
+        return r.returncode, r.stdout + r.stderr
 
 
 def mutate(fn):
@@ -155,6 +155,37 @@ CASES += [
     ("still reel: a typed number in a diagram label is refused by the lint", mutate_still(st_typed), STILL_CAP, 1, "TYPED NUMBER"),
 ]
 
+# 2026-12-20: reel scripts. Rajat: "Change them to reels as per latest agreed format." A scheduled run cannot
+# make the full-screen pictures, so it files a script ("script_only": true). The draft run lints it with --script.
+# The publish run lints without --script, so a script can never be queued, even if its row is set to Approved.
+SCRIPT_SPEC = {
+    "format": "reel", "script_only": True, "publish_date": "2026-12-31", "ai_footage": True, "end_seconds": 5,
+    "scenes": [
+        {"clip": "clips/wet.mp4", "frames": 120, "position": "top", "mood": "dark", "chip": "WINTER WASHING",
+         "lines": ["Washed on Sunday.", "**Still wet on Wednesday.**"], "size": 72,
+         "say": [{"who": "Kabir", "text": "Office jaana hai!", "at": 1.0},
+                 {"who": "Meera", "text": "Batra Uncle gets sun!", "at": 2.4}]},
+        {"clip": "clips/door.mp4", "frames": 120, "position": "top", "mood": "warm", "chip": "UPSTAIRS",
+         "lines": ["So they went to", "**the sunny balcony.**"], "size": 76},
+    ],
+    "end": {"title": ["See the sun your flat", "**actually gets.**"], "footnote": ["Scenes are illustrative."],
+            "share": {"who": "Batra Uncle", "text": "Send this to the friend whose washing never dries."}},
+    "sources": [],
+}
+SCRIPT_CAP = "The washing knows which balcony gets the winter sun.\n\nFree sun report during pre-launch. apartmentiq.in\n\nScenes are illustrative.\n\n#ApartmentIQ #Noida"
+def mutate_script(fn):
+    s = copy.deepcopy(SCRIPT_SPEC); fn(s); return s
+def sc_typed(s):    s["scenes"][1]["lines"] = ["The sun is only **15.5°** up."]
+def sc_unmarked(s): del s["script_only"]
+def sc_carousel(s): s["format"] = "carousel"
+SCRIPT_CASES = [  # name, spec, caption, extra lint arguments, expected exit code, text that must appear
+    ("reel script: a good script passes when linted with --script", SCRIPT_SPEC, SCRIPT_CAP, ("--script",), 0, "RESULT PASS"),
+    ("reel script: linted the way the publish run does (no --script), a script is refused", SCRIPT_SPEC, SCRIPT_CAP, (), 1, "SCRIPT ONLY"),
+    ("reel script: a number with no source is refused even with --script", mutate_script(sc_typed), SCRIPT_CAP, ("--script",), 1, "has no entry in spec.sources"),
+    ("reel script: --script on a spec that is not marked script_only is refused", mutate_script(sc_unmarked), SCRIPT_CAP, ("--script",), 1, "script_only"),
+    ("reel script: script_only on a carousel is refused", mutate_script(sc_carousel), SCRIPT_CAP, ("--script",), 1, "only a reel"),
+]
+
 
 def build(spec):
     with tempfile.TemporaryDirectory() as d:
@@ -191,6 +222,11 @@ for name, spec, cap, want, needle in CASES:
     ok = code == want and needle in out
     bad += not ok
     print(("ok   " if ok else "WRONG"), name, "" if ok else f"\n      exit {code}, wanted {want}; output:\n{out}")
-N = len(CASES) + len(RENDER_CASES) + len(BUILD_CASES)
+for name, spec, cap, extra, want, needle in SCRIPT_CASES:
+    code, out = run(spec, cap, extra)
+    ok = code == want and needle in out
+    bad += not ok
+    print(("ok   " if ok else "WRONG"), name, "" if ok else f"\n      exit {code}, wanted {want}; output:\n{out[-400:]}")
+N = len(CASES) + len(RENDER_CASES) + len(BUILD_CASES) + len(SCRIPT_CASES)
 print(f"{N - bad}/{N} cases behave as expected")
 sys.exit(1 if bad else 0)

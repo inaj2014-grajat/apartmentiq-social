@@ -19,6 +19,7 @@ From the first film brief (2026-11-25): "photo realistic, state of the art graph
 
 - **Posts are funny, relatable stories from normal daily life, and pictures are not repeated from post to post.** Rajat, 2026-11-28. How: lessons 12 and 13.
 - **An approved post goes into the Buffer queue as soon as a run finds it approved, not on its publish day.** Rajat, 2026-12-01: "Going forward make sure that the posts are uploaded to buffer as and when you find them approved in notion". How: section 8.
+- **Every post is a reel. No new carousels.** Rajat, 2026-12-20, on being told the Sunday draft run still made carousels for Tuesday and Saturday: "Change them to reels as per latest agreed format." How: lesson 30 and section 11.
 - **The cast appears in carousels and single posts too, not only in reels, and they talk.** Rajat, 2026-11-28: "i want these charectors to be used in carousals and posts as well", then "nice.. we will keep it to thi theme.. and i want charectors to interact (dog and cat to talk in as well)". How: section 7.
 
 ## 2. What the product may claim (read from the live site, 2026-11-27)
@@ -86,11 +87,13 @@ shadow length is a fact about the sky over flat ground. It is never presented as
 
 26. **The sun point must be visible at a glance.** Rajat, 9 Dec 2026, on the parking scene: "The car should be more sunny. Yes. Need more contrast". Fix: when a scene is about sun against shade, the sunlit part must be clearly brighter and warmer than the shaded part. Check the still before spending credits on video.
 
-27. **Carousels are not being seen; turn them into reels.** Rajat, 15 Dec 2026: "not getting any views on carousals.. best to convert them to reels". Buffer, read 15 Dec (metrics of 14 Dec): carousels of 1, 5, 8 and 12 Dec had 4, 2, 4 and 0 views; reels of 27 Nov, 3 and 10 Dec had 10, 26 and 64. Seven posts, so an early signal, not proof. Done: the 15, 19 and 21 Dec carousels were rebuilt as still reels (revision 2, section 9) and went back to Pending Approval. The carousel versions are kept as `spec-r1.json` and `caption-r1.txt`. Not decided yet: whether the Sunday draft run also makes reels. Until Rajat says so, scheduled runs are unchanged (section 9, item 3). When reusing a carousel picture in a still reel, re-place the bubbles: they are drawn larger there, and positions that were clear on the slide can overlap or cover hair.
+27. **Carousels are not being seen; turn them into reels.** Rajat, 15 Dec 2026: "not getting any views on carousals.. best to convert them to reels". Buffer, read 15 Dec (metrics of 14 Dec): carousels of 1, 5, 8 and 12 Dec had 4, 2, 4 and 0 views; reels of 27 Nov, 3 and 10 Dec had 10, 26 and 64. Seven posts, so an early signal, not proof. Done: the 15, 19 and 21 Dec carousels were rebuilt as still reels (revision 2, section 9) and went back to Pending Approval. The carousel versions are kept as `spec-r1.json` and `caption-r1.txt`. Decided 20 Dec 2026: the Sunday draft run drafts reels too, never carousels (lesson 30). Section 9, item 3 still holds for the still-card format. When reusing a carousel picture in a still reel, re-place the bubbles: they are drawn larger there, and positions that were clear on the slide can overlap or cover hair.
 
 28. **In the first 3 seconds the picture tells the story. Words come after the movement stops.** Rajat, 17 Dec 2026, on a reel with its hook in a panel above a still 3D flat: "The eyes remain on the plan in the first 3 seconds and no one will read the text. So it will be skipped". Fix on that reel (22 Dec, `instagram/2026-12-22-sun-taken-planned-tower/`): the event comes first with no words (the tower rises and the sun leaves the room by about 1 second), then the picture stops and dims, and the hook lands in the middle of the frame at about 1.4 seconds. On this reel that replaces "hook on screen from frame 1". Untested: whether it holds viewers better. Compare its 3-second hold with the first boosted reel (19% of plays reached 3 seconds).
 
 29. **A planned tower may be claimed only with its limit.** The app loads sanctioned towers that are not built yet, but only for societies already in our data, within 1.5 km (`apartmentiq-web/lib/planned.ts`, read 17 Dec 2026). Say "Planned towers are included where we hold their sanctioned plans." Never say every planned tower is covered.
+
+30. **Tuesday and Saturday are reels too, in the full-screen picture format.** The Sunday draft run of 20 Dec 2026 reported that it was still set to draft carousels for Tuesday and Saturday. Rajat, 20 Dec 2026: "Change them to reels as per latest agreed format." Fix: no run drafts a carousel. The format is the one he passed on 19 Dec (section 11, item 2). A scheduled run in the cloud cannot make the pictures that format needs, so it files a reel script and the reel is built in a live chat (section 11, items 3 and 4). The lint keeps a script out of Buffer. Not tested yet: a scheduled run filing a script row. The first one is due on Sunday 27 Dec 2026.
 
 ## 5. Caption shape (approved on the first reel)
 
@@ -143,6 +146,7 @@ Rajat, 2026-12-01: "Going forward make sure that the posts are uploaded to buffe
    - Unverified (2026-12-01): moving a scheduled post to drafts has not been tested yet. The test was blocked in the chat session. The first real case is the test. Read the result back.
 7. **A date that has passed** with no Buffer id: Status `Failed`, Run Log "missed: approved after its date; set a new Publish Date and re-approve". Unchanged.
 8. **Which runs do this.** The scheduled task "ApartmentIQ IG publish", which runs every day at 17:47 IST (Rajat, 2026-12-01: "post queued sooner. Don't want to wait for publish days", then "Run it once a day"), and any live chat where Rajat asks. The Sunday draft run still never touches Buffer. A post approved before 17:47 IST is queued that evening. One approved after 17:47 IST on its own date is missed, as before.
+9. **A script is never queued** (from 2026-12-20). A row titled `SCRIPT — ...` has no video. Its spec says `"script_only": true`, so the lint in item 2 fails it with "SCRIPT ONLY". The row then goes to `Failed` with that line in Run Log, as item 2 says. Never pass `--script` to the lint in a publish run. More: section 11, item 5.
 
 ## 9. Still reels: the 0-credit fallback (from 2026-12-13)
 
@@ -150,7 +154,7 @@ Rajat, 2026-12-13, asking whether HyperFrames could be used "when flow credits a
 
 1. **What it is.** A reel whose scenes are cast pictures (`"still"`) or a drawn sun diagram (`"diagram"`), in place of Flow clips. `reel.py` builds it like any reel: captions, bubbles, music bed and the end card are the same. Spec fields: the top of `reel.py`. Worked example: `ig-kit/examples/still-reel/`.
 2. **When to use it.** When a reel is due and Flow credits are not available, or when the reel is a sun fact that a diagram shows better than footage. Story episodes where the cast must walk or act still need Flow clips. Voiced reels (lesson 22) never use it.
-3. **Who picks it.** Rajat, or a live chat with his go. Scheduled runs do not choose this format on their own until Rajat says they may.
+3. **Who picks it.** Rajat, or a live chat with his go. Scheduled runs do not choose this format on their own until Rajat says they may. This still holds after 20 Dec 2026: the format he asked for then is the full-screen picture reel of section 11, not this still card.
 4. **The picture is shown whole.** No zoom, no pan, no crop, nothing over Flow's mark at the picture's bottom right. The movement comes from the caption, the bubbles and the diagram. The kit stops a bubble that runs off the picture or covers the mark.
 5. **Diagram numbers are re-computed.** A `noon_angle` label must read exactly as `sun_facts.py` prints it ("21 DEC · 38.0°"), or `reel.py` stops with "TYPED NUMBER". The same labels also need `sources` entries for `lint_aiq.py`, as on any post.
 6. **Every other rule holds.** Hook on screen from frame 1. No picture used in the last 12 rows (lesson 12): in a live chat, make new pictures first (0 credits). The picture must show what the words say (lesson 14). Bubble positions from `cast.json`. Caption at the top. `"ai_footage": true` and "Scenes are illustrative." in the caption. Lint, look at `contact.jpg` at phone width, then the Notion row as `Pending Approval`.
@@ -172,3 +176,27 @@ Approved examples: "Yeh December ki dhoop hai ya poore saal ki?" (a reel on sunl
 
 8. **Name the society in the tracker.** Rajat, 2026-12-15: "jst add a clumn with socirty name in the notion comment tracker". When drafting, fill the row's `Society` field: name, sector and city, or "none" if the post names no single society. Nothing is filed in the product machine's queue automatically.
 9. **Check registration before drafting.** Look up whether the project has a RERA number. If sources say "applied", "coming soon" or "EOI", skip the post (point 6), even when the post itself does not say so. Found 2026-12-15: the comment on the Sector 67A launch went up before this check, and that project has no registration yet.
+
+## 11. Reels with full-screen pictures, and reel scripts (from 2026-12-19 and 2026-12-20)
+
+Rajat, 2026-12-20: "Change them to reels as per latest agreed format." He was answering a report that the Sunday draft run still made carousels for Tuesday and Saturday.
+
+1. **Every post is a reel.** Tuesday is Sun fact. Thursday is Blind spot. Saturday is Before you buy or rent, and How it works on the first Saturday of a month. No run drafts a new carousel. Carousels already made stay as they are.
+
+2. **The agreed format.** Read on 20 Dec 2026 from the three reels Rajat passed on 19 Dec. His words are from each row's Run Log: `instagram/2026-12-24-batra-uncle-pehle-dhoop/` ("Good to post"), `instagram/2026-12-21-dadi-found-the-sun/` revision 3 ("Ok go schedule") and `instagram/2026-12-29-batra-uncle-washing/` ("Nice. Schedule it").
+   - Each scene is one new picture that fills the whole 9:16 frame, as a 1080x1920 clip in `clips/`. The Run Logs say 0 Flow credits. Which tool made the pictures is not recorded in the repo.
+   - Three or four scenes, each 4 to 8.5 seconds. With the 5 second end card the three reels run 21.5, 27.5 and 23.5 seconds.
+   - The caption sits at the top. On these three reels the hook is on screen from the first frame.
+   - Up to two speech bubbles a scene, one answering the other. They are placed in frame pixels, with `say_px` from 36 to 46.
+   - The last scene swaps (`then`) to the sourced fact or to the ApartmentIQ line.
+   - The end card is a close-up picture with the standard words. A share corner pops in at 1.8 seconds: one character says "Send this to ...". Files: `end.png` and `end-share.png`; spec fields `img`, `img_pop`, `pop_at`.
+   - In the two Batra Uncle reels the cast speaks short everyday Hinglish in the bubbles. The Instagram caption is in English and may quote a spoken line.
+   - Every other rule holds: a funny story from daily life first and the fact after it (lesson 13), new pictures for each post (lesson 12), the picture shows what the words say (lesson 14), numbers only from `sun_facts.py` (section 3), "Scenes are illustrative." in the caption.
+
+3. **A scheduled run files a script, not a reel.** A run in the cloud has no Flow, so it cannot make pictures, and lesson 12 rules out reusing old ones. For each date with no row it writes a script in `instagram/<publish-date>-<slug>/`: `spec.json` with `"script_only": true`, `caption.txt` and `SCRIPT.md`. It lints with `--script`. The Notion row is titled `SCRIPT — <title>`, Status `Pending Approval`, Format `Reel`, Media URLs empty. Shape to copy: `ig-kit/examples/reel-script/`. A scheduled run never uses Flow, Creative Claw or any other picture or video tool, spends no credits, and does not fall back to the still card of section 9.
+
+4. **Building a script into a reel (live chat with Rajat only).** Storyboard first (lesson 15): one free still per scene and one for the end card, shown to Rajat with the words under each. After his yes: turn each still into a clip in `clips/`, make `end.png` and `end-share.png`, add `tip`, `box` and `say_px` to each bubble from the real picture, add `img`, `img_pop` and `pop_at` to `end`, remove `"script_only"`, build with `reel.py`, look at `contact.jpg`, lint without `--script`, push. Then on the same Notion row: drop `SCRIPT — ` from the title, fill Media URLs, replace the page body (lesson 11), keep Status `Pending Approval`. Never make a second row for the same date.
+
+5. **A script is never published.** A `SCRIPT — ` row is not for approval. If one is set to Approved, the publish run's lint fails it with "SCRIPT ONLY" and the row goes to `Failed` (section 8, item 9). To recover: build the reel, then set Status back to `Pending Approval`.
+
+6. **Not in the kit yet (20 Dec 2026).** Two steps of the 19 Dec reels have no script in `ig-kit/`: turning a still into a clip, and drawing the end card and its share corner on a picture. `reel.py` only reads the finished `clips/*.mp4`, `end.png` and `end-share.png`. Batra Uncle has no reference picture in `series/the-flat-hunt/look/` and no entry in `SERIES.md`. Add these, with a test, before any run builds reels without Rajat present.

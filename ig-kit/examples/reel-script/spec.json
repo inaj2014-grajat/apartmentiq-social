@@ -1,0 +1,110 @@
+{
+ "format": "reel",
+ "script_only": true,
+ "pillar": "blind-spot",
+ "publish_date": "2026-12-29",
+ "slug": "example-reel-script",
+ "ai_footage": true,
+ "end_seconds": 5,
+ "scenes": [
+  {
+   "clip": "clips/wet.mp4",
+   "frames": 120,
+   "position": "top",
+   "mood": "dark",
+   "chip": "WINTER WASHING",
+   "lines": [
+    "Washed on Sunday.",
+    "**Still wet on Wednesday.**"
+   ],
+   "size": 72,
+   "say": [
+    {
+     "who": "Kabir",
+     "text": "Office jaana hai!",
+     "at": 1.0
+    },
+    {
+     "who": "Meera",
+     "text": "Batra Uncle gets sun!",
+     "at": 2.4
+    }
+   ]
+  },
+  {
+   "clip": "clips/door.mp4",
+   "frames": 120,
+   "position": "top",
+   "mood": "warm",
+   "chip": "BATRA UNCLE'S DOOR",
+   "lines": [
+    "So they went to",
+    "**Batra Uncle's sun.**"
+   ],
+   "size": 76,
+   "say": [
+    {
+     "who": "Kabir",
+     "text": "Uncle, bas do kapde.",
+     "at": 1.0
+    },
+    {
+     "who": "Batra Uncle",
+     "text": "Do?",
+     "at": 2.6
+    }
+   ]
+  },
+  {
+   "clip": "clips/blocked.mp4",
+   "frames": 204,
+   "position": "top",
+   "mood": "build",
+   "chip": "ONE HOUR LATER",
+   "lines": [
+    "The washing got the sun.",
+    "**Batra Uncle didn't.**"
+   ],
+   "size": 72,
+   "say": [
+    {
+     "who": "Meera",
+     "text": "Uncle, chai milegi?",
+     "at": 1.0
+    },
+    {
+     "who": "Batra Uncle",
+     "text": "Pehle dhoop wapas do.",
+     "at": 2.4
+    }
+   ],
+   "then": {
+    "at": 4.8,
+    "chip": "APARTMENTIQ",
+    "mark": true,
+    "lines": [
+     "Check the winter sun",
+     "**before you buy.**"
+    ],
+    "size": 76,
+    "sub": "hour by hour, on your exact flat"
+   }
+  }
+ ],
+ "end": {
+  "title": [
+   "See the sun your flat",
+   "**actually gets.**"
+  ],
+  "cta": "Free report during pre-launch",
+  "url": "apartmentiq.in",
+  "footnote": [
+   "Scenes are illustrative."
+  ],
+  "share": {
+   "who": "Batra Uncle",
+   "text": "Send this to the friend whose washing never dries."
+  }
+ },
+ "sources": []
+}
