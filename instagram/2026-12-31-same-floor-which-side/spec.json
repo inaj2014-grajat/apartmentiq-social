@@ -1,0 +1,35 @@
+{
+ "format": "reel",
+ "pillar": "blind-spot",
+ "publish_date": "2026-12-31",
+ "slug": "same-floor-which-side",
+ "ai_footage": true,
+ "end_seconds": 3.0,
+ "built_with": "Blender scene (series/the-flat-hunt/3d-same-floor/) and a one-off cut, not reel.py",
+ "scenes": [
+  {"clip": "reel.mp4", "frames": 84, "lines": ["Same floor.", "**One side gets no sun.**"], "lines_from_s": 1.0},
+  {"clip": "reel.mp4", "frames": 122, "lines": ["East:", "**morning only.**"], "lines_from_s": 3.75,
+   "say": [{"who": "Dhoop", "text": "Hey. Come back."}]},
+  {"clip": "reel.mp4", "frames": 86, "lines": ["North:", "**no direct sun.**"], "lines_from_s": 8.75,
+   "say": [{"who": "Chhaya", "text": "Wrong side, Dhoop."}]},
+  {"clip": "reel.mp4", "frames": 72, "lines": ["West:", "**afternoon only.**"], "lines_from_s": 12.35,
+   "say": [{"who": "Dhoop", "text": "Too early?"}]},
+  {"clip": "reel.mp4", "frames": 116, "lines": ["South:", "**sun most of the day.**"], "lines_from_s": 15.4,
+   "say": [{"who": "Dhoop", "text": "I'm not moving."}]},
+  {"clip": "reel.mp4", "frames": 101, "lines": ["Same floor. **Four sides.**"], "lines_from_s": 20.15,
+   "sub": "Hours of direct sun on 21 December, Noida. North 0 h, East 4 h, West 4 h, South 10 h."}
+ ],
+ "end": {
+  "title": ["Ask which side.", "**Then check the sun.**"],
+  "cta": "Free sun report during pre-launch",
+  "cities": "NOIDA · GURUGRAM",
+  "url": "apartmentiq.in",
+  "footnote": ["Scenes are illustrative. Hours are for an open wall,", "21 December, clear sky, rounded."]
+ },
+ "sources": [
+  {"display": "21 December", "given": "the date the sun path is computed for"},
+  {"display": "10 h", "given": "south-facing open wall, 21 Dec 2026, Noida: 10.17 h of direct sun, rounded. series/the-flat-hunt/3d-same-floor/sides.py, built on ig-kit/sun_facts.py position(); 5-minute steps, sun 10 degrees or more off the wall"},
+  {"display": "4 h", "given": "east-facing and west-facing open walls, same method: 4.33 h each, rounded"},
+  {"display": "0 h", "given": "north-facing open wall, same method: 0 h"}
+ ]
+}

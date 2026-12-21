@@ -3,7 +3,7 @@ sys.path.insert(0,'/home/claude/repo/ig-kit'); sys.path.insert(0,'/home/claude/r
 from PIL import Image,ImageDraw,ImageFilter
 import numpy as np,cv2
 from scipy.io import wavfile
-FPS=24; W,H=1080,1920; TOT=27.2; CUT=[3.5,8.6,12.2,15.2,20.0]; END=24.2; DIR='v'; OUT='same-floor-which-side-r1.mp4'
+FPS=24; W,H=1080,1920; TOT=27.2; CUT=[3.5,8.6,12.2,15.2,20.0]; END=24.2; DIR='f80'; OUT='same-floor-which-side-final.mp4'
 OR=(255,122,26); BLUE=(125,200,245); GREY=(52,78,104)
 HR={k:v[0] for k,v in sides.hours(datetime.date(2026,12,21)).items()}; HN={k:round(v) for k,v in HR.items()}
 FR=sorted(int(os.path.basename(p)[:4]) for p in glob.glob(DIR+'/*.jpg')); CA={}
