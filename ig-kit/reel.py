@@ -59,7 +59,8 @@ A still or diagram scene has no room sound; the music bed carries it.
 
 FULL-SCREEN PICTURES (2026-12-20): the reel format Rajat passed on 19 Dec 2026. Rule: CONTENT_RULES.md section 11.
 "picture": "pictures/<name>.jpg"   in place of "clip": one 9:16 picture from the post's folder, shown whole and
-                    full screen for the length of the scene. It is scaled to 1080x1920, never cropped. The build
+                    full screen for the length of the scene. It is scaled to 1080x1920, never cropped, with one
+                    exception: a 768x1376 Flow still loses its top 11 rows (PIC_TRIM_TOP). The build
                     stops if the picture is not 9:16, is under 720 px wide, or is missing. The cut is a hard cut,
                     as with a Flow clip, and there is no room sound. "say" is in pixels of the 1080x1920 frame,
                     as for a clip; "say_px" sets the bubble size (the 19 Dec reels use 36 to 46).
@@ -182,7 +183,10 @@ def still(idx, dur):
 
 
 # ---------- full-screen pictures (2026-12-20): the format Rajat passed on 19 Dec 2026 ----------
-PIC_MIN_W = 720  # Flow's 9:16 stills are 756 x 1344
+PIC_MIN_W = 720  # Flow's 9:16 stills are 756 x 1344 or, seen on 27 Dec 2026, 768 x 1376
+# 768 x 1376 is 0.8% too tall for 9:16. Rajat, 27 Dec 2026: "Yea", to trimming 11 rows off the top of this size only.
+# The top is plain ceiling; Flow's mark is at the bottom right. Any other size that is not 9:16 is still refused.
+PIC_TRIM_TOP = {(768, 1376): 11}
 INK = (11, 31, 51)
 # How much navy lies over the end card's picture, by row. Measured on 20 Dec 2026 from the end card of
 # instagram/2026-12-29-batra-uncle-washing/ (Rajat, 19 Dec 2026: "Nice. Schedule it").
@@ -190,12 +194,15 @@ END_FADE = [(0, 1.0), (560, 0.987), (620, 0.973), (680, 0.929), (770, 0.857), (8
 
 
 def picture(src_dir, rel, where):
-    """A 9:16 picture from the post's folder, whole, at 1080x1920. Never cropped, never stretched."""
+    """A 9:16 picture from the post's folder, whole, at 1080x1920. Never cropped (but see PIC_TRIM_TOP), never stretched."""
     parts = str(rel).replace("\\", "/").split("/")
     assert not os.path.isabs(rel) and ".." not in parts, f"{where}: picture {rel!r} must be inside the post's folder"
     path = os.path.join(src_dir, rel)
     assert os.path.isfile(path), f"{where}: picture not found: {rel}"
-    im = Image.open(path).convert("RGB"); w, h = im.size
+    im = Image.open(path).convert("RGB")
+    if im.size in PIC_TRIM_TOP:
+        im = im.crop((0, PIC_TRIM_TOP[im.size], im.width, im.height))
+    w, h = im.size
     assert abs(w * 16 - h * 9) <= 0.005 * h * 9, (f"{where}: picture {rel} is {w}x{h}, not 9:16. Make it again at 9:16: "
                                                   "the kit never crops or stretches a picture")
     assert w >= PIC_MIN_W, f"{where}: picture {rel} is too small ({w}x{h}): it must be {PIC_MIN_W} px wide or more"

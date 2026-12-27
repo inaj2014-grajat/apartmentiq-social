@@ -263,7 +263,9 @@ def build_pictures(spec, setup):
             im = Image.new("RGB", (w, h), (235, 218, 189)); dr = ImageDraw.Draw(im)
             if name != "end.jpg":
                 dr.rectangle([0, h - h // 16, w // 9, h], fill=(210, 30, 30)); dr.rectangle([w - w // 9, h - h // 16, w, h], fill=(30, 30, 210))
-            im.save(f"{d}/pictures/{name}", quality=95)
+            if setup.get("top_marks"):  # 11 green rows, then 13 magenta rows: shows which rows were trimmed
+                dr.rectangle([0, 0, w, 10], fill=(20, 200, 20)); dr.rectangle([0, 11, w, 23], fill=(210, 20, 210))
+            im.save(f"{d}/pictures/{name}", quality=95, subsampling=0)
         json.dump(spec, open(f"{d}/spec.json", "w", encoding="utf-8"), ensure_ascii=False)
         r = subprocess.run([sys.executable, "-I", f"{HERE}/reel.py", f"{d}/spec.json", d], capture_output=True, text=True)
         out = r.stdout + r.stderr
@@ -275,6 +277,10 @@ def build_pictures(spec, setup):
             out += f"\nframe size {f.shape[1]}x{f.shape[0]}"
             red, blue = f[1900, 20], f[1900, 1060]
             out += "\ncorners ok" if red[0] > 150 and red[2] < 90 and blue[2] > 150 and blue[0] < 90 else f"\ncorners WRONG: {tuple(red)} {tuple(blue)}"
+            if setup.get("top_marks"):
+                t0, t1, t2 = (f[y, 540] for y in (3, 12, 30))  # magenta rows land on y 0 to 17, plain picture after
+                mag = lambda c: c[0] > 1.5 * c[1] and c[2] > 1.5 * c[1]
+                out += "\ntop ok" if mag(t0) and mag(t1) and not mag(t2) else f"\ntop WRONG: {tuple(t0)} {tuple(t1)} {tuple(t2)}"
             got = measure_end(d)
             off = {k: (got[k], want) for k, want in END_LAYOUT.items() if got[k] is None or max(abs(a - b) for a, b in zip(got[k], want)) > END_TOL}
             out += "\nlayout ok" if not off else f"\nlayout WRONG (got, wanted): {off}"
@@ -287,6 +293,12 @@ PICTURE_CASES = [  # name, spec, setup, expected exit (0 or non-zero), text that
     ("picture build: the whole picture is on screen, nothing cropped", PICTURE_SPEC, {}, 0, "corners ok", "reel.mp4"),
     ("picture build: the end card and its share corner are drawn on the picture", PICTURE_SPEC, {}, 0, "reel.mp4", "end-share.png"),
     ("picture build: the end card's words sit where they do on the end card Rajat passed", PICTURE_SPEC, {}, 0, "layout ok", "end.png"),
+    # 2026-12-27: Flow gave a 9:16 still at 768x1376. Rajat: "Yea", to trimming 11 rows off its top. That size only.
+    ("picture build: a 768x1376 Flow still is built, its bottom corners whole", PICTURE_SPEC, {"size": (768, 1376), "top_marks": 1}, 0, "corners ok", "reel.mp4"),
+    ("picture build: a 768x1376 Flow still loses exactly its top 11 rows", PICTURE_SPEC, {"size": (768, 1376), "top_marks": 1}, 0, "top ok", "reel.mp4"),
+    ("picture build: a 768x1376 end card keeps the words where Rajat passed them", PICTURE_SPEC, {"size": (768, 1376), "top_marks": 1}, 0, "layout ok", "end.png"),
+    ("picture build: a near miss of another size (768x1400) is refused", PICTURE_SPEC, {"size": (768, 1400)}, 1, "not 9:16", None),
+    ("picture build: the same shape at another size (1536x2752) is refused", PICTURE_SPEC, {"size": (1536, 2752)}, 1, "not 9:16", None),
     ("picture build: a picture that is not 9:16 is refused", PICTURE_SPEC, {"size": (968, 725)}, 1, "not 9:16", None),
     ("picture build: a picture that is too small is refused", PICTURE_SPEC, {"size": (360, 640)}, 1, "too small", None),
     ("picture build: a missing picture is refused", PICTURE_SPEC, {"skip": "s2.jpg"}, 1, "picture not found", None),

@@ -147,16 +147,17 @@ Rule: `CONTENT_RULES.md` section 11. This is the format Rajat passed on 19 Dec 2
                   "tip": [438, 964], "box": [399, 861]}}
 ```
 
-- **A scene's `picture`** is one 9:16 picture in the post's folder. `reel.py` shows it whole and full screen, scaled to 1080x1920. It is never cropped or stretched. The build stops if the picture is missing, is not 9:16, is under 720 px wide, or sits outside the post's folder. Flow's 9:16 stills are 756x1344 and pass.
+- **A scene's `picture`** is one 9:16 picture in the post's folder. `reel.py` shows it whole and full screen, scaled to 1080x1920. It is never cropped or stretched, with one exception (next line). The build stops if the picture is missing, is not 9:16, is under 720 px wide, or sits outside the post's folder. Flow's 756x1344 stills pass as they are.
+- **768x1376 stills (27 Dec 2026).** A still downloaded from Flow at "Original size (1K)" came out at 768x1376, 0.8% too tall for 9:16, and the build refused it. Rajat, 27 Dec 2026: "Yea", to trimming 11 rows off the top of that size only. `reel.py` does it by itself (`PIC_TRIM_TOP`); the file is not changed. Nothing is stretched, and the bottom with Flow's mark is not touched. Every other size that is not 9:16 is still refused, the same shape at 1536x2752 included. Keep the top of the picture plain, as the prompt block asks.
 - A scene takes exactly one of `picture`, `clip`, `still` or `diagram`. A picture scene cuts hard, like a clip, and has no room sound.
-- **Bubbles on a picture scene** use pixels of the 1080x1920 frame, as for a clip. To read a position off a picture of another size, multiply by 1080 and divide by the picture's width. `say_px` sets the size (36 to 46 on the 19 Dec reels). Keep bubbles below y 590 and out of the bottom right corner.
+- **Bubbles on a picture scene** use pixels of the 1080x1920 frame, as for a clip. To read a position off a picture of another size, multiply by 1080 and divide by the picture's width. On a 768x1376 picture, take 11 off the y first. `say_px` sets the size (36 to 46 on the 19 Dec reels). Keep bubbles below y 590 and out of the bottom right corner.
 - **The end card on a picture:** give `end` a `picture`. `reel.py` lays navy over the top that fades into the picture, and draws the mark, the title (2 lines at most), the button, the site address and the footnote (2 lines at most). It writes `end.png` and `end-share.png` next to the reel.
 - **The share corner:** `share` is one white bubble with no name on it, on 2 lines, that pops in at `pop_at` seconds (1.8 if left out). `who` must be in the cast. 12 words at most. `tip` is the speaker's head and `box` the bubble's centre, in frame pixels. To choose the line break yourself, put `\n` in `text`. The build stops if the bubble covers the card's words, runs off the frame or covers the bottom right corner.
 - A spec may still give a finished card as `img` and `img_pop`, as the three 19 Dec reels do. Not both.
 - **How close it is to what Rajat passed (checked 20 Dec 2026):** the 29 Dec reel was rebuilt through `picture` from its own pictures. Over 47 frames the largest average difference from the approved file was 1.77 on a scale of 255. The end card's words sit within 1 px of the approved card, and `test_kit.py` holds them there within 2 px. The 29 Dec reel built the old way (`clip`, `img`) still gives the same frames as before this change, bit for bit.
 - Always look at `contact.jpg`, `end.png` and `end-share.png`. The kit cannot tell whether a bubble covers a face.
 - Delete `<dir>/_work/` before you push.
-- `test_kit.py`: 55/55 on 20 Dec 2026.
+- `test_kit.py`: 55/55 on 20 Dec 2026; 60/60 on 27 Dec 2026 with the five 768x1376 cases.
 
 ## Limits found while drafting the December carousels (2026-11-28)
 

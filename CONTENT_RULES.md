@@ -207,4 +207,6 @@ Rajat, 2026-12-20: "Change them to reels as per latest agreed format." He was an
 
 6. **The kit builds this format (from 2026-12-20).** The Sunday report said two steps of the 19 Dec reels were done by hand: turning a still into a full-screen scene, and drawing the end card with its share corner on a picture. Rajat, 20 Dec 2026: "Yes", to adding both to the kit with tests. `reel.py` now does both from `"picture"` in the spec. Checked the same day: the 29 Dec reel rebuilt this way differs from the approved file by at most 1.77 on a scale of 255, averaged over a frame, across 47 frames; the end card's words sit within 1 px of the approved card. Not done yet: a new reel made this way from new pictures. Prove one in a live chat with Rajat before any run builds reels without him.
 
+   Added 27 Dec 2026: a Flow still at 768x1376 is trimmed by 11 rows at the top to make it 9:16 (Rajat: "Yea"). That size only; no other cropping. Details: `ig-kit/README.md`, "Reels from full-screen pictures".
+
 7. **Batra Uncle has a reference picture (from 27 Dec 2026).** `series/the-flat-hunt/look/batra_uncle.png`, with his entry at the end of `SERIES.md`. Still missing: the picture files behind the three 19 Dec reels, which are in the repo only as clips and finished end cards.
