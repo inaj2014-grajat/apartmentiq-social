@@ -39,7 +39,12 @@ Bright, clean flats high up in apartment towers in an Indian city. Pale tiled fl
 
 Still prompt block (copy, then fill the scene):
 
-> Generate one still image, vertical 9:16, with Nano Banana. Use the attached image [only as a reference for the same four characters and the same stylised 3D animated film look with vibrant colours and soft rounded shapes. It is a new scene in a different flat. / as a reference for the same four characters, the same stylised 3D animated film look, the same room and the same camera angle.] Scene: [the room, its furniture, what is outside the balcony]. [The light: where the patch of sun is, or "No direct sunlight enters the room and there is no patch of sun on the floor."] The same woman with wavy shoulder-length dark hair in the yellow kurta and the same man with short dark hair in the teal henley shirt [what they do]. The same ginger tabby cat [what it does]. The same black labrador dog [what it does]. Wide shot, camera at chest height. Keep the top third of the picture as plain ceiling and wall. No text, no signs, no logos.
+> Generate one still image, vertical 9:16, with Nano Banana. Use the attached image [only as a reference for the same four characters and the same stylised 3D animated film look with vibrant colours and soft rounded shapes. It is a new scene in a different flat. / as a reference for the same four characters, the same stylised 3D animated film look, the same room and the same camera angle.] Scene: [the room or balcony], with clean, well-kept walls. Foreground, close to the camera and slightly out of focus: [one everyday object that belongs to the story, low in the picture and away from the bottom right corner]. Midground, sharp: the characters. Background, soft and hazy: [the furniture behind them, what is outside the balcony]. [The light: where the patch of sun is, or "No direct sunlight enters the room and there is no patch of sun on the floor."] The same woman with wavy shoulder-length dark hair in the yellow kurta and the same man with short dark hair in the teal henley shirt [what they do]. The same ginger tabby cat [what it does]. The same black labrador dog [what it does]. Everyone is fully inside the frame. Wide shot, camera at chest height. Keep the top third of the picture as plain ceiling and wall. No text, no signs, no logos.
+
+**Why the block names a foreground, midground and background (27 Dec 2026).** One scene was made twice in Flow from the same two references: Batra Uncle on a sunny balcony with the cat on his lap, Meera beside him. With the old wording everything looked equally sharp. With the three layers the picture had clear depth: a large glass of chai in front, the cast sharp, hazy towers behind. Rajat saw both and said "Yes" to adding the layers. Limits of that test:
+- One picture for each wording, so chance may explain part of the difference. Whether it holds viewers better is not tested.
+- The layered picture had a patch of peeling plaster on the wall and cut Meera at the right edge. "Clean, well-kept walls" and "Everyone is fully inside the frame" were added to prevent that. Those two phrases have not been tried yet: check both in the next still.
+- "Medium shot from the knees up" was ignored: the bodies came out nearly full length. So the block stays "Wide shot" until a closer shot is shown to work. Close-ups for voiced reels (`CONTENT_RULES.md` lesson 22) are not affected.
 
 Flow settings for video: Omni 1.2 Flash, 9:16, 1 output, 8 seconds, 24 credits a clip. Approve a quote only if it says 1 video and 24 credits.
 
@@ -147,3 +152,14 @@ They are visiting for the winter. Everyone calls them Dadi and Dadu. Meera calls
 - **Voices:** Dadi's is approved (10 Dec 2026, Rajat: "dadi 2"): the designed voice "Dadi" in ElevenLabs "My voices". The unpicked options "Dadi 1" and "Dadi 3" are still there until Rajat says to delete them. Dadu's voice is not chosen yet; Rajat auditions it before any line is used (natural North Indian accent, not stereotyped; pace set by punctuation).
 - **Episode 2** ("Dadi has one question", Thu 17 Dec 2026) introduces them.
 
+## Batra Uncle (entry added 2026-12-27)
+
+He first appears in the reels dated 24 and 29 Dec 2026, which Rajat passed on 19 Dec ("Good to post", "Nice. Schedule it").
+
+| Name | Who | How to describe him in a picture prompt | Role |
+|---|---|---|---|
+| **Batra Uncle** | An older man who brings his own folding chair to flat visits | "the same older man with the maroon woollen balaclava cap that wraps his neck, thick dark eyebrows, white collared shirt, mustard sleeveless V-neck sweater, brown trousers and brown loafers"; his chair is "his green and white woven folding lawn chair" | Wants to see the sun before anything else, and will not sit down without it. |
+
+- **Reference picture:** `look/batra_uncle.png` (him alone, full length, chair under one arm). Attach it to every new picture prompt that has him; in Flow it is titled "Older man holding lawn chair". Made 27 Dec 2026 from two of the 19 Dec pictures. For a scene with the others, attach `look_A_reference.jpg` as well: the two together kept him, Meera and Dhoop the same in both test pictures.
+- **How he talks:** short everyday Hinglish in bubbles. Lines used: "Pehle dhoop dikhao." · "Yeh dhoop hai?" · "Haan. Yeh theek hai." · "Do?" · "Pehle dhoop wapas do."
+- **Voice:** none approved. Rajat hears and approves one before any spoken line (`CONTENT_RULES.md` lesson 23).
