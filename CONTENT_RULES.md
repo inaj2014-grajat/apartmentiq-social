@@ -180,9 +180,9 @@ Rajat, 2026-12-13, asking whether HyperFrames could be used "when flow credits a
 Rajat, 2026-12-15: "I want you to add a comment in real estate related posts -new society etc in other Instagram accounts", then on the first drafts "make them smaller", then "i want this to be a regular actvity".
 
 1. **Rajat approves every comment.** Queue: Notion "ApartmentIQ — Instagram Comment Queue" (`collection://43758192-6211-81f1-8c58-000b7cd1d91c`). Only a row whose Status is exactly `Approved` is posted, with the text exactly as it stands in the row.
-2. **Short.** One question, about 10 words or fewer, in the post's own language (English or Hinglish).
+2. **Short.** One question, about 10 words or fewer, in the post's own language (English or Hinglish). A product-mention comment (point 10) may run to two short sentences.
 3. **About that post.** It asks about something the post itself says. Never the same or nearly the same comment twice.
-4. **No promotion.** No link, no product claim, no "DM us", no tags, no hashtags, no emoji, no exclamation mark. No project or builder name, price or size. Never pose as a buyer.
+4. **No promotion, except as point 10 allows.** No link, no product claim, no "DM us", no tags, no hashtags, no emoji, no exclamation mark. No project or builder name, price or size. Never pose as a buyer.
 5. **Few.** At most 3 a run, and one comment per account in 30 days.
 6. **Which posts.** Noida or Gurugram homes, 7 days old or newer. Skip posts selling an unregistered or pre-launch project ("pre-launch", "EOI", "investor price", "RERA applied"), and posts about a person, a loss or a dispute.
 7. **No automation tools.** Never turn on a growth, autopilot or auto-engage feature in the browser. If Instagram shows a warning, a limit or a login check, stop and tell Rajat.
@@ -191,6 +191,11 @@ Approved examples: "Yeh December ki dhoop hai ya poore saal ki?" (a reel on sunl
 
 8. **Name the society in the tracker.** Rajat, 2026-12-15: "jst add a clumn with socirty name in the notion comment tracker". When drafting, fill the row's `Society` field: name, sector and city, or "none" if the post names no single society. Nothing is filed in the product machine's queue automatically.
 9. **Check registration before drafting.** Look up whether the project has a RERA number. If sources say "applied", "coming soon" or "EOI", skip the post (point 6), even when the post itself does not say so. Found 2026-12-15: the comment on the Sector 67A launch went up before this check, and that project has no registration yet.
+10. **Some comments may say what we do.** Rajat, 2026-12-29: "Some other comments. Highlighting what we have", then "Yea" to these limits:
+   - One line on what we do, always as "we" or "hum", and only after a point that is useful to that post's readers.
+   - Only claims in section 2. Never suggest we have modelled the society in the post unless that has been checked.
+   - At most 1 in 3 comments mentions the product. The rest stay plain questions.
+   - Everything else in this section holds: no link, no "DM us", never the same comment twice, at most 3 a run, one per account in 30 days, and Rajat approves each one in Notion.
 
 ## 11. Reels with full-screen pictures, and reel scripts (from 2026-12-19 and 2026-12-20)
 
