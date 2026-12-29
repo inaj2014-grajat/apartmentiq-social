@@ -64,6 +64,14 @@ FULL-SCREEN PICTURES (2026-12-20): the reel format Rajat passed on 19 Dec 2026. 
                     stops if the picture is not 9:16, is under 720 px wide, or is missing. The cut is a hard cut,
                     as with a Flow clip, and there is no room sound. "say" is in pixels of the 1080x1920 frame,
                     as for a clip; "say_px" sets the bubble size (the 19 Dec reels use 36 to 46).
+"picture_then": {"at": 1.0, "picture": "pictures/<other>.jpg", "mood": "dark"}   THE VANISH CUT (2026-12-29), on a
+                    picture scene only: a hard cut to a second picture inside the scene. "at" falls on the half-second
+                    beat. "mood" (optional) changes the music on the cut. Make the second picture from the first with
+                    Flow's Edit, so the two line up. Rule: CONTENT_RULES.md lesson 28.
+"lines_from_s": 1.5  with "picture_then": the words wait and land after the cut, 2 seconds at the latest. The build
+                    stops if they would land before the picture changes, or if nothing happens before them. From scene 2 on
+                    a picture scene may hold its words with no swap (the cut is what happens): use it when the caption
+                    band would hide what the picture has to show.
 "end": {..., "picture": "pictures/end.jpg",
         "share": {"who": "Batra Uncle", "text": "Send this to the friend whose washing never dries.",
                   "tip": [438, 964], "box": [399, 861]}, "pop_at": 1.8}
@@ -293,6 +301,16 @@ def end_on_picture(e, src_dir):
 def check_base(k, sc, src_dir=None):
     """Refuse a bad still or diagram scene before anything is built. Returns the diagram's angles, if any."""
     kinds = [x for x in ("clip", "still", "diagram", "picture") if x in sc]
+    swap, late = sc.get("picture_then"), sc.get("lines_from_s")  # 2026-12-29: the vanish cut
+    assert not swap or "picture" in sc, f"scene {k + 1}: only a picture scene takes picture_then"
+    if swap:
+        picture(src_dir, swap["picture"], f"scene {k + 1}, picture_then")
+        assert (swap["at"] * FPS) % 12 == 0, f"scene {k + 1}: picture_then must fall on the half-second beat, not at {swap['at']} s"
+        assert 0.5 <= swap["at"] <= sc["frames"] / FPS - 1, f"scene {k + 1}: picture_then needs 0.5 s before it and 1 s after it"
+    if late is not None:
+        assert swap or (k and "picture" in sc), f"scene {k + 1}: lines_from_s holds the words back, but nothing happens before it. Give the scene a picture_then"
+        assert not swap or late > swap["at"], f"scene {k + 1}: the words must land after the picture changes ({swap and swap['at']} s), not at {late} s"
+        assert late <= 2.0, f"scene {k + 1}: the words land 2 seconds at the latest, not at {late} s"
     assert len(kinds) == 1, f"scene {k + 1}: give exactly one of clip, still, diagram or picture (it has {kinds or 'none'})"
     if kinds[0] == "clip":
         return None
@@ -339,6 +357,12 @@ def make_base(k, sc, work, first, angles, src_dir=None):
     frames = sc["frames"]; out = f"{work}/base{k}.mp4"
     if "picture" in sc:  # the whole picture, full screen; a hard cut, as with a Flow clip
         picture(src_dir, sc["picture"], f"scene {k + 1}").save(f"{work}/base{k}.png")
+        if sc.get("picture_then"):
+            picture(src_dir, sc["picture_then"]["picture"], f"scene {k + 1}").save(f"{work}/base{k}b.png"); n1 = int(sc["picture_then"]["at"] * FPS)
+            sh(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", f"{work}/base{k}.png", "-loop", "1", "-framerate", str(FPS), "-i", f"{work}/base{k}b.png",
+                "-filter_complex", f"[0:v]trim=end_frame={n1}[a];[1:v]trim=end_frame={frames - n1},setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1,scale=out_color_matrix=bt709:out_range=tv[o]",
+                "-map", "[o]", "-frames:v", str(frames)] + ENC + [out])
+            return out
         sh(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", f"{work}/base{k}.png",
             "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-frames:v", str(frames)] + ENC + [out])
         return out
@@ -409,12 +433,14 @@ def build_scene(k, sc, src_dir, work, first, last):
     assert frames % 12 == 0, f"scene {k + 1}: frames must be a multiple of 12 (0.5 s) so cuts land on the beat"
     top = sc.get("position", "low") == "top"; cy = TOP if top else LOW
     (scrim(cy - 20, 400, 150) if top else scrim(cy, 360, 176)).save(f"{work}/scrim{k}.png")
-    caps = [(sc, None if first else 0.12, None)]
+    t0 = sc.get("lines_from_s", None if first else 0.12)  # the vanish cut holds the words, and the band behind them, back
+    band = f",fade=t=in:st={t0}:d=0.28:alpha=1" if "lines_from_s" in sc else ""
+    caps = [(sc, t0, None)]
     if sc.get("then"):
-        t = sc["then"]["at"]; caps = [(sc, None if first else 0.12, t - 0.3), (sc["then"], t, None)]
+        t = sc["then"]["at"]; caps = [(sc, t0, t - 0.3), (sc["then"], t, None)]
     clip = sc["_base"] if "_base" in sc else os.path.join(src_dir, sc["clip"])
     inputs = ["-ss", str(0 if "_base" in sc else sc.get("in", 0)), "-i", clip, "-framerate", str(FPS), "-i", f"{work}/scrim{k}.png"]
-    g = [f"[0:v]fps={FPS},scale={W}:{H}:flags=lanczos,setsar=1,format=yuv420p[v0]", still(1, dur) + "[sc]", "[v0][sc]overlay=format=auto[v1]"]
+    g = [f"[0:v]fps={FPS},scale={W}:{H}:flags=lanczos,setsar=1,format=yuv420p[v0]", still(1, dur) + band + "[sc]", "[v0][sc]overlay=format=auto[v1]"]
     lastv = "v1"
     for i, (c, t_in, t_out) in enumerate(caps):
         caption(c, cy).save(f"{work}/cap{k}_{i}.png")
@@ -505,7 +531,11 @@ def music(scenes, end_s, path):
             m = min(len(sig), n - i)
             L[i:i + m] += gain * math.sqrt(0.5 * (1 - pan)) * sig[:m]; R[i:i + m] += gain * math.sqrt(0.5 * (1 + pan)) * sig[:m]
     t0 = 0.0
-    parts = [(s.get("mood", "build"), s["frames"] / FPS) for s in scenes] + [("end", end_s)]
+    parts = []
+    for s in scenes:
+        d = s["frames"] / FPS; sw = s.get("picture_then") or {}
+        parts += [(s.get("mood", "build"), sw["at"]), (sw["mood"], d - sw["at"])] if sw.get("mood") else [(s.get("mood", "build"), d)]
+    parts.append(("end", end_s))
     for idx, (mood, dur) in enumerate(parts):
         pl, pr = pad(CHORDS[mood], dur, rng); i = int(t0 * SR); m = min(len(pl), n - i)
         L[i:i + m] += 0.22 * pl[:m]; R[i:i + m] += 0.22 * pr[:m]
@@ -582,7 +612,7 @@ def main(spec_path, out_dir):
     times, t0 = [], 0.0
     for sc in scenes:
         d = sc["frames"] / FPS
-        times += [t0 + min(1.0, d / 2)] + ([t0 + (sc["then"]["at"] + d) / 2] if sc.get("then") else [])
+        times += ([t0 + sc["picture_then"]["at"] / 2] if sc.get("picture_then") else []) + [t0 + (sc["lines_from_s"] + 0.6 if "lines_from_s" in sc else min(1.0, d / 2))] + ([t0 + (sc["then"]["at"] + d) / 2] if sc.get("then") else [])
         t0 += d
     times.append(t0 + end_s / 2); thumbs = []
     for i, t in enumerate(times):

@@ -13,7 +13,8 @@ WHAT IT ENFORCES, AND WHY
     label (an example tower height, a date) and needs a reason. Product rule: figures are
     derived from data, never typed.
  2. NO NAMED BUILDER OR PROJECT. Rajat, 2026-11-27: "Not yet".
- 3. NO APP OR WEBSITE SCREENS. Rajat, 2026-11-27: "Never".
+ 3. NO APP OR WEBSITE SCREENS. Rajat, 2026-11-27: "Never". One exception since 2026-12-29: the society view
+    (CONTENT_RULES.md section 12). This check stays for every other screen.
  4. ONLY CLAIMS THE LIVE SITE MAKES. No guarantees, rankings, testimonials, or pillars
     that are not live (heat, wind, noise, Vastu...). Coverage is Noida and Gurugram.
  5. CAPTION SHAPE. First line 125 characters or fewer, 2,200 at most, the site address,
@@ -172,7 +173,7 @@ def check_spec(spec):
     blob = json.dumps(spec).lower()
     for bad in ("app_screen", "screenshot", "apartmentiq-web", "vercel.app", "screen recording"):
         if bad in blob:
-            fail(f"spec mentions {bad!r}: posts never show the app or the website (Rajat, 2026-11-27)")
+            fail(f"spec mentions {bad!r}: posts never show the app or the website, except the society view (CONTENT_RULES.md section 12)")
     if fmt == "carousel":
         sl = spec.get("slides", [])
         if not (3 <= len(sl) <= 8):
@@ -229,6 +230,12 @@ def check_spec(spec):
         first = sc[0] if sc else {}
         if not first.get("lines"):
             fail("the first scene must carry the hook text from frame 1")
+        # 2026-12-29: the hook may land late only after something has happened in the picture (CONTENT_RULES.md lesson 28)
+        if first.get("lines_from_s") is not None:
+            if not (first.get("picture_then") or first.get("clip")):
+                fail("the hook waits (lines_from_s) but nothing happens before it: give the scene a picture_then")
+            if first["lines_from_s"] > 2.0:
+                fail(f"the hook lands at {first['lines_from_s']} s: 2 seconds at the latest")
 
 
 CAST = ["Meera", "Kabir", "Dhoop", "Chhaya", "Gutar", "Dadi", "Dadu", "Neighbour", "Batra Uncle"]  # Dadi, Dadu, Neighbour added 2026-12-07

@@ -74,7 +74,7 @@ Prompts that worked:
 
 ## What the kit refuses
 
-See the docstring of `lint_aiq.py`. In short: a typed number, a number with no source, a builder or project name, an app or website screen, a claim the site does not make, AI footage without "Scenes are illustrative.", a caption without `apartmentiq.in`.
+See the docstring of `lint_aiq.py`. In short: a typed number, a number with no source, a builder or project name, an app or website screen (the society view is allowed in reels, `CONTENT_RULES.md` section 12), a claim the site does not make, AI footage without "Scenes are illustrative.", a caption without `apartmentiq.in`.
 
 ## Cast pictures in carousels and posts (2026-11-28)
 
@@ -151,6 +151,8 @@ Rule: `CONTENT_RULES.md` section 11. This is the format Rajat passed on 19 Dec 2
 - **768x1376 stills (27 Dec 2026).** A still downloaded from Flow at "Original size (1K)" came out at 768x1376, 0.8% too tall for 9:16, and the build refused it. Rajat, 27 Dec 2026: "Yea", to trimming 11 rows off the top of that size only. `reel.py` does it by itself (`PIC_TRIM_TOP`); the file is not changed. Nothing is stretched, and the bottom with Flow's mark is not touched. Every other size that is not 9:16 is still refused, the same shape at 1536x2752 included. Keep the top of the picture plain, as the prompt block asks.
 - A scene takes exactly one of `picture`, `clip`, `still` or `diagram`. A picture scene cuts hard, like a clip, and has no room sound.
 - **Bubbles on a picture scene** use pixels of the 1080x1920 frame, as for a clip. To read a position off a picture of another size, multiply by 1080 and divide by the picture's width. On a 768x1376 picture, take 11 off the y first. `say_px` sets the size (36 to 46 on the 19 Dec reels). Keep bubbles below y 590 and out of the bottom right corner.
+- **The Vanish cut (29 Dec 2026).** `"picture_then": {"at": 1.0, "picture": "pictures/<other>.jpg", "mood": "dark"}` cuts to a second picture inside a scene, and `"lines_from_s": 1.5` holds the words until after it (2 seconds at the latest). Make the second picture from the first with Flow's Edit so the two line up. From scene 2 on, `lines_from_s` also works with no swap: use it when the caption band would hide what the picture has to show. Example: `instagram/2027-01-07-dhoops-march-bed/`.
+- **Flow keeps old shadows.** Asked for a balcony with no sun, Flow's Edit left railing shadows on the wall and a cast shadow on the floor, twice. Look for them at full size on every "no sun" picture (28 and 29 Dec 2026).
 - **The end card on a picture:** give `end` a `picture`. `reel.py` lays navy over the top that fades into the picture, and draws the mark, the title (2 lines at most), the button, the site address and the footnote (2 lines at most). It writes `end.png` and `end-share.png` next to the reel.
 - **The share corner:** `share` is one white bubble with no name on it, on 2 lines, that pops in at `pop_at` seconds (1.8 if left out). `who` must be in the cast. 12 words at most. `tip` is the speaker's head and `box` the bubble's centre, in frame pixels. To choose the line break yourself, put `\n` in `text`. The build stops if the bubble covers the card's words, runs off the frame or covers the bottom right corner.
 - A spec may still give a finished card as `img` and `img_pop`, as the three 19 Dec reels do. Not both.

@@ -4,11 +4,11 @@ Written 20 Dec 2026 in a live chat. Rajat said "Yes" to a draft of "a March/Dece
 It returns to the idea of the first reel, `instagram/2026-11-27-march-vs-december/`. That reel was boosted (Instagram
 shows "Boost again"), so its play count is not proof that the idea works unpaid. This reel is a test.
 
-- **Revision 2, 28 Dec 2026.** Rajat said "Yes" in chat to a new opening (the "Vanish" cut) and two stills. Nothing else is agreed yet.
-- Publish date: **not set.** 31 Dec went to "Same floor, which side?" (Rajat, 21 Dec 2026). The folder and `spec.json` still carry the old date; change it when Rajat picks a new one.
+- **Revision 3, 29 Dec 2026.** Rajat: "Yes" to 7 January, the three stills and the kit change, then "And hooks need to be stronger". New hook, new ask in scene 3, all five pictures made. Revision 2 (28 Dec) brought in the Vanish cut.
+- Publish date: Thu 7 Jan 2027, 7:30 PM IST
 - Pillar: Blind spot
 - Length: 24.0 s (three scenes and a 5 s end card)
-- State: script, plus the two opening stills. No reel. Linted with `--script`.
+- State: script with all five pictures. A draft was built to test the kit and shown to Rajat. It is not in the repo and not approved.
 
 ## The one idea
 
@@ -16,8 +16,8 @@ A spot that is sunny in March can get no sun in December, because the sun is low
 
 ## Hook
 
-Picked (revision 2): **Sunny in March. No sun here in December.** (then and now). It lands at 1.5 s, after the cut.
-Revision 1 used: In March, this was the sunniest spot.
+Picked (revision 3): **Flat bought in March. This is December.** (then and now; `CONTENT_RULES.md` lesson 34). 7 words. It lands at 1.5 s, after the cut. It is about the viewer's decision and leaves "so what went wrong?" open; scene 3 answers it.
+Revision 2 used "Sunny in March. No sun here in December.", which gave the answer away. Revision 1 used "In March, this was the sunniest spot."
 
 Not picked:
 - The cat left his bed. Look up. (the small sign)
@@ -27,9 +27,9 @@ Not picked:
 
 | # | Seconds | Chip | Caption | The picture | Speech |
 |---|---|---|---|---|---|
-| 1 | 4.5 | SAME BED · DECEMBER (from 1.5 s) | From 1.5 s: Sunny in March. **No sun here in December.** | **The Vanish cut.** 0 to 1.0 s, `march.jpg`: Dhoop asleep in his bed in a hard patch of sun, no words. At 1.0 s, a hard cut to `december_empty.jpg`: same framing, no sun, empty bed. | none |
+| 1 | 4.5 | none | From 1.5 s: Flat bought in March. **This is December.** | **The Vanish cut.** 0 to 1.0 s, `march.jpg`: Dhoop asleep in his bed in a hard patch of sun, no words. At 1.0 s, a hard cut to `december_empty.jpg`: same framing, no sun, empty bed. | none |
 | 2 | 5.0 | THE NEW OWNER | The sun moved out. **Chhaya moved in.** | Same balcony, still in shade. Chhaya the dog is squeezed into the tiny bed, delighted. Dhoop sits beside it and glares. | Dhoop: I want a refund. · Chhaya: I want to stay. |
-| 3 | 9.5 | NOON SUN · NOIDA | 21 March: 61.3° up. **21 December: 38.0°.** Then, at 5.0 s, chip APARTMENTIQ: Check every season **before you buy.** · hour by hour, on your exact flat | From behind, Kabir in a shawl and Meera look up from the shaded balcony at the tower opposite. The sun is hidden behind it, with a bright rim of light at its edge. | Kabir: We only visited in March. |
+| 3 | 9.5 | NOON SUN · NOIDA | 21 March: 61.3° up. **21 December: 38.0°.** The words wait until 1.6 s, so the sun behind the roof is seen first. Then, at 5.0 s, chip APARTMENTIQ: Tell us your tower and floor. **Get its December sun, free.** · Noida and Gurugram · apartmentiq.in | From behind, Kabir in a shawl and Meera look up from the shaded balcony at the tower opposite. The sun is hidden behind it, with a bright rim of light at its edge. | Kabir: We only visited in March. |
 
 ## Movement, light, camera, sound (scene 1)
 
@@ -38,10 +38,9 @@ Not picked:
 - Camera: locked. The two pictures must line up, or the cut looks like a mistake.
 - Sound: a warm bed under March. It thins to a cold one on the cut. No whoosh.
 
-## The kit cannot build scene 1 yet
+## Kit
 
-`reel.py` shows one picture a scene and puts the hook up from frame 1. It needs `picture_then` and `lines_from_s`
-(both already in `spec.json`), added with tests (PLAYBOOK.md section 6). Until then the build ignores them.
+`picture_then` and `lines_from_s` were added to `reel.py` on 29 Dec 2026 with 13 tests (73/73 pass).
 
 ## End card (5 s)
 
@@ -72,10 +71,12 @@ bed and the tower stay the same.
 
 1. `pictures/march.jpg`. **Made 28 Dec 2026** (0 credits). The balcony seen straight on, one tower opposite, a teal bed in a hard patch of sun, Dhoop asleep in it. No people.
 1b. `pictures/december_empty.jpg`. **Made 28 Dec 2026** (0 credits) with Flow's Edit on picture 1: same framing, empty bed, even cool shade. The first try kept railing shadows on the wall and a cast shadow by the bed, which need direct sun, so it was edited once more in Flow and the faint remains were retouched by code on the right wall and the floor by the bed. Flow's mark was not touched (0 pixels changed). Attach this one to 2 and 3.
-2. `pictures/december.jpg`. Same balcony, same camera angle, same teal bed, same tower opposite. A cold clear winter midday. The sun is hidden behind the opposite tower. No direct sunlight and no patch of sun on the balcony. The same black labrador is squeezed into the small cat bed, far too big for it, very happy. The same ginger tabby cat sits next to the bed and glares at the dog.
-3. `pictures/tower.jpg`. Same balcony in the same winter shade, seen from behind the couple. The same man in the teal henley shirt with a grey shawl round his shoulders and the same woman in the yellow kurta look up at the opposite tower. The sun is hidden behind the tower, with a thin bright rim of light along its edge. No patch of sun on the balcony.
-4. `pictures/end.jpg`. Close-up of the same ginger tabby cat wrapped in a grey shawl, looking straight at the camera, unimpressed, the shaded balcony blurred behind him. Keep the top half of the picture plain.
+2. `pictures/december.jpg`. **Made 29 Dec 2026** (0 credits), from 1b with Flow's Edit. Chhaya squeezed into the bed, smiling; Dhoop beside it, glaring.
+3. `pictures/tower.jpg`. **Made 29 Dec 2026** (0 credits). Kabir in a shawl and Meera, from behind, look up at the tower. The sun is behind its roof.
+4. `pictures/end.jpg`. **Made 29 Dec 2026** (0 credits). Dhoop in a grey shawl, unimpressed.
+
+Retouched by code after Flow, never on Flow's mark (0 pixels changed): leftover sun shadows on the right wall (1b, 2, 3) and the floor (1b, 2); in 3 the glow was lowered so its centre sits behind the roof line, not above it.
 
 ## What happens next
 
-Rajat's yes to these words and a date, then three more free stills (december, tower, end) as a storyboard, the kit change, then the build (CONTENT_RULES.md section 11, item 4).
+Rajat looks at the draft. On his yes: remove `script_only`, build into this folder, lint without `--script`, push, update the Notion row. He sets Approved himself.

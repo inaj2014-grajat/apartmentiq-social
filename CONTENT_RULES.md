@@ -11,7 +11,7 @@ can be made on a case the rules do not cover.
 
 | Question | Ruling |
 |---|---|
-| Real app or website screens in posts | **Never.** |
+| Real app or website screens in posts | **Never, with one exception: the society view, in reels** (Rajat, 2026-12-29). How: section 12. |
 | Naming a real society or builder with its numbers | **Not yet.** Raise it again after a month of posts. |
 | Who approves | Rajat approves every post himself in Notion. |
 
@@ -100,6 +100,15 @@ shadow length is a fact about the sky over flat ground. It is never presented as
 32. **A graph in a reel must explain itself, and must not look like part of the scene.** Rajat, 20 Dec 2026, on bars drawn beside a 3D tower: "The bar graph looks like another tower because it's too close and similar color", then "The graph should show floor number and other info. There is no legend so no one can understand". Fix: draw the graph flat, apart from the buildings, in a colour the scene does not use. Give it a title, a label and a value with its unit on every bar, and a legend or direct labels.
 
 33. **A 3D scene needs a real neighbourhood, not plain blocks, and the music must not drop out.** Rajat, 20 Dec 2026: "There needs to be tower on other side as well. Currently it's very basic", and on the sound, "The music stops at 2-3 sec". Fix: balconies, plants, people's things and a skyline. Keep one steady music bed from start to end; the kit's "dark" mood is sparse and sounds like a stop.
+
+34. **Hooks need to be stronger.** Rajat, 29 Dec 2026: "And hooks need to be stronger". What Buffer showed that day (metrics of 29 Dec): the six reels of 17 to 26 Dec had 107 to 127 views each, were watched for 4.0 to 9.2 seconds on average, and had no likes, comments, saves or shares. How many people left in the first 3 seconds was not available. The likely fault: our hooks describe a scene ("He takes a chair to every flat visit.") or give the answer away ("Sunny in March. No sun here in December."), so the viewer has no reason to stay. Fix, for every new reel:
+   - **Something happens in the first second, before any words** (lesson 28). The kit can do it with a cut inside the scene: `picture_then` and `lines_from_s`.
+   - **The hook is about the viewer's flat, money or decision**, not about the cast. The cast acts it out.
+   - **It leaves one question open.** The next scene answers it. If the hook can stand as the whole message, rewrite it.
+   - **Cover the picture and read it. Then cover the words and look.** Each must make someone want the other.
+   - The hook gate still holds: 8 words, clear on first read, true, no fear, no shame, no mocking brokers or builders.
+   - Example, March bed: "Sunny in March. No sun here in December." became "Flat bought in March. This is December."
+   These are craft rules to test, not proven ones. Judge them on the 3-second hold and on sends once there are numbers.
 
 ## 5. Caption shape (approved on the first reel)
 
@@ -210,3 +219,15 @@ Rajat, 2026-12-20: "Change them to reels as per latest agreed format." He was an
    Added 27 Dec 2026: a Flow still at 768x1376 is trimmed by 11 rows at the top to make it 9:16 (Rajat: "Yea"). That size only; no other cropping. Details: `ig-kit/README.md`, "Reels from full-screen pictures".
 
 7. **Batra Uncle has a reference picture (from 27 Dec 2026).** `series/the-flat-hunt/look/batra_uncle.png`, with his entry at the end of `SERIES.md`. Still missing: the picture files behind the three 19 Dec reels, which are in the repo only as clips and finished end cards.
+
+## 12. The society view in reels (from 2026-12-29)
+
+Rajat, 2026-12-29: "And I am good with society view on reels going forward". This changes the ruling of 2026-11-27 for one screen only.
+
+1. **What is allowed.** The app's 3D view of a whole society: its towers, the sun and the shadows. In reels only. This is how Claude read his words; if he meant more, he will say so.
+2. **What is still never shown.** The flat view, the report, the request form, menus, and any page of the website.
+3. **No names.** The ruling on naming a real society or builder with its numbers has not changed. Frame the recording so that no society, builder or tower name is in it, and do not name the society in the caption.
+4. **It must be real.** Record the live app. Never redraw it, and never change its sun or its shadows. The month and hour in the caption are the month and hour set in the app.
+5. **It supports the story.** The cast and the daily-life moment still come first (lesson 13). The society view shows why it happened. Planned towers: lesson 29.
+6. **Who can make it.** A live chat, with Rajat's browser. A scheduled run cannot record the app: it may write "society view: <month, hour, what the shadow does>" as a scene in a script.
+7. Not done yet: no reel has used it. Show Rajat the first recording before building on it.

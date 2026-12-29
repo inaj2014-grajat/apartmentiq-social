@@ -1,0 +1,159 @@
+{
+ "format": "reel",
+ "script_only": true,
+ "pillar": "blind-spot",
+ "publish_date": "2027-01-07",
+ "slug": "dhoops-march-bed",
+ "revision": 3,
+ "ai_footage": true,
+ "end_seconds": 5,
+ "scenes": [
+  {
+   "picture": "pictures/march.jpg",
+   "frames": 108,
+   "position": "top",
+   "mood": "bright",
+   "picture_then": {
+    "at": 1.0,
+    "picture": "pictures/december_empty.jpg",
+    "mood": "dark"
+   },
+   "lines_from_s": 1.5,
+   "lines": [
+    "Flat bought in March.",
+    "**This is December.**"
+   ],
+   "size": 88
+  },
+  {
+   "picture": "pictures/december.jpg",
+   "frames": 120,
+   "position": "top",
+   "mood": "dark",
+   "chip": "THE NEW OWNER",
+   "lines": [
+    "The sun moved out.",
+    "**Chhaya moved in.**"
+   ],
+   "size": 76,
+   "say": [
+    {
+     "who": "Dhoop",
+     "text": "I want a refund.",
+     "at": 1.0,
+     "tip": [
+      888,
+      1300
+     ],
+     "box": [
+      770,
+      985
+     ]
+    },
+    {
+     "who": "Chhaya",
+     "text": "I want to stay.",
+     "at": 2.4,
+     "tip": [
+      455,
+      1330
+     ],
+     "box": [
+      340,
+      1150
+     ]
+    }
+   ],
+   "say_px": 46
+  },
+  {
+   "picture": "pictures/tower.jpg",
+   "frames": 228,
+   "position": "top",
+   "mood": "build",
+   "chip": "NOON SUN · NOIDA",
+   "lines": [
+    "21 March: 61.3° up.",
+    "**21 December: 38.0°.**"
+   ],
+   "size": 72,
+   "say": [
+    {
+     "who": "Kabir",
+     "text": "We only visited in March.",
+     "at": 2.6,
+     "tip": [
+      365,
+      1000
+     ],
+     "box": [
+      400,
+      820
+     ]
+    }
+   ],
+   "then": {
+    "at": 5.0,
+    "chip": "APARTMENTIQ",
+    "mark": true,
+    "lines": [
+     "Tell us your tower and floor.",
+     "**Get its December sun, free.**"
+    ],
+    "size": 64,
+    "sub": "Noida and Gurugram · apartmentiq.in"
+   },
+   "say_px": 46,
+   "lines_from_s": 1.6
+  }
+ ],
+ "end": {
+  "title": [
+   "See the sun your flat",
+   "**actually gets.**"
+  ],
+  "cta": "Free report during pre-launch",
+  "url": "apartmentiq.in",
+  "footnote": [
+   "Scenes are illustrative.",
+   "Sun angles: flat ground, clear sky."
+  ],
+  "picture": "pictures/end.jpg",
+  "share": {
+   "who": "Dhoop",
+   "text": "Send this to someone who visited in March.",
+   "tip": [
+    400,
+    1040
+   ],
+   "box": [
+    399,
+    890
+   ]
+  }
+ },
+ "sources": [
+  {
+   "display": "61.3°",
+   "script": "sun_facts.py",
+   "args": "--place noida --date 2026-03-21",
+   "field": "noon_altitude_deg",
+   "format": "{:.1f}°"
+  },
+  {
+   "display": "38.0°",
+   "script": "sun_facts.py",
+   "args": "--place noida --date 2026-12-21",
+   "field": "noon_altitude_deg",
+   "format": "{:.1f}°"
+  },
+  {
+   "display": "21 March",
+   "given": "the date the first sun angle was computed for"
+  },
+  {
+   "display": "21 December",
+   "given": "the date the second sun angle was computed for"
+  }
+ ]
+}
