@@ -47,12 +47,14 @@ def art(d, kind):
             a = math.pi * k / 8; x, y = cx - R*math.cos(a), cy - R*math.sin(a); q = 44 if k == 4 else 17
             d.ellipse([x-q, y-q, x+q, y+q], fill=SUN)
         tower(d, 470, t+200, 140, 240, 2, 5, {(0, 1)})
-    elif kind == "areas":
-        for x, n, hs in ((110, "NOIDA", (330, 420, 270)), (590, "GURUGRAM", (280, 360, 430))):
-            for i, h in enumerate(hs):
-                tower(d, x + i*132, t+440-h, 116, h, 2, max(4, h//58))
-            f = r.MONO("SemiBold", 32); tw = d.textlength(n, font=f) + 3*len(n)
-            r.tracked(d, x + 190 - tw/2, t+462, n, f, r.ONNAVY_M, 3)
+    elif kind == "areas":  # the six areas in CONTENT_RULES.md section 2
+        for i, ls in enumerate((("NOIDA",), ("GURUGRAM",), ("GREATER", "NOIDA"), ("GREATER", "NOIDA WEST"), ("GHAZIABAD",), ("YAMUNA", "EXPRESSWAY"))):
+            x, y = M + (i % 2)*456, t + (i // 2)*168
+            d.rounded_rectangle([x, y, x+432, y+144], 20, fill=CARD)
+            for k, h in enumerate((62, 92, 48)):
+                d.rounded_rectangle([x+30+k*28, y+118-h, x+52+k*28, y+118], 5, fill=r.EMER if k == 1 else OFF)
+            f = r.MONO("SemiBold", 34); ty = y + 72 - 22*len(ls)
+            for l in ls: r.tracked(d, x+138, ty, l, f, r.ONNAVY, 3); ty += 44
     elif kind == "list":
         for i in range(4):
             y = t + 20 + i*118
@@ -117,7 +119,7 @@ SETS = [
   ("sun", ["Get your", "**sun report.**"], ["Hour by hour, season by season. How much direct sun your flat gets, and what blocks it."]),
   ("score", ["What is a", "**Sun Score?**"], ["The hours of direct sun your flat gets on 21 December, the shortest day of the year."])]),
  ("areas", "AREAS", [
-  ("areas", ["Noida and", "**Gurugram.**"], ["That is where we work today."]),
+  ("areas", ["Six areas", "**in NCR.**"], ["Not every society is modelled yet. Check yours at apartmentiq.in."]),
   ("list", ["Is your society", "**on the list?**"], ["Search the ready societies at apartmentiq.in.", "Not there, or elsewhere in NCR? Send us the name. We'll tell you honestly if we can model it."])]),
  ("free", "FREE REPORT", [
   ("free", ["Your sun report", "**is free.**"], ["Free during pre-launch. Most reports are ready within 48 hours."]),
