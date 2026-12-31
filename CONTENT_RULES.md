@@ -25,7 +25,7 @@ From the first film brief (2026-11-25): "photo realistic, state of the art graph
 ## 2. What the product may claim (read from the live site, 2026-11-27)
 
 - "See the sun your flat actually gets."
-- 3D sunlight analysis for apartments in Noida and Gurugram. Nowhere else.
+- 3D sunlight analysis for modelled societies in Noida, Gurugram, Greater Noida, Greater Noida West, Ghaziabad and Yamuna Expressway. Nowhere else. (Coverage re-read from the live homepage, 2026-12-31; before that, Noida and Gurugram only.)
 - Hour by hour, season by season, for your exact flat.
 - Free while in pre-launch. Most reports ready within 48 hours.
 - Works for new, resale and rented flats.
