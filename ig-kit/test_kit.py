@@ -100,6 +100,15 @@ CASES += [
     ("a line of speech longer than 6 words is refused", mutate_cast(speech), CAST_CAP, 1, "6 words"),
 ]
 
+# 2026-12-31: the live site now covers six areas (CONTENT_RULES.md section 2), so naming one adds no warning
+# (the one warning expected is the "given" date label that GOOD_SPEC always carries)
+def area(name):
+    return mutate(lambda s: s["slides"][0].update(sub=f"Buying in {name}."))
+CASES += [(f"{n} is covered, so naming it adds no warning", area(n), GOOD_CAP, 0, "0 fail, 1 warn")
+          for n in ("Noida", "Gurugram", "Greater Noida", "Greater Noida West", "Ghaziabad", "Yamuna Expressway")]
+CASES += [(f"{n} is not covered, so naming it still warns", area(n), GOOD_CAP, 0, f"mentions '{n.lower()}'")
+          for n in ("Faridabad", "Mumbai")]
+
 
 def render(spec):
     with tempfile.TemporaryDirectory() as d:

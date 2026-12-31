@@ -16,7 +16,8 @@ WHAT IT ENFORCES, AND WHY
  3. NO APP OR WEBSITE SCREENS. Rajat, 2026-11-27: "Never". One exception since 2026-12-29: the society view
     (CONTENT_RULES.md section 12). This check stays for every other screen.
  4. ONLY CLAIMS THE LIVE SITE MAKES. No guarantees, rankings, testimonials, or pillars
-    that are not live (heat, wind, noise, Vastu...). Coverage is Noida and Gurugram.
+    that are not live (heat, wind, noise, Vastu...). Coverage is the six areas in
+    CONTENT_RULES.md section 2.
  5. CAPTION SHAPE. First line 125 characters or fewer, 2,200 at most, the site address,
     at most 10 hashtags and only in the last paragraph, "Scenes are illustrative." when
     the post uses AI footage.
@@ -59,7 +60,7 @@ BANNED = {  # phrase -> why
 NOT_LIVE = ["vastu", "wind score", "noise score", "privacy score", "heat score", "walkability", "valuation",
             "ar walkthrough", "livability score"]
 OTHER_CITIES = ["mumbai", "pune", "bengaluru", "bangalore", "hyderabad", "chennai", "kolkata", "ahmedabad",
-                "faridabad", "ghaziabad", "greater noida", "lucknow", "jaipur", "chandigarh"]
+                "faridabad", "lucknow", "jaipur", "chandigarh"]
 NUM = re.compile(r"\d[\d,.:]*(?:\s?(?:°N|°|m\b|km\b|min\b|h\b|%|AM\b|PM\b|am\b|pm\b))?")
 
 
@@ -157,7 +158,7 @@ def check_words(texts, where):
                 fail(f"{where}: {b!r} is not live in the product; do not claim it")
         for c in OTHER_CITIES:
             if f" {c} " in words:
-                warn(f"{where}: mentions {c!r}; the site covers Noida and Gurugram only")
+                warn(f"{where}: mentions {c!r}; the site does not cover it (areas: CONTENT_RULES.md section 2)")
         if re.search(r"[\U0001F300-\U0001FAFF☀-➿]", t):
             warn(f"{where}: contains an emoji; the brand style uses none")
 
