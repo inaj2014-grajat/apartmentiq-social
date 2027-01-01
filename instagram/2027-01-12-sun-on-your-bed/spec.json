@@ -1,0 +1,132 @@
+{
+ "format": "reel",
+ "pillar": "blind-spot",
+ "publish_date": "2027-01-12",
+ "slug": "sun-on-your-bed",
+ "ai_footage": true,
+ "end_seconds": 5,
+ "footage": "Scenes 1 to 4: the live app's public sample flat, recorded 1 Jan 2027, sun set to 21 December. Picture exposed for the sun, room fill light lowered and lamps off, so the sun's edge can be seen. The sun's position and shadows are the app's. ig-kit/flat_sun.py dissolves between its 15 minute steps. End card: cast picture from Flow, 0 credits.",
+ "scenes": [
+  {
+   "clip": "clips/s1.mp4",
+   "frames": 84,
+   "position": "top",
+   "mood": "bright",
+   "chip": "21 DEC · 8 TO 10 AM",
+   "lines": [
+    "Does the sun",
+    "**reach your bed?**"
+   ],
+   "size": 96
+  },
+  {
+   "clip": "clips/s2.mp4",
+   "frames": 72,
+   "position": "top",
+   "mood": "bright",
+   "chip": "21 DEC · 10 AM TO 12 NOON",
+   "lines": [
+    "By noon,",
+    "**it slides away.**"
+   ],
+   "size": 88
+  },
+  {
+   "clip": "clips/s3.mp4",
+   "frames": 84,
+   "position": "top",
+   "mood": "build",
+   "chip": "SAME FLAT · 1:30 TO 3:15 PM",
+   "lines": [
+    "The hall gets",
+    "**just a small patch.**"
+   ],
+   "size": 88
+  },
+  {
+   "clip": "clips/s4.mp4",
+   "frames": 132,
+   "position": "top",
+   "mood": "warm",
+   "chip": "NEXT BEDROOM · 7:45 TO 11:45 AM",
+   "lines": [
+    "Visit in the morning.",
+    "**See the bedroom first.**"
+   ],
+   "size": 78,
+   "then": {
+    "at": 2.6,
+    "chip": "APARTMENTIQ",
+    "mark": true,
+    "lines": [
+     "We trace the **real sun**",
+     "on your exact flat"
+    ],
+    "size": 76,
+    "sub": "hour by hour · season by season"
+   }
+  }
+ ],
+ "end": {
+  "title": [
+   "See the sun your flat",
+   "**actually gets.**"
+  ],
+  "cta": "Free report during pre-launch",
+  "url": "apartmentiq.in",
+  "footnote": [
+   "Scenes are illustrative. Furniture is indicative."
+  ],
+  "picture": "pictures/end.jpg",
+  "share": {
+   "who": "Dhoop",
+   "text": "My bed. My sun.\nSend this to your family.",
+   "tip": [
+    350,
+    1390
+   ],
+   "box": [
+    470,
+    1190
+   ]
+  }
+ },
+ "sources": [
+  {
+   "display": "8",
+   "given": "clock time set in the live app's flat view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "10 AM",
+   "given": "clock time set in the live app's flat view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "12 NOON",
+   "given": "clock time set in the live app's flat view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "1:30",
+   "given": "clock time set in the live app's flat view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "3:15 PM",
+   "given": "clock time set in the live app's flat view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "7:45",
+   "given": "clock time set in the live app's flat view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "11:45 AM",
+   "given": "clock time set in the live app's flat view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "21 DEC",
+   "given": "the date set in the app for every take"
+  },
+  {
+   "display": "21 December",
+   "given": "the date set in the app for every take"
+  }
+ ]
+}
