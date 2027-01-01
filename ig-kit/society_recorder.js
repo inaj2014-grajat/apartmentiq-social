@@ -1,7 +1,7 @@
 // Records the live app's society view (CONTENT_RULES.md section 12) as clean vertical frames.
 // Run in Rajat's Chrome on https://apartmentiq.in/?society=<slug>, after the 3D view has loaded.
 // It moves only the app's camera and the app's own clock. It never changes the sun, the shadows or a building.
-// Tidied on 2027-01-01 from the code that recorded the first two society reels. This exact file has not been run yet.
+// Used as it stands for instagram/2027-01-05-pick-a-tower (1 Jan 2027).
 // Labels, menus and names are separate page elements, so they are not in the frames.
 (() => {
   const el = document.querySelector('canvas').parentElement;
