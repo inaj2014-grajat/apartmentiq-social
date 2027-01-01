@@ -11,7 +11,7 @@ can be made on a case the rules do not cover.
 
 | Question | Ruling |
 |---|---|
-| Real app or website screens in posts | **Never, with one exception: the society view, in reels** (Rajat, 2026-12-29). How: section 12. |
+| Real app or website screens in posts | **Never, with two exceptions, in reels: the society view** (Rajat, 2026-12-29) **and the sun moving inside a flat** (Rajat, 2027-01-01). How: section 12. |
 | Naming a real society or builder with its numbers | **Not yet.** Raise it again after a month of posts. |
 | Who approves | Rajat approves every post himself in Notion. |
 
@@ -227,12 +227,15 @@ Rajat, 2026-12-20: "Change them to reels as per latest agreed format." He was an
 
 ## 12. The society view in reels (from 2026-12-29)
 
-Rajat, 2026-12-29: "And I am good with society view on reels going forward". This changes the ruling of 2026-11-27 for one screen only.
+Rajat, 2026-12-29: "And I am good with society view on reels going forward". This changes the ruling of 2026-11-27 for that screen. Rajat, 2027-01-01: "I want user to see societies", then "Show the movement in flat" (items 8 to 10).
 
 1. **What is allowed.** The app's 3D view of a whole society: its towers, the sun and the shadows. In reels only. This is how Claude read his words; if he meant more, he will say so.
-2. **What is still never shown.** The flat view, the report, the request form, menus, and any page of the website.
+2. **What is still never shown.** The report, the request form, menus, a flat's numbers or labels, and any page of the website. The flat view: only as item 8 allows.
 3. **No names.** The ruling on naming a real society or builder with its numbers has not changed. Frame the recording so that no society, builder or tower name is in it, and do not name the society in the caption.
 4. **It must be real.** Record the live app. Never redraw it, and never change its sun or its shadows. The month and hour in the caption are the month and hour set in the app.
 5. **It supports the story.** The cast and the daily-life moment still come first (lesson 13). The society view shows why it happened. Planned towers: lesson 29.
 6. **Who can make it.** A live chat, with Rajat's browser. A scheduled run cannot record the app: it may write "society view: <month, hour, what the shadow does>" as a scene in a script.
-7. Not done yet: no reel has used it. Show Rajat the first recording before building on it.
+7. **First used on 2027-01-01**, in `instagram/2027-01-05-is-your-society-here/` and `instagram/2027-01-09-front-row-back-row/`. Rajat on both: "Nice.  Push them", then "Make more". In these the societies lead and the cast is only on the end card. He asked for that by asking to see societies; a daily-life episode still follows item 5.
+8. **Inside a flat.** Rajat, 2027-01-01: "Show the movement in flat". How Claude read it: a reel may show the app's rooms with the sun moving across them. Use the public sample flat. Labels, light map, room sizes, sun hours, tower, floor and society name stay out of the frame and the caption. If he meant more or less, he will say so.
+9. **How to record.** Society view: `ig-kit/society_recorder.js`. Flat view: the app moves its indoor sun in 15 minute steps, so a straight recording jerks; `ig-kit/flat_sun.py` dissolves between the app's own quarter-hour frames and stops if an hour was not recorded. Save everything as one file: Chrome holds back repeat downloads.
+10. **Look before choosing.** Use societies whose towers are finished in the app. One take was dropped because two blank white blocks stood in the middle of it. Credit "Map data © OpenStreetMap contributors" when the society view is shown.
