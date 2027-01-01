@@ -1,0 +1,136 @@
+{
+ "format": "reel",
+ "pillar": "before-you-buy",
+ "publish_date": "2027-01-09",
+ "slug": "front-row-back-row",
+ "ai_footage": true,
+ "end_seconds": 5,
+ "footage": "Scenes 1 to 4: the live app's society view, recorded 1 Jan 2027, sun set to 21 December. End card: cast picture from Flow, 0 credits.",
+ "scenes": [
+  {
+   "clip": "clips/s1.mp4",
+   "frames": 108,
+   "position": "top",
+   "mood": "bright",
+   "chip": "21 DEC · 7:25 TO 8:15 AM",
+   "lines": [
+    "Would you buy",
+    "**in the back row?**"
+   ],
+   "size": 96
+  },
+  {
+   "clip": "clips/s2.mp4",
+   "frames": 120,
+   "position": "top",
+   "mood": "build",
+   "chip": "21 DEC · 8:20 TO 10:30 AM",
+   "lines": [
+    "The front row's shadow",
+    "**slides down the back row.**"
+   ],
+   "size": 68
+  },
+  {
+   "clip": "clips/s3.mp4",
+   "frames": 120,
+   "position": "top",
+   "mood": "build",
+   "chip": "ANOTHER SOCIETY · 2:00 TO 3:30 PM",
+   "lines": [
+    "Here, the shadow",
+    "**climbs after lunch.**"
+   ],
+   "size": 76
+  },
+  {
+   "clip": "clips/s4.mp4",
+   "frames": 132,
+   "position": "top",
+   "mood": "warm",
+   "chip": "21 DEC · 8:00 TO 9:50 AM",
+   "lines": [
+    "Ask which row",
+    "**your tower is in.**"
+   ],
+   "size": 88,
+   "then": {
+    "at": 2.6,
+    "chip": "APARTMENTIQ",
+    "mark": true,
+    "lines": [
+     "We trace the **real sun**",
+     "on your exact flat"
+    ],
+    "size": 76,
+    "sub": "hour by hour · season by season"
+   }
+  }
+ ],
+ "end": {
+  "title": [
+   "See the sun your flat",
+   "**actually gets.**"
+  ],
+  "cta": "Free report during pre-launch",
+  "url": "apartmentiq.in",
+  "footnote": [
+   "Scenes are illustrative. Map data © OpenStreetMap contributors"
+  ],
+  "picture": "pictures/end.jpg",
+  "share": {
+   "who": "Batra Uncle",
+   "text": "Send this to someone\nchoosing a tower.",
+   "tip": [
+    575,
+    985
+   ],
+   "box": [
+    770,
+    854
+   ]
+  }
+ },
+ "sources": [
+  {
+   "display": "7:25",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "8:15 AM",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "8:20",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "10:30 AM",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "2:00",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "3:30 PM",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "8:00",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "9:50 AM",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "21 DEC",
+   "given": "the date set in the app for every take"
+  },
+  {
+   "display": "21 December",
+   "given": "the date set in the app for every take"
+  }
+ ]
+}

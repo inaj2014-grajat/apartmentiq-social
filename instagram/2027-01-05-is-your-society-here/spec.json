@@ -1,0 +1,173 @@
+{
+ "format": "reel",
+ "pillar": "how-it-works",
+ "publish_date": "2027-01-05",
+ "slug": "is-your-society-here",
+ "ai_footage": true,
+ "end_seconds": 5,
+ "footage": "Scenes 1 to 6: the live app's society view, recorded 1 Jan 2027, sun set to 21 December. End card: cast picture from Flow, 0 credits.",
+ "scenes": [
+  {
+   "clip": "clips/s1.mp4",
+   "frames": 84,
+   "position": "top",
+   "mood": "bright",
+   "chip": "21 DEC · 7:50 TO 9:15 AM",
+   "lines": [
+    "Is your society",
+    "**in this reel?**"
+   ],
+   "size": 96
+  },
+  {
+   "clip": "clips/s2.mp4",
+   "frames": 72,
+   "position": "top",
+   "mood": "bright",
+   "chip": "21 DEC · 9:30 TO 10:54 AM",
+   "lines": [
+    "One winter day.",
+    "**Watch the shadows.**"
+   ],
+   "size": 84
+  },
+  {
+   "clip": "clips/s3.mp4",
+   "frames": 72,
+   "position": "top",
+   "mood": "build",
+   "chip": "21 DEC · 11:30 AM TO 12:54 PM",
+   "lines": [
+    "Some towers",
+    "**stand apart.**"
+   ],
+   "size": 84
+  },
+  {
+   "clip": "clips/s4.mp4",
+   "frames": 72,
+   "position": "top",
+   "mood": "build",
+   "chip": "21 DEC · 1:20 TO 2:44 PM",
+   "lines": [
+    "Some stand",
+    "**close together.**"
+   ],
+   "size": 84
+  },
+  {
+   "clip": "clips/s5.mp4",
+   "frames": 72,
+   "position": "top",
+   "mood": "build",
+   "chip": "21 DEC · 3:20 TO 4:35 PM",
+   "lines": [
+    "Each one gets",
+    "**its own winter sun.**"
+   ],
+   "size": 84
+  },
+  {
+   "clip": "clips/s6.mp4",
+   "frames": 132,
+   "position": "top",
+   "mood": "warm",
+   "chip": "READY TO OPEN",
+   "lines": [
+    "**74 societies.**",
+    "Find yours."
+   ],
+   "size": 92,
+   "sub": "Noida · Gurugram · Ghaziabad",
+   "then": {
+    "at": 2.6,
+    "chip": "APARTMENTIQ",
+    "mark": true,
+    "lines": [
+     "Type its name.",
+     "**See its shadows move.**"
+    ],
+    "size": 78,
+    "sub": "Free · apartmentiq.in"
+   }
+  }
+ ],
+ "end": {
+  "title": [
+   "See the sun your flat",
+   "**actually gets.**"
+  ],
+  "cta": "Free report during pre-launch",
+  "url": "apartmentiq.in",
+  "footnote": [
+   "Scenes are illustrative. Map data © OpenStreetMap contributors"
+  ],
+  "picture": "pictures/end.jpg",
+  "share": {
+   "who": "Dadi",
+   "text": "Send this to your\nsociety group.",
+   "tip": [
+    425,
+    985
+   ],
+   "box": [
+    256,
+    854
+   ]
+  }
+ },
+ "sources": [
+  {
+   "display": "7:50",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "9:15 AM",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "9:30",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "10:54 AM",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "11:30 AM",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "12:54 PM",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "1:20",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "2:44 PM",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "3:20",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "4:35 PM",
+   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+  },
+  {
+   "display": "21 DEC",
+   "given": "the date set in the app for every take"
+  },
+  {
+   "display": "21 December",
+   "given": "the date set in the app for every take"
+  },
+  {
+   "display": "74 societies",
+   "given": "count shown on the live homepage apartmentiq.in, read 1 Jan 2027; re-read before publishing"
+  }
+ ]
+}
