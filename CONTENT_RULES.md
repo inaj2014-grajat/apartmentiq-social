@@ -257,16 +257,18 @@ Rajat, 2027-01-02, on `instagram/2027-01-05-pick-a-tower/reel-r2.mp4`: "Better p
 
 ## 14. Cast story plus a real society, with the area named (from 2027-01-02)
 
-Rajat, 2027-01-02: "Or maybe combine the story and base them on real societies", "And I want to name the area", then "But the tower in the reel doesn't resemble the tower from society. Is it right?" First used in `instagram/2027-01-07-dhoops-march-bed/` (revision 5), which he was shown before saying "Yes" to uploading it and adding rules 1 and 2. Rule 3 came later the same day.
+Rajat, 2027-01-02: "Or maybe combine the story and base them on real societies", "And I want to name the area", then "But the tower in the reel doesn't resemble the tower from society. Is it right?" First used in `instagram/2027-01-07-dhoops-march-bed/` (revision 5), which he was shown before saying "Yes" to uploading it and adding rules 1 and 2. Rules 3 and 4 came later the same day.
 
 1. **Name the area.** Put the sector or locality and the city on screen and in the caption, for example "SECTOR 150 · NOIDA". The ruling in section 1 on names is unchanged: no society, builder or tower name, on screen, in the caption or in this repo. An area number needs a source in the spec, such as the site plan.
 2. **Match the brochure before using a society.** Compare our towers with the builder's own picture: wall colours, the colour of the lower floors, balconies, and the shape of the roof. Fix what differs in the private copy and show Rajat one still beside the builder's picture. No reel until he says yes to that still.
 3. **Any society in the app may be used, built or not.** Rajat, 2027-01-02: "Any society that we have in app can be used including the ones that are not current built".
+4. **If we do not have the brochure, get it.** Rajat, 2027-01-02: "And get brouchers if we don't have them". Look in the society's folder on his PC first, then the builder's own website.
 
 How Claude applied them in the first reel (working notes, not rulings):
 
 - **The balcony shows the same society.** The view outside the railing is rendered from a real spot in the model, on the date and at the hour in the story. Check that the model gives that spot sun, or none, as the story says. This changes the picture outside the balcony only: never the cast, the room or Flow's mark.
 - **Paint must not look like shadow.** Dark lower floors read as shade on a phone. In the first reel they were drawn lighter than in the brochure. Tell Rajat when a colour is changed for this reason.
+- **Getting a brochure:** the builder's own site or the RERA page comes first; a listing site only if those have none, and say so. Check that it shows the outside of these towers: many brochures have only gardens and stock pictures. Never fill in a lead form or give contact details to get one; ask Rajat instead. Save it on his PC in `Downloads\marketing apartmentiq\brochures\<society>`. It is a reference only: never put a brochure or its pictures in this repo or in a post.
 - **If it is not built yet, the reel and the caption say "still being built"**, and no words suggest that people live there. Without that line, "This is a real society" would mislead.
 - **Added roof rooms are for looks only.** They throw no shadow in the model, so do not take a shadow length from a picture that has them.
 - **Caption:** say that the society is our own computer model in the colours of the builder's published picture. Add the film-look line, "Scenes are illustrative." and the OpenStreetMap credit.
