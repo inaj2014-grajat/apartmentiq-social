@@ -1,0 +1,194 @@
+{
+ "format": "reel",
+ "pillar": "before-you-buy",
+ "publish_date": "2027-01-16",
+ "slug": "borrowed-sun",
+ "ai_footage": true,
+ "end_seconds": 5,
+ "scenes": [
+  {
+   "picture": "pictures/crouch.jpg",
+   "frames": 120,
+   "position": "top",
+   "mood": "bright",
+   "picture_then": {
+    "at": 1.0,
+    "picture": "pictures/leap.jpg"
+   },
+   "lines": [
+    "The listing says bright.",
+    "**Is it sunny?**"
+   ],
+   "size": 80,
+   "say": [
+    {
+     "who": "Dhoop",
+     "text": "Come down, sun.",
+     "at": 2.3,
+     "tip": [
+      862,
+      1085
+     ],
+     "box": [
+      835,
+      925
+     ]
+    }
+   ],
+   "say_px": 46
+  },
+  {
+   "picture": "pictures/sofa.jpg",
+   "frames": 120,
+   "position": "top",
+   "mood": "bright",
+   "chip": "LATER THAT MORNING",
+   "lines": [
+    "A little later,",
+    "**it moved.**"
+   ],
+   "size": 80,
+   "say": [
+    {
+     "who": "Kabir",
+     "text": "He never hugs me.",
+     "at": 0.8,
+     "tip": [
+      330,
+      822
+     ],
+     "box": [
+      300,
+      690
+     ]
+    },
+    {
+     "who": "Meera",
+     "text": "He still doesn't.",
+     "at": 2.3,
+     "tip": [
+      775,
+      862
+     ],
+     "box": [
+      800,
+      985
+     ]
+    }
+   ],
+   "say_px": 46
+  },
+  {
+   "picture": "pictures/door.jpg",
+   "frames": 132,
+   "position": "top",
+   "mood": "build",
+   "chip": "SECTOR 150 · NOIDA",
+   "lines": [
+    "It was a reflection",
+    "**from the tower opposite.**"
+   ],
+   "size": 72,
+   "say": [
+    {
+     "who": "Meera",
+     "text": "That's their sun, Dhoop.",
+     "at": 0.8,
+     "tip": [
+      350,
+      765
+     ],
+     "box": [
+      330,
+      650
+     ]
+    },
+    {
+     "who": "Dhoop",
+     "text": "Then we move there.",
+     "at": 2.4,
+     "tip": [
+      815,
+      1228
+     ],
+     "box": [
+      790,
+      1085
+     ]
+    }
+   ],
+   "say_px": 42
+  },
+  {
+   "clip": "clips/s1.mp4",
+   "in": 0,
+   "frames": 228,
+   "position": "top",
+   "mood": "build",
+   "chip": "SECTOR 150 · 14 JANUARY · 9 AM",
+   "lines": [
+    "Sun lands on the right.",
+    "**It bounces to the left.**"
+   ],
+   "size": 72,
+   "then": {
+    "at": 5.0,
+    "chip": "APARTMENTIQ",
+    "mark": true,
+    "lines": [
+     "Bright is not always sunny.",
+     "**We trace the real sun.**"
+    ],
+    "size": 64,
+    "sub": "on your exact flat, hour by hour"
+   }
+  }
+ ],
+ "end": {
+  "title": [
+   "See the sun your flat",
+   "**actually gets.**"
+  ],
+  "cta": "Free report during pre-launch",
+  "url": "apartmentiq.in",
+  "footnote": [
+   "Scenes are illustrative. Map data © OpenStreetMap contributors"
+  ],
+  "picture": "pictures/end.jpg",
+  "share": {
+   "who": "Dhoop",
+   "text": "Send this to a friend\nwith a \"bright\" flat.",
+   "tip": [
+    345,
+    985
+   ],
+   "box": [
+    399,
+    862
+   ]
+  }
+ },
+ "sources": [
+  {
+   "display": "14 January",
+   "given": "date and clock time set in the app's model while rendering, 2 Jan 2027"
+  },
+  {
+   "display": "14 JANUARY",
+   "given": "date and clock time set in the app's model while rendering, 2 Jan 2027"
+  },
+  {
+   "display": "9 AM",
+   "given": "date and clock time set in the app's model while rendering, 2 Jan 2027"
+  },
+  {
+   "display": "9 am",
+   "given": "date and clock time set in the app's model while rendering, 2 Jan 2027"
+  },
+  {
+   "display": "150",
+   "given": "the sector number printed on the society's sanctioned site plan"
+  }
+ ],
+ "footage": "Scenes 1, 2, 3 and the end card: cast pictures from Flow, 0 credits. In scenes 1 and 3 the view outside the balcony is the app's own model, seen from a real seventh-floor level in the same society at 9 am on 14 January 2027. Scene 4: the same model, rendered from a private copy of the app on 2 Jan 2027. The light path was traced in the model: sun on the glass at 9 am, mirrored across about 98 m to that balcony level, which gets no direct sun on that date (checked every 15 minutes). The arrows are drawn on top, between those traced points. The towers shown are in the finished phase. The window glint is where the model puts it, with an added glow. Building colours and roof shapes are read from the builder's brochure picture. Haze, glow, grain and light colour are film effects. The sun and shadows are the app's."
+}
