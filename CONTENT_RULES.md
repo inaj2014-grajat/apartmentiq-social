@@ -241,3 +241,16 @@ Rajat, 2026-12-29: "And I am good with society view on reels going forward". Thi
 10. **Look before choosing.** Use societies whose towers are finished in the app. One take was dropped because two blank white blocks stood in the middle of it. Credit "Map data © OpenStreetMap contributors" when the society view is shown.
 11. **Indoors, expose for the sun.** Rajat, 2027-01-01, on the first bedroom take: "The sun movement in the bedroom is barely noticeable". Cause: the app's picture is exposed for a bright room, so sun and shade both came out near white, and the day was spread over 12 seconds. Fix: lower the exposure and the fill light, turn the lamps off, open on the room where the sun's edge is a hard line across the bed, and show about 2 hours in 3 seconds. Never move the sun or a shadow. Say in the caption that the room is darkened.
 12. **Never show sun in the open-top view of a flat.** With the roof off, sun falls in over the walls and lights rooms that get none. Use the room views, which have a ceiling.
+
+## 13. The film look for society reels (from 2027-01-02)
+
+Rajat, 2027-01-02, on `instagram/2027-01-05-pick-a-tower/reel-r2.mp4`: "Better push it", then "Add this to memory for all future reels", "And skills". How Claude read it: from now on, any reel scene that shows a society uses this look instead of a plain recording. Cast stories and scenes inside a flat keep their own look. If he meant more or less, he will say so.
+
+1. **Open in layers**, about 4 seconds: plain grey blocks, then the real towers, then roads and gardens, then the sun. The hook is readable on frame 1. Use it once in a reel, not on every scene. Never show towers rising or being built (lesson 5).
+2. **One slow, continuous camera move** through the whole day, with every tower staying in view so a viewer can follow the one they picked.
+3. **Finish:** haze, soft glow, warmer low sun, light grain and contrast. Clean navy behind the words, with no grey band across a pale sky.
+4. **Not used:** traffic, rain, fireworks, smoke, wet ground, or anything else that is not in our model.
+5. **The sun and the shadows stay the app's own** for the date and hour on screen. Compare the sun's height and direction with `sun_facts.py --time` for at least two hours on screen.
+6. **Say so in the caption:** "The haze and light are styled for film; the sun's path and the shadows are not." Keep "Scenes are illustrative." and "Map data © OpenStreetMap contributors".
+7. **Changes to section 12:** item 4 asked for a recording of the live app. A film render from a private copy of the app is now also allowed, on the terms above. Items 2, 3 and 10 still apply: no screens, no names, finished societies only.
+8. **Who can make it:** a live chat with access to Rajat's PC. The render kit is there, not here: `Downloads\marketing apartmentiq\film-kit`. A scheduled run writes the script and marks the scene "film look: <month, hours, what the shadow does>".

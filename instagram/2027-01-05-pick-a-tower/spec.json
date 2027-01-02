@@ -5,11 +5,11 @@
  "slug": "pick-a-tower",
  "ai_footage": true,
  "end_seconds": 5,
- "footage": "Scenes 1 to 4: the live app's society view, recorded 1 Jan 2027 with ig-kit/society_recorder.js, sun set to 21 December, camera locked in scenes 1 to 3. End card: cast picture from Flow, 0 credits.",
+ "footage": "Scenes 1 to 4: the app's own society model and sun for 21 December, rendered off-line from a copy of the app on 2 Jan 2027. Haze, glow, grain and light colour are film effects. The sun's path and the shadows are the app's. End card: cast picture from Flow, 0 credits.",
  "scenes": [
   {
-   "clip": "clips/s1.mp4",
-   "frames": 84,
+   "clip": "clips-r2/s1.mp4",
+   "frames": 144,
    "position": "top",
    "mood": "bright",
    "chip": "21 DEC · 7:40 TO 8:30 AM",
@@ -20,7 +20,7 @@
    "size": 84
   },
   {
-   "clip": "clips/s2.mp4",
+   "clip": "clips-r2/s2.mp4",
    "frames": 108,
    "position": "top",
    "mood": "bright",
@@ -32,7 +32,7 @@
    "size": 84
   },
   {
-   "clip": "clips/s3.mp4",
+   "clip": "clips-r2/s3.mp4",
    "frames": 96,
    "position": "top",
    "mood": "build",
@@ -44,7 +44,7 @@
    "size": 88
   },
   {
-   "clip": "clips/s4.mp4",
+   "clip": "clips-r2/s4.mp4",
    "frames": 132,
    "position": "top",
    "mood": "warm",
@@ -94,39 +94,40 @@
  "sources": [
   {
    "display": "7:40",
-   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+   "given": "clock time set in the app's model while rendering, 2 Jan 2027"
   },
   {
    "display": "8:30 AM",
-   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+   "given": "clock time set in the app's model while rendering, 2 Jan 2027"
   },
   {
    "display": "12:30 PM",
-   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+   "given": "clock time set in the app's model while rendering, 2 Jan 2027"
   },
   {
    "display": "12:30",
-   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+   "given": "clock time set in the app's model while rendering, 2 Jan 2027"
   },
   {
    "display": "4:00 PM",
-   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+   "given": "clock time set in the app's model while rendering, 2 Jan 2027"
   },
   {
    "display": "4:00",
-   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+   "given": "clock time set in the app's model while rendering, 2 Jan 2027"
   },
   {
    "display": "4:30 PM",
-   "given": "clock time set in the live app's society view while recording, 1 Jan 2027"
+   "given": "clock time set in the app's model while rendering, 2 Jan 2027"
   },
   {
    "display": "21 DEC",
-   "given": "the date set in the app for every take"
+   "given": "the date set for every frame"
   },
   {
    "display": "21 December",
-   "given": "the date set in the app for every take"
+   "given": "the date set for every frame"
   }
- ]
+ ],
+ "revision": 2
 }
