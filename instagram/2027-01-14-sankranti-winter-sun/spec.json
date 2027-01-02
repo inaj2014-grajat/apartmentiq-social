@@ -3,7 +3,7 @@
  "pillar": "blind-spot",
  "publish_date": "2027-01-14",
  "slug": "sankranti-winter-sun",
- "revision": 1,
+ "revision": 2,
  "ai_footage": true,
  "end_seconds": 5,
  "scenes": [
@@ -17,7 +17,6 @@
     "picture": "pictures/deckchair.jpg",
     "mood": "dark"
    },
-   "lines_from_s": 1.2,
    "lines": [
     "Will Sankranti bring",
     "**your winter sun back?**"

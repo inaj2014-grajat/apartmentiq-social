@@ -3,7 +3,7 @@
  "pillar": "blind-spot",
  "publish_date": "2027-01-07",
  "slug": "dhoops-march-bed",
- "revision": 5,
+ "revision": 6,
  "ai_footage": true,
  "end_seconds": 5,
  "scenes": [
@@ -17,12 +17,18 @@
     "picture": "pictures/december_empty.jpg",
     "mood": "dark"
    },
-   "lines_from_s": 1.5,
    "lines": [
-    "Flat bought in March.",
-    "**This is December.**"
+    "Flat bought in March."
    ],
-   "size": 88
+   "size": 88,
+   "then": {
+    "at": 1.25,
+    "lines": [
+     "Flat bought in March.",
+     "**This is December.**"
+    ],
+    "size": 88
+   }
   },
   {
    "picture": "pictures/december.jpg",

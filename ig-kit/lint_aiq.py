@@ -231,12 +231,9 @@ def check_spec(spec):
         first = sc[0] if sc else {}
         if not first.get("lines"):
             fail("the first scene must carry the hook text from frame 1")
-        # 2026-12-29: the hook may land late only after something has happened in the picture (CONTENT_RULES.md lesson 28)
+        # 2027-01-02, Rajat: "The first frame should have the text" (CONTENT_RULES.md lesson 28)
         if first.get("lines_from_s") is not None:
-            if not (first.get("picture_then") or first.get("clip")):
-                fail("the hook waits (lines_from_s) but nothing happens before it: give the scene a picture_then")
-            if first["lines_from_s"] > 2.0:
-                fail(f"the hook lands at {first['lines_from_s']} s: 2 seconds at the latest")
+            fail("the hook waits (lines_from_s): it must be on screen from the first frame")
 
 
 CAST = ["Meera", "Kabir", "Dhoop", "Chhaya", "Gutar", "Dadi", "Dadu", "Neighbour", "Batra Uncle"]  # Dadi, Dadu, Neighbour added 2026-12-07

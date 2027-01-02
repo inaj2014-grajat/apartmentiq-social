@@ -223,12 +223,10 @@ def pc_stranger(s): s["end"]["share"]["who"] = "The Broker"
 def pc_number(s):   s["end"]["share"]["text"] = "Send this to 3 friends."
 def pc_both(s):     s["scenes"][1]["clip"] = "clips/x.mp4"
 def pc_high(s):     s["end"]["share"]["box"] = [399, 700]
-def van(s):         s["scenes"][0].update({"picture_then": {"at": 1.0, "picture": "pictures/s1b.jpg", "mood": "dark"}, "lines_from_s": 1.5, "mood": "bright"}); s["scenes"][0].pop("say")
+def van(s):         s["scenes"][0].update({"picture_then": {"at": 1.0, "picture": "pictures/s1b.jpg", "mood": "dark"}, "mood": "bright"}); s["scenes"][0].pop("say")
 def van_beat(s):    van(s); s["scenes"][0]["picture_then"]["at"] = 1.2
 def van_miss(s):    van(s); s["scenes"][0]["picture_then"]["picture"] = "pictures/none.jpg"
-def van_early(s):   van(s); s["scenes"][0]["lines_from_s"] = 0.5
-def van_late(s):    van(s); s["scenes"][0]["lines_from_s"] = 2.5
-def van_noswap(s):  van(s); del s["scenes"][0]["picture_then"]
+def van_held(s):    van(s); s["scenes"][0]["lines_from_s"] = 1.5
 def van_2nd(s):     s["scenes"][1].update({"lines_from_s": 1.5})
 def van_2nd_late(s): s["scenes"][1].update({"lines_from_s": 2.5})
 def van_clip(s):    s["scenes"][0] = {"clip": "clips/x.mp4", "picture_then": {"at": 1.0, "picture": "pictures/s1b.jpg"}, "frames": 96, "lines": ["Hook."]}
@@ -237,9 +235,8 @@ SCRIPT_CASES += [
     ("picture reel: a reel with full-screen pictures passes the lint (a digit in a file name is not a number)", PICTURE_SPEC, PICTURE_CAP, (), 0, "RESULT PASS"),
     ("picture reel: pictures without ai_footage true are refused", mutate_picture(pc_noflag), PICTURE_CAP, (), 1, "set ai_footage true"),
     ("picture reel: a share line from someone not in the cast is refused", mutate_picture(pc_stranger), PICTURE_CAP, (), 1, "is not in the cast"),
-    ("vanish: a hook that lands after the picture swap passes the lint", mutate_picture(van), PICTURE_CAP, (), 0, "RESULT PASS"),
-    ("vanish: a late hook over a picture that never changes is refused by the lint", mutate_picture(van_noswap), PICTURE_CAP, (), 1, "nothing happens before it"),
-    ("vanish: a hook later than 2 s is refused by the lint", mutate_picture(van_late), PICTURE_CAP, (), 1, "2 seconds at the latest"),
+    ("vanish: a hook on screen from frame 1, with a picture swap, passes the lint", mutate_picture(van), PICTURE_CAP, (), 0, "RESULT PASS"),
+    ("vanish: words held back in scene 1 are refused by the lint", mutate_picture(van_held), PICTURE_CAP, (), 1, "first frame"),
     ("picture reel: a number in the share line with no source is refused", mutate_picture(pc_number), PICTURE_CAP, (), 1, "has no entry in spec.sources"),
 ]
 
@@ -314,7 +311,7 @@ def build_pictures(spec, setup):
                     g = np.asarray(Image.open(f"{d}/v.png").convert("RGB"), int); c = g[1300, 540]; z = g[300:560]
                     return ("B" if c[0] < 120 else "A"), bool(((abs(z[:, :, 0] - 52) < 40) & (abs(z[:, :, 1] - 211) < 40) & (abs(z[:, :, 2] - 153) < 40)).sum() > 500)
                 seen = [at(t) for t in (0.0, 23 / 24, 1.02, 1.4, 2.2)]
-                want = [("A", False), ("A", False), ("B", False), ("B", False), ("B", True)]
+                want = [("A", True), ("A", True), ("B", True), ("B", True), ("B", True)]
                 out += "\nvanish ok" if seen == want else f"\nvanish WRONG: {seen}"
                 out += "\nplain ok" if abs(np.asarray(Image.open(f"{d}/v.png").convert("RGB"), int)[1900, 20] - (210, 30, 30)).max() < 60 else "\nplain WRONG"
             got = measure_end(d)
@@ -340,13 +337,11 @@ PICTURE_CASES = [  # name, spec, setup, expected exit (0 or non-zero), text that
     ("picture build: a missing picture is refused", PICTURE_SPEC, {"skip": "s2.jpg"}, 1, "picture not found", None),
     ("picture build: a picture outside the post's folder is refused", mutate_picture(pc_outside), {}, 1, "inside the post's folder", None),
     ("picture build: a scene with both a clip and a picture is refused", mutate_picture(pc_both), {}, 1, "it has ['clip', 'picture']", None),
-    ("vanish build: picture A, then a hard cut to B at 1.0 s, then the hook at 1.5 s", mutate_picture(van), {"vanish": 1}, 0, "vanish ok", "reel.mp4"),
+    ("vanish build: picture A, then a hard cut to B at 1.0 s, the hook up from frame 1", mutate_picture(van), {"vanish": 1}, 0, "vanish ok", "reel.mp4"),
     ("vanish build: the second picture is whole on screen too", mutate_picture(van), {"vanish": 1}, 0, "plain ok", "reel.mp4"),
     ("vanish build: a swap off the half-second beat is refused", mutate_picture(van_beat), {}, 1, "half-second beat", None),
     ("vanish build: a missing second picture is refused", mutate_picture(van_miss), {}, 1, "picture not found", None),
-    ("vanish build: a hook that lands before the swap is refused", mutate_picture(van_early), {}, 1, "after the picture changes", None),
-    ("vanish build: a hook later than 2 s is refused", mutate_picture(van_late), {}, 1, "2 seconds at the latest", None),
-    ("vanish build: a late hook with no swap is refused", mutate_picture(van_noswap), {}, 1, "nothing happens before it", None),
+    ("vanish build: words held back in scene 1 are refused: the hook is on frame 1", mutate_picture(van_held), {}, 1, "first frame", None),
     ("held words: from scene 2 on, words may wait with no swap, because the cut is what happens", mutate_picture(van_2nd), {"held": 1}, 0, "held ok", "reel.mp4"),
     ("held words: later than 2 s is refused there too", mutate_picture(van_2nd_late), {}, 1, "2 seconds at the latest", None),
     ("vanish build: a swap on a clip scene is refused", mutate_picture(van_clip), {}, 1, "only a picture scene", None),

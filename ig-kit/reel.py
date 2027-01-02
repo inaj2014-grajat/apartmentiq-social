@@ -68,8 +68,8 @@ FULL-SCREEN PICTURES (2026-12-20): the reel format Rajat passed on 19 Dec 2026. 
                     picture scene only: a hard cut to a second picture inside the scene. "at" falls on the half-second
                     beat. "mood" (optional) changes the music on the cut. Make the second picture from the first with
                     Flow's Edit, so the two line up. Rule: CONTENT_RULES.md lesson 28.
-"lines_from_s": 1.5  with "picture_then": the words wait and land after the cut, 2 seconds at the latest. The build
-                    stops if they would land before the picture changes, or if nothing happens before them. From scene 2 on
+"lines_from_s": 1.5  from scene 2 on only: the words wait, 2 seconds at the latest. Refused in scene 1, where the hook is on
+                    screen from the first frame (Rajat, 2 Jan 2027). From scene 2 on
                     a picture scene may hold its words with no swap (the cut is what happens): use it when the caption
                     band would hide what the picture has to show.
 "end": {..., "picture": "pictures/end.jpg",
@@ -308,6 +308,7 @@ def check_base(k, sc, src_dir=None):
         assert (swap["at"] * FPS) % 12 == 0, f"scene {k + 1}: picture_then must fall on the half-second beat, not at {swap['at']} s"
         assert 0.5 <= swap["at"] <= sc["frames"] / FPS - 1, f"scene {k + 1}: picture_then needs 0.5 s before it and 1 s after it"
     if late is not None:
+        assert k, "scene 1: the hook must be on screen from the first frame (Rajat, 2 Jan 2027): take lines_from_s out"
         assert swap or (k and "picture" in sc), f"scene {k + 1}: lines_from_s holds the words back, but nothing happens before it. Give the scene a picture_then"
         assert not swap or late > swap["at"], f"scene {k + 1}: the words must land after the picture changes ({swap and swap['at']} s), not at {late} s"
         assert late <= 2.0, f"scene {k + 1}: the words land 2 seconds at the latest, not at {late} s"
