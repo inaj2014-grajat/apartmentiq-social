@@ -1,10 +1,9 @@
 {
  "format": "reel",
- "script_only": true,
  "pillar": "blind-spot",
  "publish_date": "2027-01-07",
  "slug": "dhoops-march-bed",
- "revision": 3,
+ "revision": 5,
  "ai_footage": true,
  "end_seconds": 5,
  "scenes": [
@@ -27,7 +26,7 @@
   },
   {
    "picture": "pictures/december.jpg",
-   "frames": 120,
+   "frames": 108,
    "position": "top",
    "mood": "dark",
    "chip": "THE NEW OWNER",
@@ -40,7 +39,7 @@
     {
      "who": "Dhoop",
      "text": "I want a refund.",
-     "at": 1.0,
+     "at": 0.8,
      "tip": [
       888,
       1300
@@ -53,7 +52,7 @@
     {
      "who": "Chhaya",
      "text": "I want to stay.",
-     "at": 2.4,
+     "at": 2.2,
      "tip": [
       455,
       1330
@@ -67,21 +66,66 @@
    "say_px": 46
   },
   {
-   "picture": "pictures/tower.jpg",
-   "frames": 228,
+   "clip": "clips/s1.mp4",
+   "in": 0,
+   "frames": 120,
    "position": "top",
    "mood": "build",
-   "chip": "NOON SUN · NOIDA",
+   "chip": "SECTOR 150 · NOIDA",
    "lines": [
-    "21 March: 61.3° up.",
-    "**21 December: 38.0°.**"
+    "This is a **real society.**"
    ],
-   "size": 72,
+   "size": 80,
+   "then": {
+    "at": 3.0,
+    "chip": "SECTOR 150 · 21 MARCH · 10 AM",
+    "lines": [
+     "These lower floors",
+     "**get the sun.**"
+    ],
+    "size": 80,
+    "sub": "Look at the buildings behind"
+   }
+  },
+  {
+   "clip": "clips/s2.mp4",
+   "in": 0,
+   "frames": 132,
+   "position": "top",
+   "mood": "dark",
+   "chip": "SAME SOCIETY · SAME HOUR",
+   "lines": [
+    "Now watch",
+    "**December arrive.**"
+   ],
+   "size": 80,
+   "then": {
+    "at": 3.2,
+    "chip": "SECTOR 150 · 21 DECEMBER · 10 AM",
+    "lines": [
+     "The same floors",
+     "**are in shadow.**"
+    ],
+    "size": 80,
+    "sub": "Same buildings. Same hour."
+   }
+  },
+  {
+   "picture": "pictures/tower.jpg",
+   "frames": 120,
+   "position": "top",
+   "mood": "build",
+   "chip": "THE VISIT",
+   "lines": [
+    "One visit shows",
+    "**one month.**"
+   ],
+   "size": 80,
    "say": [
     {
      "who": "Kabir",
      "text": "We only visited in March.",
-     "at": 2.6,
+     "at": 0.8,
      "tip": [
       365,
       1000
@@ -93,7 +137,7 @@
     }
    ],
    "then": {
-    "at": 5.0,
+    "at": 2.5,
     "chip": "APARTMENTIQ",
     "mark": true,
     "lines": [
@@ -103,8 +147,7 @@
     "size": 64,
     "sub": "Noida and Gurugram · apartmentiq.in"
    },
-   "say_px": 46,
-   "lines_from_s": 1.6
+   "say_px": 46
   }
  ],
  "end": {
@@ -115,8 +158,7 @@
   "cta": "Free report during pre-launch",
   "url": "apartmentiq.in",
   "footnote": [
-   "Scenes are illustrative.",
-   "Sun angles: flat ground, clear sky."
+   "Scenes are illustrative. Map data © OpenStreetMap contributors"
   ],
   "picture": "pictures/end.jpg",
   "share": {
@@ -134,26 +176,47 @@
  },
  "sources": [
   {
-   "display": "61.3°",
+   "display": "44.4°",
    "script": "sun_facts.py",
-   "args": "--place noida --date 2026-03-21",
-   "field": "noon_altitude_deg",
+   "args": "--place noida --date 2026-03-21 --time 10:00",
+   "field": "altitude_deg",
    "format": "{:.1f}°"
   },
   {
-   "display": "38.0°",
+   "display": "28.3°",
    "script": "sun_facts.py",
-   "args": "--place noida --date 2026-12-21",
-   "field": "noon_altitude_deg",
+   "args": "--place noida --date 2026-12-21 --time 10:00",
+   "field": "altitude_deg",
    "format": "{:.1f}°"
   },
   {
    "display": "21 March",
-   "given": "the date the first sun angle was computed for"
+   "given": "date and clock time set in the app's model while rendering, 2 Jan 2027"
   },
   {
    "display": "21 December",
-   "given": "the date the second sun angle was computed for"
+   "given": "date and clock time set in the app's model while rendering, 2 Jan 2027"
+  },
+  {
+   "display": "21 MARCH",
+   "given": "date and clock time set in the app's model while rendering, 2 Jan 2027"
+  },
+  {
+   "display": "21 DECEMBER",
+   "given": "date and clock time set in the app's model while rendering, 2 Jan 2027"
+  },
+  {
+   "display": "10 AM",
+   "given": "date and clock time set in the app's model while rendering, 2 Jan 2027"
+  },
+  {
+   "display": "10 am",
+   "given": "date and clock time set in the app's model while rendering, 2 Jan 2027"
+  },
+  {
+   "display": "150",
+   "given": "the sector number printed on the society's sanctioned site plan"
   }
- ]
+ ],
+ "footage": "Scenes 1, 2, 5 and the end card: cast pictures from Flow, 0 credits. In scenes 1, 2 and 5 the view outside the balcony is the app's own model, seen from a real ninth-floor level in the back row of the same society at 10 am on the date named; the model gives that spot sun on 21 March and none on 21 December. Scenes 3 and 4: the same model, rendered from a private copy of the app on 2 Jan 2027. Building colours and roof shapes are read from the builder's brochure picture. Haze, glow, grain and light colour are film effects. The sun and shadows are the app's."
 }

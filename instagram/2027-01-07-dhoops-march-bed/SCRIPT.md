@@ -1,5 +1,7 @@
 # SCRIPT — The Flat Hunt · Dhoop's March bed
 
+> **Superseded on 2 Jan 2027.** This is the revision 3 script. The finished reel is revision 5: `spec.json`, `caption.txt`, `reel-r5.mp4`. Its pictures are in `pictures/` with `-r3` in the name.
+
 Written 20 Dec 2026 in a live chat. Rajat said "Yes" to a draft of "a March/December sequel script for 31 Dec".
 It returns to the idea of the first reel, `instagram/2026-11-27-march-vs-december/`. That reel was boosted (Instagram
 shows "Boost again"), so its play count is not proof that the idea works unpaid. This reel is a test.

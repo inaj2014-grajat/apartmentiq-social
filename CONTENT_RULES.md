@@ -254,3 +254,17 @@ Rajat, 2027-01-02, on `instagram/2027-01-05-pick-a-tower/reel-r2.mp4`: "Better p
 6. **Say so in the caption:** "The haze and light are styled for film; the sun's path and the shadows are not." Keep "Scenes are illustrative." and "Map data © OpenStreetMap contributors".
 7. **Changes to section 12:** item 4 asked for a recording of the live app. A film render from a private copy of the app is now also allowed, on the terms above. Items 2, 3 and 10 still apply: no screens, no names, finished societies only.
 8. **Who can make it:** a live chat with access to Rajat's PC. The render kit is there, not here: `Downloads\marketing apartmentiq\film-kit`. A scheduled run writes the script and marks the scene "film look: <month, hours, what the shadow does>".
+
+## 14. Cast story plus a real society, with the area named (from 2027-01-02)
+
+Rajat, 2027-01-02: "Or maybe combine the story and base them on real societies", "And I want to name the area", then "But the tower in the reel doesn't resemble the tower from society. Is it right?" First used in `instagram/2027-01-07-dhoops-march-bed/` (revision 5), which he was shown before saying "Yes" to uploading it and adding these two rules.
+
+1. **Name the area.** Put the sector or locality and the city on screen and in the caption, for example "SECTOR 150 · NOIDA". The ruling in section 1 on names is unchanged: no society, builder or tower name, on screen, in the caption or in this repo. An area number needs a source in the spec, such as the site plan.
+2. **Match the brochure before using a society.** Compare our towers with the builder's own picture: wall colours, the colour of the lower floors, balconies, and the shape of the roof. Fix what differs in the private copy and show Rajat one still beside the builder's picture. No reel until he says yes to that still.
+
+How Claude applied them in the first reel (working notes, not rulings):
+
+- **The balcony shows the same society.** The view outside the railing is rendered from a real spot in the model, on the date and at the hour in the story. Check that the model gives that spot sun, or none, as the story says. This changes the picture outside the balcony only: never the cast, the room or Flow's mark.
+- **Paint must not look like shadow.** Dark lower floors read as shade on a phone. In the first reel they were drawn lighter than in the brochure. Tell Rajat when a colour is changed for this reason.
+- **Added roof rooms are for looks only.** They throw no shadow in the model, so do not take a shadow length from a picture that has them.
+- **Caption:** say that the society is our own computer model in the colours of the builder's published picture. Add the film-look line, "Scenes are illustrative." and the OpenStreetMap credit.
