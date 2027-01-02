@@ -238,7 +238,7 @@ Rajat, 2026-12-29: "And I am good with society view on reels going forward". Thi
 7. **First used on 2027-01-01**, in `instagram/2027-01-05-is-your-society-here/` and `instagram/2027-01-09-front-row-back-row/`. Rajat on both: "Nice.  Push them", then "Make more". In these the societies lead and the cast is only on the end card. He asked for that by asking to see societies; a daily-life episode still follows item 5.
 8. **Inside a flat.** Rajat, 2027-01-01: "Show the movement in flat". How Claude read it: a reel may show the app's rooms with the sun moving across them. Use the public sample flat. Labels, light map, room sizes, sun hours, tower, floor and society name stay out of the frame and the caption. If he meant more or less, he will say so.
 9. **How to record.** Society view: `ig-kit/society_recorder.js`. Flat view: the app moves its indoor sun in 15 minute steps, so a straight recording jerks; `ig-kit/flat_sun.py` dissolves between the app's own quarter-hour frames and stops if an hour was not recorded. Save everything as one file: Chrome holds back repeat downloads.
-10. **Look before choosing.** Use societies whose towers are finished in the app. One take was dropped because two blank white blocks stood in the middle of it. Credit "Map data © OpenStreetMap contributors" when the society view is shown.
+10. **Look before choosing.** Use societies whose towers are finished in the app (fully drawn there; the real building may still be going up, section 14 item 3). One take was dropped because two blank white blocks stood in the middle of it. Credit "Map data © OpenStreetMap contributors" when the society view is shown.
 11. **Indoors, expose for the sun.** Rajat, 2027-01-01, on the first bedroom take: "The sun movement in the bedroom is barely noticeable". Cause: the app's picture is exposed for a bright room, so sun and shade both came out near white, and the day was spread over 12 seconds. Fix: lower the exposure and the fill light, turn the lamps off, open on the room where the sun's edge is a hard line across the bed, and show about 2 hours in 3 seconds. Never move the sun or a shadow. Say in the caption that the room is darkened.
 12. **Never show sun in the open-top view of a flat.** With the roof off, sun falls in over the walls and lights rooms that get none. Use the room views, which have a ceiling.
 
@@ -252,19 +252,21 @@ Rajat, 2027-01-02, on `instagram/2027-01-05-pick-a-tower/reel-r2.mp4`: "Better p
 4. **Not used:** traffic, rain, fireworks, smoke, wet ground, or anything else that is not in our model.
 5. **The sun and the shadows stay the app's own** for the date and hour on screen. Compare the sun's height and direction with `sun_facts.py --time` for at least two hours on screen.
 6. **Say so in the caption:** "The haze and light are styled for film; the sun's path and the shadows are not." Keep "Scenes are illustrative." and "Map data © OpenStreetMap contributors".
-7. **Changes to section 12:** item 4 asked for a recording of the live app. A film render from a private copy of the app is now also allowed, on the terms above. Items 2, 3 and 10 still apply: no screens, no names, finished societies only.
+7. **Changes to section 12:** item 4 asked for a recording of the live app. A film render from a private copy of the app is now also allowed, on the terms above. Items 2, 3 and 10 still apply: no screens, no names. "Finished societies only" was removed on 2027-01-02 (section 14, item 3).
 8. **Who can make it:** a live chat with access to Rajat's PC. The render kit is there, not here: `Downloads\marketing apartmentiq\film-kit`. A scheduled run writes the script and marks the scene "film look: <month, hours, what the shadow does>".
 
 ## 14. Cast story plus a real society, with the area named (from 2027-01-02)
 
-Rajat, 2027-01-02: "Or maybe combine the story and base them on real societies", "And I want to name the area", then "But the tower in the reel doesn't resemble the tower from society. Is it right?" First used in `instagram/2027-01-07-dhoops-march-bed/` (revision 5), which he was shown before saying "Yes" to uploading it and adding these two rules.
+Rajat, 2027-01-02: "Or maybe combine the story and base them on real societies", "And I want to name the area", then "But the tower in the reel doesn't resemble the tower from society. Is it right?" First used in `instagram/2027-01-07-dhoops-march-bed/` (revision 5), which he was shown before saying "Yes" to uploading it and adding rules 1 and 2. Rule 3 came later the same day.
 
 1. **Name the area.** Put the sector or locality and the city on screen and in the caption, for example "SECTOR 150 · NOIDA". The ruling in section 1 on names is unchanged: no society, builder or tower name, on screen, in the caption or in this repo. An area number needs a source in the spec, such as the site plan.
 2. **Match the brochure before using a society.** Compare our towers with the builder's own picture: wall colours, the colour of the lower floors, balconies, and the shape of the roof. Fix what differs in the private copy and show Rajat one still beside the builder's picture. No reel until he says yes to that still.
+3. **Any society in the app may be used, built or not.** Rajat, 2027-01-02: "Any society that we have in app can be used including the ones that are not current built".
 
 How Claude applied them in the first reel (working notes, not rulings):
 
 - **The balcony shows the same society.** The view outside the railing is rendered from a real spot in the model, on the date and at the hour in the story. Check that the model gives that spot sun, or none, as the story says. This changes the picture outside the balcony only: never the cast, the room or Flow's mark.
 - **Paint must not look like shadow.** Dark lower floors read as shade on a phone. In the first reel they were drawn lighter than in the brochure. Tell Rajat when a colour is changed for this reason.
+- **If it is not built yet, the reel and the caption say "still being built"**, and no words suggest that people live there. Without that line, "This is a real society" would mislead.
 - **Added roof rooms are for looks only.** They throw no shadow in the model, so do not take a shadow length from a picture that has them.
 - **Caption:** say that the society is our own computer model in the colours of the builder's published picture. Add the film-look line, "Scenes are illustrative." and the OpenStreetMap credit.
